@@ -188,7 +188,7 @@ an icon had vanished into its own background. Ask of each: what do I see first, 
 | `references/checking.md` | before showing, sending or publishing |
 | `references/videos.md` | what each of the 22 videos taught, with links |
 | `references/articles.md` | the same for articles and sites |
-| `references/sources.md` | where each rule comes from, and how far to trust it (three rounds; the third is about motion) |
+| `references/sources.md` | where each rule comes from, and how far to trust it (five rounds; the fifth is this year's looks, free-course theory and the new CSS) |
 | `references/patterns.md` | using or building a bigger part: grids, forms, dates, trees, notifications, AI parts |
 | `references/composition.md` | laying out a page: twelve shapes, the grid, edges, rhythm, the first five seconds |
 | `references/typography-in-practice.md` | looking at a font, pairing by skeleton, figures, Arabic beside Latin |

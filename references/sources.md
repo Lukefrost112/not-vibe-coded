@@ -1,6 +1,6 @@
 # Where each rule comes from
 
-Most of this is the opinion of working designers, not measurement. Three rounds: the basics, a second with 67 more sources, and motion at the end. The notes on each source are in `videos.md` and `articles.md`.
+Most of this is the opinion of working designers, not measurement. Five rounds: the basics, a second with 67 more sources, motion, the slop list, and this year's looks with theory from free courses. The notes on each source are in `videos.md` and `articles.md`.
 
 | Rule | From | How sure |
 |---|---|---|
@@ -292,3 +292,15 @@ What the free courses teach about type, colour and layout, compared with the rul
 | Google Fonts Knowledge: line height, readability, vertical spacing | Google Fonts (CC BY-SA), lessons by Elliot Jay Stocks and others | current | https://github.com/google/fonts/tree/main/cc-by-sa/knowledge | line height by measure and x-height; display at 0.9–1.0; no semibold emphasis in dark running text | full text of those lessons, as markdown |
 | Design principles: visual weight and direction; compositional balance; dominance, focal points and hierarchy | Steven Bradley, Smashing Magazine | 2014–2015 | https://www.smashingmagazine.com/2015/02/design-principles-dominance-focal-points-hierarchy/ | what weighs; three levels of dominance (`composition.md` §4) | long passages of each, not every line |
 | 7 rules for creating gorgeous UI, part 2 | Erik Kennedy, Learn UI Design | 2016, updated | https://www.learnui.design/blog/7-rules-for-creating-gorgeous-ui-part-2.html | only the title gets everything loud; the rest mix up and down | full text |
+
+## Not read, or not cited, this round
+
+- Kyle Chayka's New Yorker column (24 June 2026): the site refuses fetches. Cited through his own newsletter post.
+- *Design Theater* (AAAI/ACM AIES 2026), on generated design rationale that doesn't match what was built: the PDF couldn't be fetched, so its
+  numbers aren't used. `checking.md` §3 says the same thing as our own rule.
+- A meta-analysis that generative AI makes creative output more alike (Tilburg, 2026): seen as a search excerpt only.
+- *Interrogating Design Homogenization in Web Vibe Coding* (arXiv 2603.13036, March 2026): abstract and a summarising fetch; no user study.
+  Not used yet; its "a dense local site flattened into Western minimalism" is worth a look for `arabic.md`.
+- Thinking with Type, Laws of UX and Canva's course didn't answer from here. *Stop Stealing Sheep* (free PDF from Google Fonts) wasn't read.
+- Trend round-ups by agencies and sellers: search text only, not evidence.
+
