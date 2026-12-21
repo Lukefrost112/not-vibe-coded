@@ -41,6 +41,8 @@ current ones were 159, 27.3 and 162. Look at the version before you drop a fallb
 | `field-sizing` | growing a textarea by script | 123 / 26.2 / 152 | it scrolls |
 | `sibling-index()` | `--i` on every item | 138 / 26.2 / 154 | no stagger |
 | `corner-shape` | an SVG mask | 139 / 27.3 / no | round corners |
+| `@scope` | long class names so a part's styles don't leak | 118 / 17.4 / 146 | the block is ignored: keep what the part needs to work outside it. Safari 26.0 to 26.3 skipped inputs and text areas inside it |
+| `text-decoration-inset` | a background-image underline, to pull the line in from the ends | 157 / 27.3 / 146 | the underline runs end to end. Safari only since 27.3, this month |
 
 ## 2. Menus that sit by their button
 
@@ -256,8 +258,10 @@ p, li { text-wrap: pretty; }
 
 | What | State |
 |---|---|
-| `scroll-state()` for a stuck header, `Element.startViewTransition`, `calc-size()`, lines in gaps, `reading-flow` | Chrome only |
-| Bricks without script (`display: grid-lanes`) | Safari 27.2 only. Use columns, or a grid with rows of one height |
+| `scroll-state()` for a stuck header, `Element.startViewTransition`, `calc-size()`, lines in gaps, `reading-flow`, `border-shape`, `animation-trigger` (start an animation when a part scrolls in), carousels with `scroll-marker` | Chrome only |
+| `@function` (your own functions), `if()` | Chrome and Safari 27.3, not Firefox |
+| `dynamic-range-limit`, so an HDR photo doesn't glare brighter than the page | Chrome 136 and Safari 26, not Firefox |
+| Bricks without script (`display: grid-lanes`) | Safari 26.4 only; Firefox has it in preview. Use columns, or a grid with rows of one height |
 | `initial-letter`, hanging punctuation | patchy. Lovely where it works, and nobody misses it |
 | Phone text size through `<meta name="text-scale">` | Chrome 146 only. Use `rem`, and it'll cost nothing to turn on |
 

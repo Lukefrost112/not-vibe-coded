@@ -131,6 +131,7 @@ Licences read from the file in each repository on 21 December 2026.
 | `motion.md` 11 | view transitions block the whole page | not when started on one element, Chrome 147 |
 | `motion.md` 11 | what's supported | new since: between pages in all three (Firefox 162), scroll-driven in all three (Firefox 159) |
 | `arabic.md` | nothing on size beside Latin, stretching, see-through colour | all three in `typography-in-practice.md` 6 (van Linschoten, alreq, Shadeed) |
+| `css-now.md` 13 (22 December) | `grid-lanes` in Safari 27.2 only | MDN data 8.1.14 gives Safari 26.4, and Firefox in preview |
 | `icons.md` | sets and licences | Remix Icon has had its own licence since January 2026: no logos, no rival sets |
 
 ## 7. Not opened
