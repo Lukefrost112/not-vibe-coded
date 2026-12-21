@@ -100,6 +100,11 @@ unevenly, greys that looked like a swamp, an icon that looked like somebody's lo
   the stylesheet never arrived there, and we never found out why. We then put the styles inside the page, so there is no second file
   to lose.
 - Give it to somebody and say nothing. Where you want to say "no, over there" is the fault.
+- **Look under the polish.** Generated pages are tidy on top and broken in the basics, so check these by hand (Chris Coyier found them in
+  pages made with Claude Code, May 2026): links to `#section` that break on every other page; a logo that links to `#`; labels not tied to
+  their inputs (click the label: does the field get the cursor?); lists built from `div`s; a whole card wrapped in one link round other buttons
+  (`patterns.md` §19).
+- **Don't trust what the generator says it did.** Its explanation ("the button is disabled while it sends") is a claim. Render it and press it.
 
 ## Testing without disturbing anyone
 
