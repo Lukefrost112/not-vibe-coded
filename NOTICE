@@ -1,0 +1,10 @@
+not-vibe-coded
+Copyright (c) 2026 Lukefrost112 and contributors (MIT, see LICENSE)
+
+references/slop-list.md goes through the rules of the scanner in Impeccable
+(https://github.com/pbakaus/impeccable), Copyright Paul Bakaus and contributors,
+Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). The ids are
+Impeccable's; the descriptions are written new, and what to do instead is added.
+
+components/gallery.html has code and fonts of others inside it. Their licences:
+components/CODE-LICENCES.txt and components/FONT-LICENCES.txt.

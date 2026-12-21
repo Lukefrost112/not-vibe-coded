@@ -1,0 +1,2003 @@
+{
+  "generated_by": "palettes.py (OKLCH -> sRGB hex; WCAG 2.x ratios measured on the rounded hex)",
+  "rules": "Build palettes in OKLCH, convert to sRGB hex, measure WCAG 2 contrast on the final hex.\n\nWrites palettes.json and palettes.md into the folder given as argv[1].\nExits non-zero if any required pair fails.\n\nRequired (my reading of the brief, stated in palettes.md):\n  text, dim            >= 4.5 on ground, panel and raised\n  strong outline       >= 3.0 on ground, panel and raised  (control borders: input, checkbox)\n  focus                >= 3.0 on ground, panel and raised\n  on-accent            >= 4.5 on accent\n  danger/warning/success (as text/icon colour) >= 4.5 on panel, >= 3.0 on ground and raised\n  dark theme steps     panel:ground >= 1.10, raised:panel >= 1.20 (the skill asks \"about 1.3\")\nHairline outline is decorative and has no minimum; reported only.",
+  "palettes": [
+    {
+      "id": "clay-cobalt",
+      "name": "Clay and cobalt",
+      "idea": "warm clay-tinted greys with one cobalt blue; the warm ground makes the blue look deliberate, not corporate",
+      "for": "writing tools, editors, documentation, anything read for long",
+      "accent_is_fill_only": {
+        "light": false,
+        "dark": false
+      },
+      "light": {
+        "colours": {
+          "ground": "#f6eee9",
+          "panel": "#fffdfc",
+          "raised": "#efe4dd",
+          "outline": "#e6dad2",
+          "outline_strong": "#8c8078",
+          "text": "#261d17",
+          "dim": "#736358",
+          "accent": "#154fc3",
+          "on_accent": "#ffffff",
+          "focus": "#154fc3",
+          "danger": "#980b12",
+          "warning": "#9f5100",
+          "success": "#007453"
+        },
+        "oklch": {
+          "ground": "oklch(95.4% 0.011 54)",
+          "panel": "oklch(99.5% 0.003 49)",
+          "raised": "oklch(92.6% 0.015 55)",
+          "outline": "oklch(89.6% 0.017 56)",
+          "outline_strong": "oklch(60.8% 0.019 56)",
+          "text": "oklch(23.9% 0.018 55)",
+          "dim": "oklch(51.2% 0.027 57)",
+          "accent": "oklch(46.9% 0.191 262)",
+          "on_accent": "oklch(100.0% 0.000 90)",
+          "focus": "oklch(46.9% 0.191 262)",
+          "danger": "oklch(43.2% 0.170 27)",
+          "warning": "oklch(52.0% 0.128 55)",
+          "success": "oklch(49.5% 0.104 165)"
+        },
+        "contrast": {
+          "text/ground": 14.42,
+          "text/panel": 16.3,
+          "text/raised": 13.23,
+          "dim/ground": 5.01,
+          "dim/panel": 5.67,
+          "dim/raised": 4.6,
+          "outline/ground": 1.2,
+          "outline/panel": 1.35,
+          "outline/raised": 1.1,
+          "outline_strong/ground": 3.35,
+          "outline_strong/panel": 3.78,
+          "outline_strong/raised": 3.07,
+          "focus/ground": 6.24,
+          "focus/panel": 7.05,
+          "focus/raised": 5.72,
+          "accent/ground": 6.24,
+          "accent/panel": 7.05,
+          "accent/raised": 5.72,
+          "on_accent/accent": 7.15,
+          "danger/ground": 7.66,
+          "danger/panel": 8.66,
+          "danger/raised": 7.03,
+          "warning/ground": 5.02,
+          "warning/panel": 5.67,
+          "warning/raised": 4.6,
+          "success/ground": 5.06,
+          "success/panel": 5.72,
+          "success/raised": 4.64,
+          "panel:ground": 1.13,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.265,
+            "protan": 0.202,
+            "deutan": 0.092
+          },
+          "danger~warning": {
+            "normal": 0.122,
+            "protan": 0.146,
+            "deutan": 0.087
+          },
+          "warning~success": {
+            "normal": 0.192,
+            "protan": 0.087,
+            "deutan": 0.098
+          },
+          "accent~danger": {
+            "normal": 0.322,
+            "protan": 0.282,
+            "deutan": 0.289
+          },
+          "accent~warning": {
+            "normal": 0.315,
+            "protan": 0.282,
+            "deutan": 0.311
+          },
+          "accent~success": {
+            "normal": 0.23,
+            "protan": 0.226,
+            "deutan": 0.215
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#110c08",
+          "panel": "#1d1714",
+          "raised": "#2f2925",
+          "outline": "#423832",
+          "outline_strong": "#7e726a",
+          "text": "#f4ede8",
+          "dim": "#9f8f85",
+          "accent": "#87b1fd",
+          "on_accent": "#0d1a32",
+          "focus": "#87b1fd",
+          "danger": "#de796f",
+          "warning": "#dead67",
+          "success": "#8eeac2"
+        },
+        "oklch": {
+          "ground": "oklch(15.9% 0.012 61)",
+          "panel": "oklch(21.1% 0.011 48)",
+          "raised": "oklch(28.6% 0.011 56)",
+          "outline": "oklch(34.9% 0.018 53)",
+          "outline_strong": "oklch(56.1% 0.019 56)",
+          "text": "oklch(95.0% 0.010 58)",
+          "dim": "oklch(66.1% 0.024 54)",
+          "accent": "oklch(76.0% 0.119 262)",
+          "on_accent": "oklch(22.0% 0.051 262)",
+          "focus": "oklch(76.0% 0.119 262)",
+          "danger": "oklch(68.7% 0.127 27)",
+          "warning": "oklch(77.8% 0.105 75)",
+          "success": "oklch(86.8% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 16.78,
+          "text/panel": 15.3,
+          "text/raised": 12.37,
+          "dim/ground": 6.24,
+          "dim/panel": 5.69,
+          "dim/raised": 4.6,
+          "outline/ground": 1.71,
+          "outline/panel": 1.56,
+          "outline/raised": 1.26,
+          "outline_strong/ground": 4.17,
+          "outline_strong/panel": 3.8,
+          "outline_strong/raised": 3.07,
+          "focus/ground": 9.02,
+          "focus/panel": 8.22,
+          "focus/raised": 6.65,
+          "accent/ground": 9.02,
+          "accent/panel": 8.22,
+          "accent/raised": 6.65,
+          "on_accent/accent": 8.04,
+          "danger/ground": 6.55,
+          "danger/panel": 5.97,
+          "danger/raised": 4.83,
+          "warning/ground": 9.52,
+          "warning/panel": 8.68,
+          "warning/raised": 7.02,
+          "success/ground": 13.61,
+          "success/panel": 12.4,
+          "success/raised": 10.03,
+          "panel:ground": 1.1,
+          "raised:panel": 1.24
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.283,
+            "protan": 0.28,
+            "deutan": 0.182
+          },
+          "danger~warning": {
+            "normal": 0.133,
+            "protan": 0.141,
+            "deutan": 0.097
+          },
+          "warning~success": {
+            "normal": 0.174,
+            "protan": 0.163,
+            "deutan": 0.125
+          },
+          "accent~danger": {
+            "normal": 0.231,
+            "protan": 0.215,
+            "deutan": 0.208
+          },
+          "accent~warning": {
+            "normal": 0.224,
+            "protan": 0.213,
+            "deutan": 0.237
+          },
+          "accent~success": {
+            "normal": 0.2,
+            "protan": 0.201,
+            "deutan": 0.181
+          }
+        }
+      }
+    },
+    {
+      "id": "slate-tangerine",
+      "name": "Slate and tangerine",
+      "idea": "cool blue-grey frame, a hot orange that is only ever the main button and what needs you",
+      "for": "dashboards, ops and monitoring tools, dark-first developer tools",
+      "accent_is_fill_only": {
+        "light": false,
+        "dark": false
+      },
+      "light": {
+        "colours": {
+          "ground": "#e9f1f8",
+          "panel": "#fcfeff",
+          "raised": "#dde8f2",
+          "outline": "#d2dee9",
+          "outline_strong": "#78848f",
+          "text": "#172029",
+          "dim": "#586877",
+          "accent": "#e36b00",
+          "on_accent": "#2c1204",
+          "focus": "#d06410",
+          "danger": "#980b12",
+          "warning": "#a05100",
+          "success": "#007553"
+        },
+        "oklch": {
+          "ground": "oklch(95.4% 0.013 244)",
+          "panel": "oklch(99.6% 0.003 229)",
+          "raised": "oklch(92.6% 0.018 245)",
+          "outline": "oklch(89.5% 0.020 246)",
+          "outline_strong": "oklch(60.7% 0.022 246)",
+          "text": "oklch(23.9% 0.022 249)",
+          "dim": "oklch(51.0% 0.031 247)",
+          "accent": "oklch(66.1% 0.174 50)",
+          "on_accent": "oklch(21.8% 0.049 49)",
+          "focus": "oklch(62.3% 0.159 50)",
+          "danger": "oklch(43.2% 0.170 27)",
+          "warning": "oklch(52.2% 0.129 55)",
+          "success": "oklch(49.8% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 14.43,
+          "text/panel": 16.28,
+          "text/raised": 13.25,
+          "dim/ground": 5.03,
+          "dim/panel": 5.67,
+          "dim/raised": 4.62,
+          "outline/ground": 1.2,
+          "outline/panel": 1.35,
+          "outline/raised": 1.1,
+          "outline_strong/ground": 3.35,
+          "outline_strong/panel": 3.78,
+          "outline_strong/raised": 3.07,
+          "focus/ground": 3.34,
+          "focus/panel": 3.77,
+          "focus/raised": 3.07,
+          "accent/ground": 2.89,
+          "accent/panel": 3.26,
+          "accent/raised": 2.65,
+          "on_accent/accent": 5.33,
+          "danger/ground": 7.69,
+          "danger/panel": 8.68,
+          "danger/raised": 7.07,
+          "warning/ground": 5.01,
+          "warning/panel": 5.65,
+          "warning/raised": 4.6,
+          "success/ground": 5.02,
+          "success/panel": 5.66,
+          "success/raised": 4.61,
+          "panel:ground": 1.13,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.266,
+            "protan": 0.205,
+            "deutan": 0.093
+          },
+          "danger~warning": {
+            "normal": 0.122,
+            "protan": 0.147,
+            "deutan": 0.088
+          },
+          "warning~success": {
+            "normal": 0.193,
+            "protan": 0.088,
+            "deutan": 0.097
+          },
+          "accent~danger": {
+            "normal": 0.239,
+            "protan": 0.264,
+            "deutan": 0.233
+          },
+          "accent~warning": {
+            "normal": 0.147,
+            "protan": 0.117,
+            "deutan": 0.145
+          },
+          "accent~success": {
+            "normal": 0.288,
+            "protan": 0.096,
+            "deutan": 0.211
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#080e13",
+          "panel": "#131a1f",
+          "raised": "#242b31",
+          "outline": "#323c44",
+          "outline_strong": "#6a7681",
+          "text": "#e9eff6",
+          "dim": "#8494a2",
+          "accent": "#ff8f4b",
+          "on_accent": "#2c1204",
+          "focus": "#ff8f4b",
+          "danger": "#de796f",
+          "warning": "#ffd08e",
+          "success": "#6bc7a1"
+        },
+        "oklch": {
+          "ground": "oklch(16.0% 0.014 243)",
+          "panel": "oklch(21.3% 0.014 239)",
+          "raised": "oklch(28.5% 0.015 244)",
+          "outline": "oklch(35.0% 0.019 242)",
+          "outline_strong": "oklch(56.0% 0.022 246)",
+          "text": "oklch(95.0% 0.011 252)",
+          "dim": "oklch(65.8% 0.028 245)",
+          "accent": "oklch(75.9% 0.158 50)",
+          "on_accent": "oklch(21.8% 0.049 49)",
+          "focus": "oklch(75.9% 0.158 50)",
+          "danger": "oklch(68.7% 0.127 27)",
+          "warning": "oklch(88.4% 0.099 75)",
+          "success": "oklch(76.2% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 16.76,
+          "text/panel": 15.18,
+          "text/raised": 12.38,
+          "dim/ground": 6.22,
+          "dim/panel": 5.64,
+          "dim/raised": 4.6,
+          "outline/ground": 1.72,
+          "outline/panel": 1.56,
+          "outline/raised": 1.27,
+          "outline_strong/ground": 4.18,
+          "outline_strong/panel": 3.78,
+          "outline_strong/raised": 3.09,
+          "focus/ground": 8.57,
+          "focus/panel": 7.77,
+          "focus/raised": 6.34,
+          "accent/ground": 8.57,
+          "accent/panel": 7.77,
+          "accent/raised": 6.34,
+          "on_accent/accent": 7.77,
+          "danger/ground": 6.53,
+          "danger/panel": 5.92,
+          "danger/raised": 4.83,
+          "warning/ground": 13.55,
+          "warning/panel": 12.27,
+          "warning/raised": 10.01,
+          "success/ground": 9.52,
+          "success/panel": 8.63,
+          "success/raised": 7.04,
+          "panel:ground": 1.1,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.23,
+            "protan": 0.174,
+            "deutan": 0.085
+          },
+          "danger~warning": {
+            "normal": 0.22,
+            "protan": 0.242,
+            "deutan": 0.197
+          },
+          "warning~success": {
+            "normal": 0.188,
+            "protan": 0.08,
+            "deutan": 0.151
+          },
+          "accent~danger": {
+            "normal": 0.097,
+            "protan": 0.097,
+            "deutan": 0.1
+          },
+          "accent~warning": {
+            "normal": 0.149,
+            "protan": 0.169,
+            "deutan": 0.126
+          },
+          "accent~success": {
+            "normal": 0.224,
+            "protan": 0.125,
+            "deutan": 0.118
+          }
+        }
+      }
+    },
+    {
+      "id": "graphite-lime",
+      "name": "Graphite and lime",
+      "idea": "nearly neutral graphite with an electric lime fill and dark text on it; lime is a fill, never text",
+      "for": "creative tools, audio or video apps, a dark-first app with character",
+      "accent_is_fill_only": {
+        "light": true,
+        "dark": false
+      },
+      "light": {
+        "colours": {
+          "ground": "#eef0f4",
+          "panel": "#fdfdff",
+          "raised": "#e4e6ec",
+          "outline": "#dadce2",
+          "outline_strong": "#7f8288",
+          "text": "#1d1f24",
+          "dim": "#62666e",
+          "accent": "#b1ef4a",
+          "on_accent": "#141f03",
+          "focus": "#638f00",
+          "danger": "#980b12",
+          "warning": "#9f5100",
+          "success": "#007453"
+        },
+        "oklch": {
+          "ground": "oklch(95.5% 0.006 265)",
+          "panel": "oklch(99.5% 0.003 286)",
+          "raised": "oklch(92.5% 0.008 271)",
+          "outline": "oklch(89.5% 0.008 271)",
+          "outline_strong": "oklch(60.6% 0.010 264)",
+          "text": "oklch(23.9% 0.010 268)",
+          "dim": "oklch(51.0% 0.014 264)",
+          "accent": "oklch(88.0% 0.200 128)",
+          "on_accent": "oklch(22.1% 0.051 128)",
+          "focus": "oklch(59.5% 0.156 128)",
+          "danger": "oklch(43.2% 0.170 27)",
+          "warning": "oklch(52.0% 0.128 55)",
+          "success": "oklch(49.5% 0.104 165)"
+        },
+        "contrast": {
+          "text/ground": 14.45,
+          "text/panel": 16.23,
+          "text/raised": 13.21,
+          "dim/ground": 5.05,
+          "dim/panel": 5.67,
+          "dim/raised": 4.62,
+          "outline/ground": 1.2,
+          "outline/panel": 1.35,
+          "outline/raised": 1.1,
+          "outline_strong/ground": 3.38,
+          "outline_strong/panel": 3.79,
+          "outline_strong/raised": 3.09,
+          "focus/ground": 3.37,
+          "focus/panel": 3.79,
+          "focus/raised": 3.08,
+          "accent/ground": 1.2,
+          "accent/panel": 1.35,
+          "accent/raised": 1.1,
+          "on_accent/accent": 12.48,
+          "danger/ground": 7.7,
+          "danger/panel": 8.64,
+          "danger/raised": 7.04,
+          "warning/ground": 5.04,
+          "warning/panel": 5.66,
+          "warning/raised": 4.61,
+          "success/ground": 5.08,
+          "success/panel": 5.71,
+          "success/raised": 4.64,
+          "panel:ground": 1.12,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.265,
+            "protan": 0.202,
+            "deutan": 0.092
+          },
+          "danger~warning": {
+            "normal": 0.122,
+            "protan": 0.146,
+            "deutan": 0.087
+          },
+          "warning~success": {
+            "normal": 0.192,
+            "protan": 0.087,
+            "deutan": 0.098
+          },
+          "accent~danger": {
+            "normal": 0.531,
+            "protan": 0.591,
+            "deutan": 0.443
+          },
+          "accent~warning": {
+            "normal": 0.413,
+            "protan": 0.446,
+            "deutan": 0.356
+          },
+          "accent~success": {
+            "normal": 0.407,
+            "protan": 0.4,
+            "deutan": 0.409
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#0c0d10",
+          "panel": "#17191c",
+          "raised": "#292a2d",
+          "outline": "#383b3f",
+          "outline_strong": "#717479",
+          "text": "#edeef2",
+          "dim": "#8f939a",
+          "accent": "#b1ef4a",
+          "on_accent": "#141f03",
+          "focus": "#b1ef4a",
+          "danger": "#de796f",
+          "warning": "#dead67",
+          "success": "#8eeac2"
+        },
+        "oklch": {
+          "ground": "oklch(15.9% 0.007 271)",
+          "panel": "oklch(21.3% 0.007 258)",
+          "raised": "oklch(28.5% 0.006 271)",
+          "outline": "oklch(35.1% 0.008 256)",
+          "outline_strong": "oklch(55.8% 0.009 261)",
+          "text": "oklch(94.9% 0.005 275)",
+          "dim": "oklch(66.2% 0.011 262)",
+          "accent": "oklch(88.0% 0.200 128)",
+          "on_accent": "oklch(22.1% 0.051 128)",
+          "focus": "oklch(88.0% 0.200 128)",
+          "danger": "oklch(68.7% 0.127 27)",
+          "warning": "oklch(77.8% 0.105 75)",
+          "success": "oklch(86.8% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 16.76,
+          "text/panel": 15.19,
+          "text/raised": 12.38,
+          "dim/ground": 6.3,
+          "dim/panel": 5.71,
+          "dim/raised": 4.65,
+          "outline/ground": 1.73,
+          "outline/panel": 1.56,
+          "outline/raised": 1.27,
+          "outline_strong/ground": 4.14,
+          "outline_strong/panel": 3.75,
+          "outline_strong/raised": 3.06,
+          "focus/ground": 14.17,
+          "focus/panel": 12.85,
+          "focus/raised": 10.47,
+          "accent/ground": 14.17,
+          "accent/panel": 12.85,
+          "accent/raised": 10.47,
+          "on_accent/accent": 12.48,
+          "danger/ground": 6.54,
+          "danger/panel": 5.93,
+          "danger/raised": 4.83,
+          "warning/ground": 9.51,
+          "warning/panel": 8.62,
+          "warning/raised": 7.02,
+          "success/ground": 13.6,
+          "success/panel": 12.33,
+          "success/raised": 10.04,
+          "panel:ground": 1.1,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.283,
+            "protan": 0.28,
+            "deutan": 0.182
+          },
+          "danger~warning": {
+            "normal": 0.133,
+            "protan": 0.141,
+            "deutan": 0.097
+          },
+          "warning~success": {
+            "normal": 0.174,
+            "protan": 0.163,
+            "deutan": 0.125
+          },
+          "accent~danger": {
+            "normal": 0.321,
+            "protan": 0.314,
+            "deutan": 0.208
+          },
+          "accent~warning": {
+            "normal": 0.19,
+            "protan": 0.173,
+            "deutan": 0.111
+          },
+          "accent~success": {
+            "normal": 0.132,
+            "protan": 0.131,
+            "deutan": 0.14
+          }
+        }
+      }
+    },
+    {
+      "id": "brick-sky",
+      "name": "Brick and sky",
+      "idea": "rosy brick-tinted greys with a clear sky blue: warm room, cool signal",
+      "for": "consumer tools, travel, booking, planning",
+      "accent_is_fill_only": {
+        "light": false,
+        "dark": false
+      },
+      "light": {
+        "colours": {
+          "ground": "#faedea",
+          "panel": "#fffdfc",
+          "raised": "#f4e1de",
+          "outline": "#ebd7d4",
+          "outline_strong": "#917d7a",
+          "text": "#2a1b18",
+          "dim": "#7a5f5b",
+          "accent": "#006c97",
+          "on_accent": "#ffffff",
+          "focus": "#006c97",
+          "danger": "#970911",
+          "warning": "#9e5000",
+          "success": "#007453"
+        },
+        "oklch": {
+          "ground": "oklch(95.6% 0.015 33)",
+          "panel": "oklch(99.5% 0.003 49)",
+          "raised": "oklch(92.4% 0.021 28)",
+          "outline": "oklch(89.5% 0.023 28)",
+          "outline_strong": "oklch(60.7% 0.025 28)",
+          "text": "oklch(24.0% 0.025 32)",
+          "dim": "oklch(51.1% 0.036 28)",
+          "accent": "oklch(50.1% 0.106 235)",
+          "on_accent": "oklch(100.0% 0.000 90)",
+          "focus": "oklch(50.1% 0.106 235)",
+          "danger": "oklch(42.9% 0.170 27)",
+          "warning": "oklch(51.7% 0.128 55)",
+          "success": "oklch(49.5% 0.104 165)"
+        },
+        "contrast": {
+          "text/ground": 14.48,
+          "text/panel": 16.33,
+          "text/raised": 13.14,
+          "dim/ground": 5.08,
+          "dim/panel": 5.73,
+          "dim/raised": 4.61,
+          "outline/ground": 1.21,
+          "outline/panel": 1.36,
+          "outline/raised": 1.1,
+          "outline_strong/ground": 3.39,
+          "outline_strong/panel": 3.82,
+          "outline_strong/raised": 3.08,
+          "focus/ground": 5.11,
+          "focus/panel": 5.77,
+          "focus/raised": 4.64,
+          "accent/ground": 5.11,
+          "accent/panel": 5.77,
+          "accent/raised": 4.64,
+          "on_accent/accent": 5.85,
+          "danger/ground": 7.77,
+          "danger/panel": 8.76,
+          "danger/raised": 7.06,
+          "warning/ground": 5.1,
+          "warning/panel": 5.75,
+          "warning/raised": 4.63,
+          "success/ground": 5.07,
+          "success/panel": 5.72,
+          "success/raised": 4.6,
+          "panel:ground": 1.13,
+          "raised:panel": 1.24
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.265,
+            "protan": 0.205,
+            "deutan": 0.093
+          },
+          "danger~warning": {
+            "normal": 0.121,
+            "protan": 0.146,
+            "deutan": 0.086
+          },
+          "warning~success": {
+            "normal": 0.192,
+            "protan": 0.089,
+            "deutan": 0.097
+          },
+          "accent~danger": {
+            "normal": 0.278,
+            "protan": 0.243,
+            "deutan": 0.2
+          },
+          "accent~warning": {
+            "normal": 0.235,
+            "protan": 0.188,
+            "deutan": 0.209
+          },
+          "accent~success": {
+            "normal": 0.12,
+            "protan": 0.116,
+            "deutan": 0.116
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#140b09",
+          "panel": "#201614",
+          "raised": "#322725",
+          "outline": "#463634",
+          "outline_strong": "#836f6b",
+          "text": "#f7ebe9",
+          "dim": "#a58c87",
+          "accent": "#74c2ee",
+          "on_accent": "#001e2d",
+          "focus": "#74c2ee",
+          "danger": "#dd786d",
+          "warning": "#dead67",
+          "success": "#8de9c2"
+        },
+        "oklch": {
+          "ground": "oklch(16.1% 0.017 33)",
+          "panel": "oklch(21.2% 0.017 31)",
+          "raised": "oklch(28.5% 0.017 30)",
+          "outline": "oklch(35.0% 0.023 27)",
+          "outline_strong": "oklch(55.9% 0.026 31)",
+          "text": "oklch(94.9% 0.013 29)",
+          "dim": "oklch(66.1% 0.031 31)",
+          "accent": "oklch(78.0% 0.100 235)",
+          "on_accent": "oklch(22.1% 0.046 234)",
+          "focus": "oklch(78.0% 0.100 235)",
+          "danger": "oklch(68.3% 0.128 27)",
+          "warning": "oklch(77.8% 0.105 75)",
+          "success": "oklch(86.6% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 16.66,
+          "text/panel": 15.19,
+          "text/raised": 12.4,
+          "dim/ground": 6.2,
+          "dim/panel": 5.65,
+          "dim/raised": 4.61,
+          "outline/ground": 1.7,
+          "outline/panel": 1.55,
+          "outline/raised": 1.27,
+          "outline_strong/ground": 4.12,
+          "outline_strong/panel": 3.75,
+          "outline_strong/raised": 3.06,
+          "focus/ground": 9.89,
+          "focus/panel": 9.01,
+          "focus/raised": 7.36,
+          "accent/ground": 9.89,
+          "accent/panel": 9.01,
+          "accent/raised": 7.36,
+          "on_accent/accent": 8.74,
+          "danger/ground": 6.46,
+          "danger/panel": 5.89,
+          "danger/raised": 4.81,
+          "warning/ground": 9.5,
+          "warning/panel": 8.67,
+          "warning/raised": 7.08,
+          "success/ground": 13.47,
+          "success/panel": 12.28,
+          "success/raised": 10.03,
+          "panel:ground": 1.1,
+          "raised:panel": 1.22
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.283,
+            "protan": 0.281,
+            "deutan": 0.184
+          },
+          "danger~warning": {
+            "normal": 0.135,
+            "protan": 0.143,
+            "deutan": 0.1
+          },
+          "warning~success": {
+            "normal": 0.172,
+            "protan": 0.161,
+            "deutan": 0.124
+          },
+          "accent~danger": {
+            "normal": 0.241,
+            "protan": 0.219,
+            "deutan": 0.187
+          },
+          "accent~warning": {
+            "normal": 0.201,
+            "protan": 0.179,
+            "deutan": 0.201
+          },
+          "accent~success": {
+            "normal": 0.144,
+            "protan": 0.145,
+            "deutan": 0.139
+          }
+        }
+      }
+    },
+    {
+      "id": "kelp-amber",
+      "name": "Kelp and amber",
+      "idea": "deep sea-green greys with amber, like a ship's instrument light; dark text on the amber",
+      "for": "maps, field tools, night use, data watched for hours",
+      "accent_is_fill_only": {
+        "light": true,
+        "dark": false
+      },
+      "light": {
+        "colours": {
+          "ground": "#e2f5f4",
+          "panel": "#f8ffff",
+          "raised": "#d1edec",
+          "outline": "#c6e3e3",
+          "outline_strong": "#6a8988",
+          "text": "#082424",
+          "dim": "#436e6e",
+          "accent": "#fcaa2b",
+          "on_accent": "#281600",
+          "focus": "#b67600",
+          "danger": "#990e13",
+          "warning": "#a15100",
+          "success": "#007553"
+        },
+        "oklch": {
+          "ground": "oklch(95.6% 0.020 193)",
+          "panel": "oklch(99.5% 0.007 197)",
+          "raised": "oklch(92.5% 0.029 194)",
+          "outline": "oklch(89.5% 0.031 197)",
+          "outline_strong": "oklch(60.6% 0.035 194)",
+          "text": "oklch(23.9% 0.033 195)",
+          "dim": "oklch(50.7% 0.048 196)",
+          "accent": "oklch(79.9% 0.160 72)",
+          "on_accent": "oklch(22.0% 0.047 71)",
+          "focus": "oklch(61.8% 0.133 72)",
+          "danger": "oklch(43.5% 0.169 27)",
+          "warning": "oklch(52.3% 0.130 55)",
+          "success": "oklch(49.8% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 14.44,
+          "text/panel": 16.1,
+          "text/raised": 13.23,
+          "dim/ground": 5.04,
+          "dim/panel": 5.61,
+          "dim/raised": 4.61,
+          "outline/ground": 1.2,
+          "outline/panel": 1.34,
+          "outline/raised": 1.1,
+          "outline_strong/ground": 3.35,
+          "outline_strong/panel": 3.74,
+          "outline_strong/raised": 3.07,
+          "focus/ground": 3.33,
+          "focus/panel": 3.72,
+          "focus/raised": 3.05,
+          "accent/ground": 1.7,
+          "accent/panel": 1.9,
+          "accent/raised": 1.56,
+          "on_accent/accent": 9.07,
+          "danger/ground": 7.67,
+          "danger/panel": 8.55,
+          "danger/raised": 7.02,
+          "warning/ground": 5.04,
+          "warning/panel": 5.62,
+          "warning/raised": 4.61,
+          "success/ground": 5.07,
+          "success/panel": 5.65,
+          "success/raised": 4.64,
+          "panel:ground": 1.11,
+          "raised:panel": 1.22
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.265,
+            "protan": 0.201,
+            "deutan": 0.091
+          },
+          "danger~warning": {
+            "normal": 0.12,
+            "protan": 0.144,
+            "deutan": 0.086
+          },
+          "warning~success": {
+            "normal": 0.195,
+            "protan": 0.087,
+            "deutan": 0.098
+          },
+          "accent~danger": {
+            "normal": 0.385,
+            "protan": 0.431,
+            "deutan": 0.366
+          },
+          "accent~warning": {
+            "normal": 0.281,
+            "protan": 0.288,
+            "deutan": 0.28
+          },
+          "accent~success": {
+            "normal": 0.359,
+            "protan": 0.245,
+            "deutan": 0.34
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#021010",
+          "panel": "#0c1c1c",
+          "raised": "#1d2e2d",
+          "outline": "#27403f",
+          "outline_strong": "#5c7a7a",
+          "text": "#e2f2f2",
+          "dim": "#739b9a",
+          "accent": "#ffb346",
+          "on_accent": "#281600",
+          "focus": "#ffb346",
+          "danger": "#df7a6f",
+          "warning": "#f2a481",
+          "success": "#8febc3"
+        },
+        "oklch": {
+          "ground": "oklch(15.9% 0.023 195)",
+          "panel": "oklch(21.2% 0.022 196)",
+          "raised": "oklch(28.6% 0.023 191)",
+          "outline": "oklch(35.1% 0.031 193)",
+          "outline_strong": "oklch(55.6% 0.034 196)",
+          "text": "oklch(94.9% 0.017 197)",
+          "dim": "oklch(66.0% 0.044 194)",
+          "accent": "oklch(82.1% 0.149 72)",
+          "on_accent": "oklch(22.0% 0.047 71)",
+          "focus": "oklch(82.1% 0.149 72)",
+          "danger": "oklch(68.9% 0.127 27)",
+          "warning": "oklch(78.7% 0.105 45)",
+          "success": "oklch(87.1% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 16.8,
+          "text/panel": 15.2,
+          "text/raised": 12.3,
+          "dim/ground": 6.35,
+          "dim/panel": 5.74,
+          "dim/raised": 4.65,
+          "outline/ground": 1.74,
+          "outline/panel": 1.58,
+          "outline/raised": 1.28,
+          "outline_strong/ground": 4.17,
+          "outline_strong/panel": 3.77,
+          "outline_strong/raised": 3.05,
+          "focus/ground": 10.87,
+          "focus/panel": 9.84,
+          "focus/raised": 7.96,
+          "accent/ground": 10.87,
+          "accent/panel": 9.84,
+          "accent/raised": 7.96,
+          "on_accent/accent": 9.78,
+          "danger/ground": 6.6,
+          "danger/panel": 5.97,
+          "danger/raised": 4.83,
+          "warning/ground": 9.59,
+          "warning/panel": 8.68,
+          "warning/raised": 7.02,
+          "success/ground": 13.69,
+          "success/panel": 12.38,
+          "success/raised": 10.02,
+          "panel:ground": 1.11,
+          "raised:panel": 1.24
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.283,
+            "protan": 0.28,
+            "deutan": 0.183
+          },
+          "danger~warning": {
+            "normal": 0.106,
+            "protan": 0.118,
+            "deutan": 0.097
+          },
+          "warning~success": {
+            "normal": 0.2,
+            "protan": 0.166,
+            "deutan": 0.102
+          },
+          "accent~danger": {
+            "normal": 0.17,
+            "protan": 0.181,
+            "deutan": 0.155
+          },
+          "accent~warning": {
+            "normal": 0.081,
+            "protan": 0.085,
+            "deutan": 0.08
+          },
+          "accent~success": {
+            "normal": 0.193,
+            "protan": 0.161,
+            "deutan": 0.144
+          }
+        }
+      }
+    },
+    {
+      "id": "moss-copper",
+      "name": "Moss and copper",
+      "idea": "mossy greys with a burnt copper; earthy but not beige, sans-serif, no paper texture",
+      "for": "gardening, food, outdoors, craft and maker tools",
+      "accent_is_fill_only": {
+        "light": false,
+        "dark": false
+      },
+      "accent_lightness_moved": {
+        "light": 0.09
+      },
+      "light": {
+        "colours": {
+          "ground": "#eef2e8",
+          "panel": "#fcfefa",
+          "raised": "#e3e9da",
+          "outline": "#d9dfcf",
+          "outline_strong": "#7e8574",
+          "text": "#1d2115",
+          "dim": "#616953",
+          "accent": "#c86d41",
+          "on_accent": "#2d1205",
+          "focus": "#c66a3f",
+          "danger": "#990c12",
+          "warning": "#a05100",
+          "success": "#006558"
+        },
+        "oklch": {
+          "ground": "oklch(95.5% 0.014 125)",
+          "panel": "oklch(99.4% 0.006 129)",
+          "raised": "oklch(92.5% 0.021 125)",
+          "outline": "oklch(89.5% 0.022 124)",
+          "outline_strong": "oklch(60.6% 0.026 125)",
+          "text": "oklch(24.0% 0.023 123)",
+          "dim": "oklch(50.7% 0.035 124)",
+          "accent": "oklch(63.0% 0.129 45)",
+          "on_accent": "oklch(22.0% 0.050 46)",
+          "focus": "oklch(62.2% 0.130 45)",
+          "danger": "oklch(43.4% 0.170 27)",
+          "warning": "oklch(52.2% 0.129 55)",
+          "success": "oklch(45.4% 0.082 180)"
+        },
+        "contrast": {
+          "text/ground": 14.45,
+          "text/panel": 16.16,
+          "text/raised": 13.22,
+          "dim/ground": 5.06,
+          "dim/panel": 5.66,
+          "dim/raised": 4.63,
+          "outline/ground": 1.2,
+          "outline/panel": 1.34,
+          "outline/raised": 1.1,
+          "outline_strong/ground": 3.37,
+          "outline_strong/panel": 3.77,
+          "outline_strong/raised": 3.08,
+          "focus/ground": 3.34,
+          "focus/panel": 3.74,
+          "focus/raised": 3.06,
+          "accent/ground": 3.23,
+          "accent/panel": 3.62,
+          "accent/raised": 2.96,
+          "on_accent/accent": 4.77,
+          "danger/ground": 7.66,
+          "danger/panel": 8.57,
+          "danger/raised": 7.01,
+          "warning/ground": 5.04,
+          "warning/panel": 5.64,
+          "warning/raised": 4.61,
+          "success/ground": 6.16,
+          "success/panel": 6.89,
+          "success/raised": 5.64,
+          "panel:ground": 1.12,
+          "raised:panel": 1.22
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.247,
+            "protan": 0.159,
+            "deutan": 0.103
+          },
+          "danger~warning": {
+            "normal": 0.12,
+            "protan": 0.145,
+            "deutan": 0.086
+          },
+          "warning~success": {
+            "normal": 0.201,
+            "protan": 0.09,
+            "deutan": 0.142
+          },
+          "accent~danger": {
+            "normal": 0.205,
+            "protan": 0.243,
+            "deutan": 0.192
+          },
+          "accent~warning": {
+            "normal": 0.111,
+            "protan": 0.107,
+            "deutan": 0.108
+          },
+          "accent~success": {
+            "normal": 0.264,
+            "protan": 0.11,
+            "deutan": 0.214
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#0c0f07",
+          "panel": "#171a12",
+          "raised": "#282c23",
+          "outline": "#383d30",
+          "outline_strong": "#707766",
+          "text": "#ecf0e7",
+          "dim": "#8d9681",
+          "accent": "#e5946f",
+          "on_accent": "#2d1205",
+          "focus": "#e5946f",
+          "danger": "#dc7790",
+          "warning": "#ecba74",
+          "success": "#9dfad2"
+        },
+        "oklch": {
+          "ground": "oklch(16.2% 0.017 124)",
+          "panel": "oklch(21.2% 0.016 124)",
+          "raised": "oklch(28.6% 0.017 127)",
+          "outline": "oklch(35.1% 0.023 125)",
+          "outline_strong": "oklch(55.8% 0.027 126)",
+          "text": "oklch(95.0% 0.013 126)",
+          "dim": "oklch(66.0% 0.032 126)",
+          "accent": "oklch(74.1% 0.111 45)",
+          "on_accent": "oklch(22.0% 0.050 46)",
+          "focus": "oklch(74.1% 0.111 45)",
+          "danger": "oklch(68.9% 0.128 5)",
+          "warning": "oklch(81.9% 0.105 75)",
+          "success": "oklch(91.6% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 16.73,
+          "text/panel": 15.24,
+          "text/raised": 12.33,
+          "dim/ground": 6.27,
+          "dim/panel": 5.71,
+          "dim/raised": 4.62,
+          "outline/ground": 1.73,
+          "outline/panel": 1.57,
+          "outline/raised": 1.27,
+          "outline_strong/ground": 4.16,
+          "outline_strong/panel": 3.79,
+          "outline_strong/raised": 3.06,
+          "focus/ground": 8.09,
+          "focus/panel": 7.37,
+          "focus/raised": 5.97,
+          "accent/ground": 8.09,
+          "accent/panel": 7.37,
+          "accent/raised": 5.97,
+          "on_accent/accent": 7.33,
+          "danger/ground": 6.52,
+          "danger/panel": 5.94,
+          "danger/raised": 4.8,
+          "warning/ground": 10.89,
+          "warning/panel": 9.93,
+          "warning/raised": 8.03,
+          "success/ground": 15.67,
+          "success/panel": 14.28,
+          "success/raised": 11.55,
+          "panel:ground": 1.1,
+          "raised:panel": 1.24
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.323,
+            "protan": 0.329,
+            "deutan": 0.221
+          },
+          "danger~warning": {
+            "normal": 0.187,
+            "protan": 0.199,
+            "deutan": 0.155
+          },
+          "warning~success": {
+            "normal": 0.178,
+            "protan": 0.17,
+            "deutan": 0.13
+          },
+          "accent~danger": {
+            "normal": 0.098,
+            "protan": 0.103,
+            "deutan": 0.085
+          },
+          "accent~warning": {
+            "normal": 0.096,
+            "protan": 0.104,
+            "deutan": 0.08
+          },
+          "accent~success": {
+            "normal": 0.256,
+            "protan": 0.26,
+            "deutan": 0.184
+          }
+        }
+      }
+    },
+    {
+      "id": "ink-lemon",
+      "name": "Ink and lemon",
+      "idea": "blue-black ink greys with a road-sign lemon fill; the strongest contrast of the set, for a loud brand kept to one place",
+      "for": "transport, events, sports, a tool that must be seen across a room",
+      "accent_is_fill_only": {
+        "light": true,
+        "dark": false
+      },
+      "light": {
+        "colours": {
+          "ground": "#e9f1fb",
+          "panel": "#fcfdff",
+          "raised": "#dce7f6",
+          "outline": "#d2deed",
+          "outline_strong": "#778393",
+          "text": "#17202c",
+          "dim": "#57677d",
+          "accent": "#fce84a",
+          "on_accent": "#1f1b00",
+          "focus": "#918300",
+          "danger": "#980b12",
+          "warning": "#9f5100",
+          "success": "#007453"
+        },
+        "oklch": {
+          "ground": "oklch(95.5% 0.016 254)",
+          "panel": "oklch(99.4% 0.003 265)",
+          "raised": "oklch(92.4% 0.024 256)",
+          "outline": "oklch(89.6% 0.024 254)",
+          "outline_strong": "oklch(60.6% 0.028 256)",
+          "text": "oklch(24.1% 0.027 256)",
+          "dim": "oklch(50.9% 0.040 256)",
+          "accent": "oklch(92.1% 0.170 102)",
+          "on_accent": "oklch(22.0% 0.046 102)",
+          "focus": "oklch(60.4% 0.126 102)",
+          "danger": "oklch(43.2% 0.170 27)",
+          "warning": "oklch(52.0% 0.128 55)",
+          "success": "oklch(49.5% 0.104 165)"
+        },
+        "contrast": {
+          "text/ground": 14.41,
+          "text/panel": 16.13,
+          "text/raised": 13.13,
+          "dim/ground": 5.06,
+          "dim/panel": 5.67,
+          "dim/raised": 4.61,
+          "outline/ground": 1.2,
+          "outline/panel": 1.34,
+          "outline/raised": 1.09,
+          "outline_strong/ground": 3.38,
+          "outline_strong/panel": 3.78,
+          "outline_strong/raised": 3.08,
+          "focus/ground": 3.38,
+          "focus/panel": 3.79,
+          "focus/raised": 3.08,
+          "accent/ground": 1.1,
+          "accent/panel": 1.23,
+          "accent/raised": 1.0,
+          "on_accent/accent": 13.81,
+          "danger/ground": 7.71,
+          "danger/panel": 8.63,
+          "danger/raised": 7.03,
+          "warning/ground": 5.05,
+          "warning/panel": 5.65,
+          "warning/raised": 4.6,
+          "success/ground": 5.09,
+          "success/panel": 5.69,
+          "success/raised": 4.64,
+          "panel:ground": 1.12,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.265,
+            "protan": 0.202,
+            "deutan": 0.092
+          },
+          "danger~warning": {
+            "normal": 0.122,
+            "protan": 0.146,
+            "deutan": 0.087
+          },
+          "warning~success": {
+            "normal": 0.192,
+            "protan": 0.087,
+            "deutan": 0.098
+          },
+          "accent~danger": {
+            "normal": 0.531,
+            "protan": 0.595,
+            "deutan": 0.488
+          },
+          "accent~warning": {
+            "normal": 0.419,
+            "protan": 0.45,
+            "deutan": 0.401
+          },
+          "accent~success": {
+            "normal": 0.452,
+            "protan": 0.404,
+            "deutan": 0.455
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#080e15",
+          "panel": "#131921",
+          "raised": "#242b33",
+          "outline": "#323b48",
+          "outline_strong": "#697585",
+          "text": "#e8eff8",
+          "dim": "#8494a8",
+          "accent": "#f8e445",
+          "on_accent": "#1f1b00",
+          "focus": "#f8e445",
+          "danger": "#de796f",
+          "warning": "#eda676",
+          "success": "#8eeac2"
+        },
+        "oklch": {
+          "ground": "oklch(16.1% 0.018 252)",
+          "panel": "oklch(21.1% 0.018 256)",
+          "raised": "oklch(28.6% 0.018 252)",
+          "outline": "oklch(34.9% 0.026 258)",
+          "outline_strong": "oklch(55.8% 0.029 256)",
+          "text": "oklch(94.9% 0.014 255)",
+          "dim": "oklch(66.1% 0.035 254)",
+          "accent": "oklch(90.9% 0.170 102)",
+          "on_accent": "oklch(22.0% 0.046 102)",
+          "focus": "oklch(90.9% 0.170 102)",
+          "danger": "oklch(68.7% 0.127 27)",
+          "warning": "oklch(78.3% 0.105 55)",
+          "success": "oklch(86.8% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 16.73,
+          "text/panel": 15.25,
+          "text/raised": 12.35,
+          "dim/ground": 6.26,
+          "dim/panel": 5.71,
+          "dim/raised": 4.62,
+          "outline/ground": 1.71,
+          "outline/panel": 1.56,
+          "outline/raised": 1.26,
+          "outline_strong/ground": 4.14,
+          "outline_strong/panel": 3.77,
+          "outline_strong/raised": 3.05,
+          "focus/ground": 14.92,
+          "focus/panel": 13.61,
+          "focus/raised": 11.02,
+          "accent/ground": 14.92,
+          "accent/panel": 13.61,
+          "accent/raised": 11.02,
+          "on_accent/accent": 13.31,
+          "danger/ground": 6.52,
+          "danger/panel": 5.95,
+          "danger/raised": 4.82,
+          "warning/ground": 9.52,
+          "warning/panel": 8.68,
+          "warning/raised": 7.03,
+          "success/ground": 13.56,
+          "success/panel": 12.36,
+          "success/raised": 10.01,
+          "panel:ground": 1.1,
+          "raised:panel": 1.24
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.283,
+            "protan": 0.28,
+            "deutan": 0.182
+          },
+          "danger~warning": {
+            "normal": 0.113,
+            "protan": 0.125,
+            "deutan": 0.098
+          },
+          "warning~success": {
+            "normal": 0.192,
+            "protan": 0.165,
+            "deutan": 0.111
+          },
+          "accent~danger": {
+            "normal": 0.289,
+            "protan": 0.307,
+            "deutan": 0.243
+          },
+          "accent~warning": {
+            "normal": 0.177,
+            "protan": 0.183,
+            "deutan": 0.147
+          },
+          "accent~success": {
+            "normal": 0.159,
+            "protan": 0.131,
+            "deutan": 0.162
+          }
+        }
+      }
+    },
+    {
+      "id": "fjord-jade",
+      "name": "Fjord and jade",
+      "idea": "cold blue-grey with a jade that is bluer than pine and greener than turquoise",
+      "for": "health, science, finance that should feel calm; light-first",
+      "accent_is_fill_only": {
+        "light": false,
+        "dark": false
+      },
+      "light": {
+        "colours": {
+          "ground": "#e5f3f8",
+          "panel": "#fbfeff",
+          "raised": "#d7eaf2",
+          "outline": "#cce0e9",
+          "outline_strong": "#70868f",
+          "text": "#102229",
+          "dim": "#4c6a76",
+          "accent": "#137b5e",
+          "on_accent": "#ffffff",
+          "focus": "#137b5e",
+          "danger": "#8b000b",
+          "warning": "#8c5d00",
+          "success": "#005f63"
+        },
+        "oklch": {
+          "ground": "oklch(95.5% 0.016 221)",
+          "panel": "oklch(99.5% 0.003 220)",
+          "raised": "oklch(92.5% 0.023 225)",
+          "outline": "oklch(89.5% 0.025 227)",
+          "outline_strong": "oklch(60.6% 0.029 225)",
+          "text": "oklch(24.0% 0.027 225)",
+          "dim": "oklch(50.6% 0.040 225)",
+          "accent": "oklch(52.0% 0.100 168)",
+          "on_accent": "oklch(100.0% 0.000 90)",
+          "focus": "oklch(52.0% 0.100 168)",
+          "danger": "oklch(40.1% 0.163 27)",
+          "warning": "oklch(51.6% 0.109 75)",
+          "success": "oklch(44.1% 0.075 200)"
+        },
+        "contrast": {
+          "text/ground": 14.43,
+          "text/panel": 16.15,
+          "text/raised": 13.21,
+          "dim/ground": 5.1,
+          "dim/panel": 5.71,
+          "dim/raised": 4.67,
+          "outline/ground": 1.2,
+          "outline/panel": 1.35,
+          "outline/raised": 1.1,
+          "outline_strong/ground": 3.37,
+          "outline_strong/panel": 3.77,
+          "outline_strong/raised": 3.08,
+          "focus/ground": 4.6,
+          "focus/panel": 5.15,
+          "focus/raised": 4.21,
+          "accent/ground": 4.6,
+          "accent/panel": 5.15,
+          "accent/raised": 4.21,
+          "on_accent/accent": 5.22,
+          "danger/ground": 8.8,
+          "danger/panel": 9.86,
+          "danger/raised": 8.06,
+          "warning/ground": 5.03,
+          "warning/panel": 5.63,
+          "warning/raised": 4.6,
+          "success/ground": 6.57,
+          "success/panel": 7.36,
+          "success/raised": 6.01,
+          "panel:ground": 1.12,
+          "raised:panel": 1.22
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.241,
+            "protan": 0.183,
+            "deutan": 0.125
+          },
+          "danger~warning": {
+            "normal": 0.168,
+            "protan": 0.195,
+            "deutan": 0.112
+          },
+          "warning~success": {
+            "normal": 0.18,
+            "protan": 0.121,
+            "deutan": 0.165
+          },
+          "accent~danger": {
+            "normal": 0.276,
+            "protan": 0.256,
+            "deutan": 0.132
+          },
+          "accent~warning": {
+            "normal": 0.152,
+            "protan": 0.099,
+            "deutan": 0.099
+          },
+          "accent~success": {
+            "normal": 0.095,
+            "protan": 0.098,
+            "deutan": 0.091
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#050f13",
+          "panel": "#101b1f",
+          "raised": "#212c31",
+          "outline": "#2c3d45",
+          "outline_strong": "#627881",
+          "text": "#e5f1f6",
+          "dim": "#7b97a2",
+          "accent": "#6fd5b0",
+          "on_accent": "#002117",
+          "focus": "#6fd5b0",
+          "danger": "#de796f",
+          "warning": "#dfae67",
+          "success": "#77eaf0"
+        },
+        "oklch": {
+          "ground": "oklch(16.0% 0.018 223)",
+          "panel": "oklch(21.4% 0.018 223)",
+          "raised": "oklch(28.5% 0.018 227)",
+          "outline": "oklch(34.9% 0.026 229)",
+          "outline_strong": "oklch(55.8% 0.029 225)",
+          "text": "oklch(95.1% 0.014 224)",
+          "dim": "oklch(65.9% 0.035 224)",
+          "accent": "oklch(80.1% 0.111 168)",
+          "on_accent": "oklch(22.0% 0.044 169)",
+          "focus": "oklch(80.1% 0.111 168)",
+          "danger": "oklch(68.7% 0.127 27)",
+          "warning": "oklch(78.1% 0.106 75)",
+          "success": "oklch(87.2% 0.105 200)"
+        },
+        "contrast": {
+          "text/ground": 16.83,
+          "text/panel": 15.22,
+          "text/raised": 12.42,
+          "dim/ground": 6.26,
+          "dim/panel": 5.67,
+          "dim/raised": 4.62,
+          "outline/ground": 1.72,
+          "outline/panel": 1.55,
+          "outline/raised": 1.27,
+          "outline_strong/ground": 4.17,
+          "outline_strong/panel": 3.77,
+          "outline_strong/raised": 3.08,
+          "focus/ground": 10.9,
+          "focus/panel": 9.86,
+          "focus/raised": 8.05,
+          "accent/ground": 10.9,
+          "accent/panel": 9.86,
+          "accent/raised": 8.05,
+          "on_accent/accent": 9.61,
+          "danger/ground": 6.52,
+          "danger/panel": 5.9,
+          "danger/raised": 4.81,
+          "warning/ground": 9.58,
+          "warning/panel": 8.67,
+          "warning/raised": 7.07,
+          "success/ground": 13.66,
+          "success/panel": 12.36,
+          "success/raised": 10.08,
+          "panel:ground": 1.11,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.297,
+            "protan": 0.295,
+            "deutan": 0.214
+          },
+          "danger~warning": {
+            "normal": 0.136,
+            "protan": 0.144,
+            "deutan": 0.1
+          },
+          "warning~success": {
+            "normal": 0.208,
+            "protan": 0.199,
+            "deutan": 0.181
+          },
+          "accent~danger": {
+            "normal": 0.252,
+            "protan": 0.215,
+            "deutan": 0.121
+          },
+          "accent~warning": {
+            "normal": 0.157,
+            "protan": 0.105,
+            "deutan": 0.097
+          },
+          "accent~success": {
+            "normal": 0.093,
+            "protan": 0.095,
+            "deutan": 0.095
+          }
+        }
+      }
+    },
+    {
+      "id": "sandstone-carbon",
+      "name": "Sandstone and carbon",
+      "idea": "pale sandstone greys (yellower than beige, no serif) and no accent hue at all: the main button is near-black (near-white in dark), as Schoger does when a brand colour won't carry text; colour is left entirely to meaning",
+      "for": "education, reference, course sites, archives, any app whose content is the colour",
+      "accent_is_fill_only": {
+        "light": false,
+        "dark": false
+      },
+      "light": {
+        "colours": {
+          "ground": "#f7efe3",
+          "panel": "#fffdfb",
+          "raised": "#f1e4d4",
+          "outline": "#e8dac8",
+          "outline_strong": "#8e806e",
+          "text": "#281d0e",
+          "dim": "#75634a",
+          "accent": "#2a2620",
+          "on_accent": "#ffffff",
+          "focus": "#2a2620",
+          "danger": "#980b12",
+          "warning": "#9e5000",
+          "success": "#007453"
+        },
+        "oklch": {
+          "ground": "oklch(95.5% 0.018 78)",
+          "panel": "oklch(99.5% 0.003 68)",
+          "raised": "oklch(92.5% 0.026 73)",
+          "outline": "oklch(89.5% 0.029 74)",
+          "outline_strong": "oklch(60.7% 0.031 74)",
+          "text": "oklch(24.0% 0.031 74)",
+          "dim": "oklch(51.0% 0.044 76)",
+          "accent": "oklch(27.1% 0.012 78)",
+          "on_accent": "oklch(100.0% 0.000 90)",
+          "focus": "oklch(27.1% 0.012 78)",
+          "danger": "oklch(43.2% 0.170 27)",
+          "warning": "oklch(51.7% 0.128 55)",
+          "success": "oklch(49.5% 0.104 165)"
+        },
+        "contrast": {
+          "text/ground": 14.47,
+          "text/panel": 16.27,
+          "text/raised": 13.2,
+          "dim/ground": 5.06,
+          "dim/panel": 5.69,
+          "dim/raised": 4.61,
+          "outline/ground": 1.2,
+          "outline/panel": 1.35,
+          "outline/raised": 1.1,
+          "outline_strong/ground": 3.37,
+          "outline_strong/panel": 3.79,
+          "outline_strong/raised": 3.07,
+          "focus/ground": 13.18,
+          "focus/panel": 14.82,
+          "focus/raised": 12.02,
+          "accent/ground": 13.18,
+          "accent/panel": 14.82,
+          "accent/raised": 12.02,
+          "on_accent/accent": 15.04,
+          "danger/ground": 7.7,
+          "danger/panel": 8.65,
+          "danger/raised": 7.02,
+          "warning/ground": 5.11,
+          "warning/panel": 5.75,
+          "warning/raised": 4.66,
+          "success/ground": 5.08,
+          "success/panel": 5.71,
+          "success/raised": 4.63,
+          "panel:ground": 1.12,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.265,
+            "protan": 0.202,
+            "deutan": 0.092
+          },
+          "danger~warning": {
+            "normal": 0.119,
+            "protan": 0.143,
+            "deutan": 0.083
+          },
+          "warning~success": {
+            "normal": 0.192,
+            "protan": 0.089,
+            "deutan": 0.097
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#120c04",
+          "panel": "#1e170e",
+          "raised": "#30291f",
+          "outline": "#43392a",
+          "outline_strong": "#7f7260",
+          "text": "#f5ede3",
+          "dim": "#a29078",
+          "accent": "#ece7e1",
+          "on_accent": "#271700",
+          "focus": "#ece7e1",
+          "danger": "#de796f",
+          "warning": "#eca675",
+          "success": "#8eeac2"
+        },
+        "oklch": {
+          "ground": "oklch(15.9% 0.021 78)",
+          "panel": "oklch(21.0% 0.020 73)",
+          "raised": "oklch(28.5% 0.020 77)",
+          "outline": "oklch(35.1% 0.028 78)",
+          "outline_strong": "oklch(55.9% 0.031 76)",
+          "text": "oklch(95.0% 0.016 74)",
+          "dim": "oklch(66.3% 0.040 75)",
+          "accent": "oklch(93.0% 0.010 73)",
+          "on_accent": "oklch(22.1% 0.046 75)",
+          "focus": "oklch(93.0% 0.010 73)",
+          "danger": "oklch(68.7% 0.127 27)",
+          "warning": "oklch(78.2% 0.105 56)",
+          "success": "oklch(86.8% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 16.76,
+          "text/panel": 15.29,
+          "text/raised": 12.38,
+          "dim/ground": 6.29,
+          "dim/panel": 5.74,
+          "dim/raised": 4.65,
+          "outline/ground": 1.72,
+          "outline/panel": 1.57,
+          "outline/raised": 1.27,
+          "outline_strong/ground": 4.15,
+          "outline_strong/panel": 3.78,
+          "outline_strong/raised": 3.06,
+          "focus/ground": 15.82,
+          "focus/panel": 14.43,
+          "focus/raised": 11.68,
+          "accent/ground": 15.82,
+          "accent/panel": 14.43,
+          "accent/raised": 11.68,
+          "on_accent/accent": 14.13,
+          "danger/ground": 6.55,
+          "danger/panel": 5.97,
+          "danger/raised": 4.83,
+          "warning/ground": 9.52,
+          "warning/panel": 8.68,
+          "warning/raised": 7.03,
+          "success/ground": 13.61,
+          "success/panel": 12.41,
+          "success/raised": 10.05,
+          "panel:ground": 1.1,
+          "raised:panel": 1.24
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.283,
+            "protan": 0.28,
+            "deutan": 0.182
+          },
+          "danger~warning": {
+            "normal": 0.113,
+            "protan": 0.125,
+            "deutan": 0.097
+          },
+          "warning~success": {
+            "normal": 0.192,
+            "protan": 0.166,
+            "deutan": 0.112
+          }
+        }
+      }
+    },
+    {
+      "id": "charcoal-signal",
+      "name": "Charcoal and signal red-orange",
+      "idea": "warm charcoal with a signal red-orange: the riskiest of the set, kept because many good brands are red",
+      "for": "media, news, a brand that is red already",
+      "note": "accent and danger are close in hue, so danger here is a darker crimson AND always an icon plus words",
+      "accent_is_fill_only": {
+        "light": false,
+        "dark": false
+      },
+      "accent_lightness_moved": {
+        "light": 0.05
+      },
+      "light": {
+        "colours": {
+          "ground": "#f5efec",
+          "panel": "#fffdfc",
+          "raised": "#ede4e1",
+          "outline": "#e3dad7",
+          "outline_strong": "#8a807d",
+          "text": "#241d1b",
+          "dim": "#70635f",
+          "accent": "#e45128",
+          "on_accent": "#2e1109",
+          "focus": "#e45128",
+          "danger": "#b23571",
+          "warning": "#5c3b00",
+          "success": "#006145"
+        },
+        "oklch": {
+          "ground": "oklch(95.6% 0.008 49)",
+          "panel": "oklch(99.5% 0.003 49)",
+          "raised": "oklch(92.5% 0.011 39)",
+          "outline": "oklch(89.5% 0.011 39)",
+          "outline_strong": "oklch(60.8% 0.013 37)",
+          "text": "oklch(23.8% 0.012 36)",
+          "dim": "oklch(51.1% 0.018 38)",
+          "accent": "oklch(63.0% 0.190 36)",
+          "on_accent": "oklch(22.1% 0.050 36)",
+          "focus": "oklch(63.0% 0.190 36)",
+          "danger": "oklch(53.2% 0.170 355)",
+          "warning": "oklch(38.2% 0.081 74)",
+          "success": "oklch(43.7% 0.091 165)"
+        },
+        "contrast": {
+          "text/ground": 14.56,
+          "text/panel": 16.35,
+          "text/raised": 13.25,
+          "dim/ground": 5.07,
+          "dim/panel": 5.69,
+          "dim/raised": 4.61,
+          "outline/ground": 1.21,
+          "outline/panel": 1.36,
+          "outline/raised": 1.1,
+          "outline_strong/ground": 3.37,
+          "outline_strong/panel": 3.79,
+          "outline_strong/raised": 3.07,
+          "focus/ground": 3.35,
+          "focus/panel": 3.76,
+          "focus/raised": 3.05,
+          "accent/ground": 3.35,
+          "accent/panel": 3.76,
+          "accent/raised": 3.05,
+          "on_accent/accent": 4.59,
+          "danger/ground": 5.07,
+          "danger/panel": 5.69,
+          "danger/raised": 4.61,
+          "warning/ground": 8.86,
+          "warning/panel": 9.95,
+          "warning/raised": 8.07,
+          "success/ground": 6.6,
+          "success/panel": 7.41,
+          "success/raised": 6.0,
+          "panel:ground": 1.12,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.277,
+            "protan": 0.091,
+            "deutan": 0.104
+          },
+          "danger~warning": {
+            "normal": 0.229,
+            "protan": 0.158,
+            "deutan": 0.175
+          },
+          "warning~success": {
+            "normal": 0.135,
+            "protan": 0.116,
+            "deutan": 0.083
+          },
+          "accent~danger": {
+            "normal": 0.16,
+            "protan": 0.165,
+            "deutan": 0.168
+          },
+          "accent~warning": {
+            "normal": 0.283,
+            "protan": 0.17,
+            "deutan": 0.259
+          },
+          "accent~success": {
+            "normal": 0.322,
+            "protan": 0.083,
+            "deutan": 0.233
+          }
+        }
+      },
+      "dark": {
+        "colours": {
+          "ground": "#100c0b",
+          "panel": "#1c1816",
+          "raised": "#2e2927",
+          "outline": "#403936",
+          "outline_strong": "#7b726f",
+          "text": "#f3edeb",
+          "dim": "#9c908c",
+          "accent": "#f5714e",
+          "on_accent": "#2e1109",
+          "focus": "#f5714e",
+          "danger": "#db7790",
+          "warning": "#eca675",
+          "success": "#8eeac2"
+        },
+        "oklch": {
+          "ground": "oklch(15.9% 0.007 34)",
+          "panel": "oklch(21.3% 0.007 48)",
+          "raised": "oklch(28.6% 0.008 43)",
+          "outline": "oklch(35.1% 0.011 45)",
+          "outline_strong": "oklch(55.9% 0.012 39)",
+          "text": "oklch(95.0% 0.007 39)",
+          "dim": "oklch(66.3% 0.016 39)",
+          "accent": "oklch(70.1% 0.170 36)",
+          "on_accent": "oklch(22.1% 0.050 36)",
+          "focus": "oklch(70.1% 0.170 36)",
+          "danger": "oklch(68.8% 0.127 5)",
+          "warning": "oklch(78.2% 0.105 56)",
+          "success": "oklch(86.8% 0.105 165)"
+        },
+        "contrast": {
+          "text/ground": 16.79,
+          "text/panel": 15.21,
+          "text/raised": 12.39,
+          "dim/ground": 6.28,
+          "dim/panel": 5.69,
+          "dim/raised": 4.64,
+          "outline/ground": 1.72,
+          "outline/panel": 1.56,
+          "outline/raised": 1.27,
+          "outline_strong/ground": 4.15,
+          "outline_strong/panel": 3.76,
+          "outline_strong/raised": 3.06,
+          "focus/ground": 6.81,
+          "focus/panel": 6.17,
+          "focus/raised": 5.03,
+          "accent/ground": 6.81,
+          "accent/panel": 6.17,
+          "accent/raised": 5.03,
+          "on_accent/accent": 6.13,
+          "danger/ground": 6.53,
+          "danger/panel": 5.92,
+          "danger/raised": 4.82,
+          "warning/ground": 9.52,
+          "warning/panel": 8.63,
+          "warning/raised": 7.03,
+          "success/ground": 13.62,
+          "success/panel": 12.33,
+          "success/raised": 10.05,
+          "panel:ground": 1.1,
+          "raised:panel": 1.23
+        },
+        "cvd_oklab_distance": {
+          "danger~success": {
+            "normal": 0.291,
+            "protan": 0.283,
+            "deutan": 0.175
+          },
+          "danger~warning": {
+            "normal": 0.138,
+            "protan": 0.147,
+            "deutan": 0.12
+          },
+          "warning~success": {
+            "normal": 0.192,
+            "protan": 0.166,
+            "deutan": 0.112
+          },
+          "accent~danger": {
+            "normal": 0.09,
+            "protan": 0.093,
+            "deutan": 0.099
+          },
+          "accent~warning": {
+            "normal": 0.114,
+            "protan": 0.127,
+            "deutan": 0.08
+          },
+          "accent~success": {
+            "normal": 0.301,
+            "protan": 0.291,
+            "deutan": 0.187
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+/* Every decision in one place. A component never contains a colour, a font or a radius of its own.
+   light-dark() picks by color-scheme, so each palette is written once. (Chrome 123, Firefox 120, Safari 17.5 and later.) */
+:root {
+  color-scheme: light dark;
+
+  /* Soft: olive, white, marigold */
+  --ground: light-dark(#d9ddcb, #070806);
+  --panel: light-dark(#fdfdfa, #252722);
+  --lift: light-dark(#eceee2, #3a3d35);
+  --text: light-dark(#23271a, #ecece5);
+  --dim: light-dark(#5a614a, #b8bcae);
+  --accent: light-dark(#f2b51d, #f0bf45);
+  --on-accent: #2b2105;
+  --focus: light-dark(#66732f, #d2dc9a);
+  --tint: light-dark(#fbe6ac, #4d3f17);
+  --outline: light-dark(#dcdfce, #454840);
+
+  /* Derived: the same for every palette */
+  --outline-strong: color-mix(in srgb, var(--text) 32%, var(--panel));
+  --need: light-dark(var(--accent), var(--tint));        /* the row that needs you: loud in light, a tint in dark */
+  --on-need: light-dark(var(--on-accent), var(--text));
+  --need-icon: light-dark(var(--on-accent), var(--accent));
+  --hover: color-mix(in srgb, currentColor 10%, transparent);
+  --press: color-mix(in srgb, currentColor 16%, transparent);
+  --lifted: 0 12px 32px light-dark(#1f261c38, #000a);
+  --shade: #07080680;
+
+  /* Meaning */
+  --danger: light-dark(#a1401f, #f6b29a);
+  --add: light-dark(#e0f0d3, #2c4323);
+  --del: light-dark(#fadfd3, #4f3026);
+
+  /* Code: three inks. Never the accent. */
+  --code-word: light-dark(#42691c, #b5d98a);
+  --code-text: light-dark(#a1401f, #f2ad92);
+  --code-name: light-dark(#1f6358, #9fd3c7);
+
+  /* Type */
+  --sans: "Figtree", "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "IBM Plex Sans Arabic", monospace;
+  --big: 22px;
+  --body: 16px;
+  --small: 13px;
+
+  /* Time: out is shorter than in, large is slower than small. What each is for: references/motion.md */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.2, 0, 0, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 0.12s;
+  --t-small: 0.14s;
+  --t-mid: 0.2s;
+  --t-large: 0.3s;
+  --t-gone: 0.11s;
+
+  /* Shape: a child is less round than its parent */
+  --r-pane: 26px;
+  --r-row: 18px;
+  --r-control: 14px;
+  --r-small: 10px;
+  --control: 40px;
+}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+/* Margin: white, sage, pine */
+[data-palette="margin"] {
+  --ground: light-dark(#e3e9e4, #1c2722); --panel: light-dark(#ffffff, #111815); --lift: light-dark(#e3e9e4, #1c2722);
+  --text: light-dark(#16211b, #e6eee9); --dim: light-dark(#54635a, #9aada2); --accent: light-dark(#0b5a3e, #7fd6ab); --on-accent: light-dark(#ffffff, #05281a);
+  --focus: var(--accent); --tint: light-dark(#d3ebdf, #1d4434); --outline: light-dark(#ccd6ce, #2f3d36);
+  --sans: "Schibsted Grotesk", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --r-pane: 8px; --r-row: 8px; --r-control: 6px; --r-small: 4px;
+}
+/* Columns: petrol, coral */
+[data-palette="columns"] {
+  --ground: light-dark(#dbe5e5, #0b1719); --panel: light-dark(#f9fbfb, #13262a); --lift: light-dark(#e9f0f0, #1c343a);
+  --text: light-dark(#122426, #e4efef); --dim: light-dark(#4c6466, #93aeb1); --accent: light-dark(#b8452a, #ff9473); --on-accent: light-dark(#ffffff, #3a1206);
+  --focus: var(--accent); --tint: light-dark(#fbdcd2, #5a2b1f); --outline: light-dark(#c9d7d8, #28454c);
+  --sans: "Onest", "IBM Plex Sans Arabic", system-ui, sans-serif; --body: 15px;
+  --r-pane: 12px; --r-row: 8px; --r-control: 8px; --r-small: 6px; --control: 36px;
+}
+/* Windows: mica grey, white, blue */
+[data-palette="windows"] {
+  --ground: light-dark(#eef1f5, #1c1f23); --panel: light-dark(#ffffff, #282b30); --lift: light-dark(#f0f2f5, #32363c);
+  --text: light-dark(#1b1b1b, #ffffff); --dim: light-dark(#5c6066, #b4b9c0); --accent: light-dark(#0f6cbd, #62abf5); --on-accent: light-dark(#ffffff, #1c1f23);
+  --focus: var(--text); --tint: light-dark(#dcebf9, #1d3d5c); --outline: light-dark(#e1e4e9, #3c4148);
+  --sans: "Segoe UI Variable Text", "Segoe UI", "IBM Plex Sans Arabic", system-ui, sans-serif; --body: 14px; --small: 12px; --big: 20px;
+  --r-pane: 8px; --r-row: 6px; --r-control: 4px; --r-small: 4px; --control: 32px;
+}
+/* Workbench: graphite, turquoise */
+[data-palette="workbench"] {
+  --ground: light-dark(#dfe3e8, #14181d); --panel: light-dark(#f8f9fb, #1e242b); --lift: light-dark(#e9ecf1, #2a323b);
+  --text: light-dark(#1a1f27, #e6eaef); --dim: light-dark(#545e6c, #98a4b3); --accent: light-dark(#007a70, #2fd3c3); --on-accent: light-dark(#ffffff, #03241f);
+  --focus: var(--accent); --tint: light-dark(#c9ebe6, #12443f); --outline: light-dark(#cfd5dd, #343d48);
+  --sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; --body: 13px; --small: 12px; --big: 18px;
+  --r-pane: 4px; --r-row: 4px; --r-control: 4px; --r-small: 3px; --control: 28px;
+}
+/* Quiet: plum, rose */
+[data-palette="quiet"] {
+  --ground: light-dark(#f0ebed, #161113); --panel: light-dark(#fffdfd, #1f191c); --lift: light-dark(#f4eef1, #2a2226);
+  --text: light-dark(#261b20, #f1e9ec); --dim: light-dark(#6f5e66, #ab9ba2); --accent: light-dark(#a82a56, #f094b0); --on-accent: light-dark(#ffffff, #33101d);
+  --focus: var(--accent); --tint: light-dark(#f8d9e3, #52202f); --outline: light-dark(#e4dbdf, #362c31);
+  --sans: "Hanken Grotesk", "IBM Plex Sans Arabic", system-ui, sans-serif; --body: 15px;
+  --r-pane: 14px; --r-row: 10px; --r-control: 8px; --r-small: 6px; --control: 36px;
+}
+
+/* Ten more, measured by scripts/palettes.py (every pair on the final hex; danger, warning, success and accent kept apart
+   under simulated protanopia and deuteranopia). Font and corners stay the default: change them per project. */
+/* Clay and cobalt: warm clay-tinted greys with one cobalt blue; the warm ground makes the blue look deliberate, not corporate. */
+[data-palette="clay-cobalt"] {
+  --ground: light-dark(#f6eee9, #110c08); --panel: light-dark(#fffdfc, #1d1714); --lift: light-dark(#efe4dd, #2f2925);
+  --text: light-dark(#261d17, #f4ede8); --dim: light-dark(#736358, #9f8f85); --accent: light-dark(#154fc3, #87b1fd); --on-accent: light-dark(#ffffff, #0d1a32);
+  --focus: light-dark(#154fc3, #87b1fd); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#e6dad2, #423832); --outline-strong: light-dark(#8c8078, #7e726a);
+  --danger: light-dark(#980b12, #de796f); --warning: light-dark(#9f5100, #dead67); --success: light-dark(#007453, #8eeac2);
+}
+/* Slate and tangerine: cool blue-grey frame, a hot orange that is only ever the main button and what needs you. */
+[data-palette="slate-tangerine"] {
+  --ground: light-dark(#e9f1f8, #080e13); --panel: light-dark(#fcfeff, #131a1f); --lift: light-dark(#dde8f2, #242b31);
+  --text: light-dark(#172029, #e9eff6); --dim: light-dark(#586877, #8494a2); --accent: light-dark(#e36b00, #ff8f4b); --on-accent: light-dark(#2c1204, #2c1204);
+  --focus: light-dark(#d06410, #ff8f4b); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#d2dee9, #323c44); --outline-strong: light-dark(#78848f, #6a7681);
+  --danger: light-dark(#980b12, #de796f); --warning: light-dark(#a05100, #ffd08e); --success: light-dark(#007553, #6bc7a1);
+}
+/* Graphite and lime: nearly neutral graphite with an electric lime fill and dark text on it; lime is a fill, never text. Accent is fill only in light (never text): give its button a strong-outline border. */
+[data-palette="graphite-lime"] {
+  --ground: light-dark(#eef0f4, #0c0d10); --panel: light-dark(#fdfdff, #17191c); --lift: light-dark(#e4e6ec, #292a2d);
+  --text: light-dark(#1d1f24, #edeef2); --dim: light-dark(#62666e, #8f939a); --accent: light-dark(#b1ef4a, #b1ef4a); --on-accent: light-dark(#141f03, #141f03);
+  --focus: light-dark(#638f00, #b1ef4a); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#dadce2, #383b3f); --outline-strong: light-dark(#7f8288, #717479);
+  --danger: light-dark(#980b12, #de796f); --warning: light-dark(#9f5100, #dead67); --success: light-dark(#007453, #8eeac2);
+}
+/* Brick and sky: rosy brick-tinted greys with a clear sky blue: warm room, cool signal. */
+[data-palette="brick-sky"] {
+  --ground: light-dark(#faedea, #140b09); --panel: light-dark(#fffdfc, #201614); --lift: light-dark(#f4e1de, #322725);
+  --text: light-dark(#2a1b18, #f7ebe9); --dim: light-dark(#7a5f5b, #a58c87); --accent: light-dark(#006c97, #74c2ee); --on-accent: light-dark(#ffffff, #001e2d);
+  --focus: light-dark(#006c97, #74c2ee); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#ebd7d4, #463634); --outline-strong: light-dark(#917d7a, #836f6b);
+  --danger: light-dark(#970911, #dd786d); --warning: light-dark(#9e5000, #dead67); --success: light-dark(#007453, #8de9c2);
+}
+/* Kelp and amber: deep sea-green greys with amber, like a ship's instrument light; dark text on the amber. Accent is fill only in light (never text): give its button a strong-outline border. */
+[data-palette="kelp-amber"] {
+  --ground: light-dark(#e2f5f4, #021010); --panel: light-dark(#f8ffff, #0c1c1c); --lift: light-dark(#d1edec, #1d2e2d);
+  --text: light-dark(#082424, #e2f2f2); --dim: light-dark(#436e6e, #739b9a); --accent: light-dark(#fcaa2b, #ffb346); --on-accent: light-dark(#281600, #281600);
+  --focus: light-dark(#b67600, #ffb346); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#c6e3e3, #27403f); --outline-strong: light-dark(#6a8988, #5c7a7a);
+  --danger: light-dark(#990e13, #df7a6f); --warning: light-dark(#a15100, #f2a481); --success: light-dark(#007553, #8febc3);
+}
+/* Moss and copper: mossy greys with a burnt copper; earthy but not beige, sans-serif, no paper texture. */
+[data-palette="moss-copper"] {
+  --ground: light-dark(#eef2e8, #0c0f07); --panel: light-dark(#fcfefa, #171a12); --lift: light-dark(#e3e9da, #282c23);
+  --text: light-dark(#1d2115, #ecf0e7); --dim: light-dark(#616953, #8d9681); --accent: light-dark(#c86d41, #e5946f); --on-accent: light-dark(#2d1205, #2d1205);
+  --focus: light-dark(#c66a3f, #e5946f); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#d9dfcf, #383d30); --outline-strong: light-dark(#7e8574, #707766);
+  --danger: light-dark(#990c12, #dc7790); --warning: light-dark(#a05100, #ecba74); --success: light-dark(#006558, #9dfad2);
+}
+/* Ink and lemon: blue-black ink greys with a road-sign lemon fill; the strongest contrast of the set, for a loud brand kept to one place. Accent is fill only in light (never text): give its button a strong-outline border. */
+[data-palette="ink-lemon"] {
+  --ground: light-dark(#e9f1fb, #080e15); --panel: light-dark(#fcfdff, #131921); --lift: light-dark(#dce7f6, #242b33);
+  --text: light-dark(#17202c, #e8eff8); --dim: light-dark(#57677d, #8494a8); --accent: light-dark(#fce84a, #f8e445); --on-accent: light-dark(#1f1b00, #1f1b00);
+  --focus: light-dark(#918300, #f8e445); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#d2deed, #323b48); --outline-strong: light-dark(#778393, #697585);
+  --danger: light-dark(#980b12, #de796f); --warning: light-dark(#9f5100, #eda676); --success: light-dark(#007453, #8eeac2);
+}
+/* Fjord and jade: cold blue-grey with a jade that is bluer than pine and greener than turquoise. */
+[data-palette="fjord-jade"] {
+  --ground: light-dark(#e5f3f8, #050f13); --panel: light-dark(#fbfeff, #101b1f); --lift: light-dark(#d7eaf2, #212c31);
+  --text: light-dark(#102229, #e5f1f6); --dim: light-dark(#4c6a76, #7b97a2); --accent: light-dark(#137b5e, #6fd5b0); --on-accent: light-dark(#ffffff, #002117);
+  --focus: light-dark(#137b5e, #6fd5b0); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#cce0e9, #2c3d45); --outline-strong: light-dark(#70868f, #627881);
+  --danger: light-dark(#8b000b, #de796f); --warning: light-dark(#8c5d00, #dfae67); --success: light-dark(#005f63, #77eaf0);
+}
+/* Sandstone and carbon: pale sandstone greys (yellower than beige, no serif) and no accent hue at all: the main button is near-black (near-white in dark), as Schoger does when a brand colour won't carry text; colour is left entirely to meaning. */
+[data-palette="sandstone-carbon"] {
+  --ground: light-dark(#f7efe3, #120c04); --panel: light-dark(#fffdfb, #1e170e); --lift: light-dark(#f1e4d4, #30291f);
+  --text: light-dark(#281d0e, #f5ede3); --dim: light-dark(#75634a, #a29078); --accent: light-dark(#2a2620, #ece7e1); --on-accent: light-dark(#ffffff, #271700);
+  --focus: light-dark(#2a2620, #ece7e1); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#e8dac8, #43392a); --outline-strong: light-dark(#8e806e, #7f7260);
+  --danger: light-dark(#980b12, #de796f); --warning: light-dark(#9e5000, #eca675); --success: light-dark(#007453, #8eeac2);
+}
+/* Charcoal and signal red-orange: warm charcoal with a signal red-orange: the riskiest of the set, kept because many good brands are red. */
+[data-palette="charcoal-signal"] {
+  --ground: light-dark(#f5efec, #100c0b); --panel: light-dark(#fffdfc, #1c1816); --lift: light-dark(#ede4e1, #2e2927);
+  --text: light-dark(#241d1b, #f3edeb); --dim: light-dark(#70635f, #9c908c); --accent: light-dark(#e45128, #f5714e); --on-accent: light-dark(#2e1109, #2e1109);
+  --focus: light-dark(#e45128, #f5714e); --tint: color-mix(in srgb, var(--accent) 22%, var(--panel)); --outline: light-dark(#e3dad7, #403936); --outline-strong: light-dark(#8a807d, #7b726f);
+  --danger: light-dark(#b23571, #db7790); --warning: light-dark(#5c3b00, #eca675); --success: light-dark(#006145, #8eeac2);
+}

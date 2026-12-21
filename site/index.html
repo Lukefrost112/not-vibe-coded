@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>not-vibe-coded: screens that look designed</title>
+<meta name="description" content="A Claude Code skill for screens that look like somebody designed them. Correct a typical AI-made page yourself and see what it does.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#d3d8da" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1e21" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="not-vibe-coded: screens that look designed">
+<meta property="og:description" content="Correct a typical AI-made page yourself, one mark at a time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lukefrost112.github.io/not-vibe-coded/">
+<meta property="og:image" content="https://lukefrost112.github.io/not-vibe-coded/share.png">
+<meta property="og:image:alt" content="A purple AI-made page on the left, the same page corrected on the right: the tide curve of a harbour.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kit.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#install">Skip to the installation</a>
+<header class="top wrap">
+  <b>not-vibe-coded</b>
+  <nav aria-label="Page">
+    <a href="#install">Install</a>
+    <a href="gallery/">Gallery</a>
+    <a href="#looks" class="wide-only">Looks</a>
+    <a href="https://github.com/Lukefrost112/not-vibe-coded">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="moment wrap" aria-labelledby="title">
+  <div class="intro">
+    <h1 id="title">Teach Claude Code to make screens that look designed</h1>
+    <p>A free skill. This is what it corrects on a typical AI-made page<span class="needs-js">: press a number</span>.</p>
+  </div>
+
+  <div class="sheet" id="sheet">
+    <i class="guide" aria-hidden="true"></i>
+    <div class="spec" id="spec" data-fixed="" role="group" aria-label="The page being corrected">
+      <i class="s-blob" aria-hidden="true"></i>
+      <div class="s-nav">
+        <span class="s-brand"><span class="s-logo" id="a-emoji" data-t data-emoji aria-hidden="true">🌊</span><span class="s-name" data-t>TideFlow</span></span>
+        <span class="s-link" data-t><span class="old">Features</span><span class="new">Today</span></span>
+        <span class="s-link" data-t><span class="old">Pricing</span><span class="new">This week</span></span>
+        <span class="s-link s-cta" data-t><span class="old">Get Started</span><span class="new">Harbours</span></span>
+      </div>
+      <div class="s-hero">
+        <span class="s-eyebrow" id="a-pills" data-t><span data-emoji aria-hidden="true">✨ </span>AI-Powered Tide Intelligence</span>
+        <div class="s-h" id="a-h" data-t><span class="old"><span id="a-words">Seamlessly</span> <span id="a-letters">navigate your tides</span></span><span class="new">High water <span class="s-nb">at 14:12</span></span></div>
+        <p class="s-p" id="a-p" data-t><span class="old">Unlock the power of effortless tide planning. Elevate every journey with smart, real-time insights.</span><span class="new">There’s enough water over the sill to leave from 11:47 until 16:31.</span></p>
+        <div class="s-btns">
+          <span class="s-b1" data-t><span class="old">Start Your Journey</span><span class="new">Tell me an hour before</span><span data-emoji aria-hidden="true"> 🚀</span></span>
+          <span class="s-b2" data-t><span class="old">Learn More</span><span class="new">Change the depth</span></span>
+        </div>
+      </div>
+      <div class="s-sea" aria-hidden="true">
+        <div class="s-chart"><svg viewBox="0 0 1000 200" preserveAspectRatio="none"><path class="s-water" d="M0 56L5.4 56L10.8 56L16.1 56L21.5 56L26.9 56L32.3 56L37.6 56L43 56L48.4 56L53.8 56L59.1 56L64.5 56L69.9 56L75.3 56L80.6 56L86 56L91.4 56L96.8 56L102.2 56L107.5 56L112.9 56L118.3 56L123.7 56L129 56L134.4 56L139.8 57.2L145.2 61.7L150.5 66.2L155.9 70.8L161.3 75.6L166.7 80.3L172 85.1L177.4 89.9L182.8 94.7L188.2 99.4L193.5 104.1L198.9 108.7L204.3 113.1L209.7 117.5L215.1 121.7L220.4 125.7L225.8 129.6L231.2 133.2L236.6 136.6L241.9 139.8L247.3 142.8L252.7 145.4L258.1 147.8L263.4 149.9L268.8 151.7L274.2 153.2L279.6 154.4L284.9 155.3L290.3 155.8L295.7 156L301.1 155.9L306.5 155.4L311.8 154.6L317.2 153.5L322.6 152.1L328 150.4L333.3 148.4L338.7 146L344.1 143.4L349.5 140.5L354.8 137.4L360.2 134L365.6 130.4L371 126.5L376.3 122.5L381.7 118.3L387.1 113.9L392.5 109.4L397.8 104.7L403.2 100L408.6 95.2L414 90.3L419.4 85.4L424.7 80.5L430.1 75.5L435.5 70.6L440.9 65.8L446.2 61L451.6 56.3L457 56L462.4 56L467.7 56L473.1 56L478.5 56L483.9 56L489.2 56L494.6 56L500 56L505.4 56L510.8 56L516.1 56L521.5 56L526.9 56L532.3 56L537.6 56L543 56L548.4 56L553.8 56L559.1 56L564.5 56L569.9 56L575.3 56L580.6 56L586 56L591.4 56L596.8 56L602.2 56L607.5 56L612.9 56L618.3 56L623.7 56L629 56L634.4 56L639.8 56L645.2 58.4L650.5 63.4L655.9 68.6L661.3 73.8L666.7 79L672 84.3L677.4 89.7L682.8 94.9L688.2 100.2L693.5 105.4L698.9 110.5L704.3 115.5L709.7 120.3L715.1 125L720.4 129.5L725.8 133.8L731.2 137.9L736.6 141.7L741.9 145.3L747.3 148.6L752.7 151.7L758.1 154.4L763.4 156.8L768.8 158.8L774.2 160.6L779.6 161.9L784.9 163L790.3 163.7L795.7 164L801.1 163.9L806.5 163.5L811.8 162.8L817.2 161.8L822.6 160.4L828 158.6L833.3 156.6L838.7 154.2L844.1 151.6L849.5 148.6L854.8 145.4L860.2 142L865.6 138.3L871 134.3L876.3 130.2L881.7 125.8L887.1 121.3L892.5 116.6L897.8 111.8L903.2 106.9L908.6 102L914 96.9L919.4 91.8L924.7 86.7L930.1 81.6L935.5 76.6L940.9 71.5L946.2 66.6L951.6 61.7L957 57L962.4 56L967.7 56L973.1 56L978.5 56L983.9 56L989.2 56L994.6 56L1000 56L1000 201L0 201Z"/><path class="s-caps" d="M0 56.6L0 29.8L4 27.7L8.1 25.7L12.1 24L16.1 22.4L20.2 21L24.2 19.7L28.2 18.6L32.3 17.7L36.3 17L40.3 16.5L44.4 16.2L48.4 16L52.4 16L56.5 16.3L60.5 16.7L64.5 17.2L68.5 18L72.6 18.9L76.6 20.1L80.6 21.4L84.7 22.8L88.7 24.5L92.7 26.2L96.8 28.2L100.8 30.3L104.8 32.5L108.9 34.9L112.9 37.5L116.9 40.1L121 42.9L125 45.8L129 48.8L133.1 51.9L137.1 55.1L138.4 56.1L138.4 56.6ZM452.3 56.6L452.3 55.8L456.3 52.3L460.3 49L464.4 45.7L468.4 42.5L472.4 39.5L476.5 36.5L480.5 33.6L484.5 30.9L488.6 28.3L492.6 25.8L496.6 23.5L500.7 21.3L504.7 19.2L508.7 17.4L512.8 15.6L516.8 14.1L520.8 12.7L524.9 11.5L528.9 10.5L532.9 9.6L537 8.9L541 8.4L545 8.1L549.1 8L553.1 8.1L557.1 8.3L561.2 8.8L565.2 9.5L569.2 10.4L573.3 11.4L577.3 12.7L581.3 14.2L585.3 15.8L589.4 17.6L593.4 19.6L597.4 21.8L601.5 24.2L605.5 26.7L609.5 29.3L613.6 32.2L617.6 35.1L621.6 38.2L625.7 41.4L629.7 44.7L633.7 48.2L637.8 51.7L641.8 55.3L643.1 56.5L643.1 56.6ZM958.3 56.6L958.3 55.8L962.4 52.4L966.4 49.1L970.4 45.8L974.5 42.7L978.5 39.7L982.5 36.8L986.6 34L990.6 31.4L994.6 28.9L998.7 26.6L1000 25.8L1000 56.6Z"/></svg><span class="s-deep">Deep enough</span></div>
+        <i class="s-floor"></i>
+      </div>
+      <div class="s-cards" id="a-cards" data-t>
+        <div class="s-card"><span class="s-tile" data-emoji aria-hidden="true">⚡</span><b>Lightning Fast</b><span class="s-more">Blazing-fast tide data at your fingertips.</span></div>
+        <div class="s-card"><span class="s-tile" data-emoji aria-hidden="true">📊</span><b>Smart Insights</b><span class="s-more">Powerful analytics for every voyage.</span></div>
+        <div class="s-card"><span class="s-tile" data-emoji aria-hidden="true">🔒</span><b>Always Reliable</b><span class="s-more">Robust data you can truly trust.</span></div>
+      </div>
+      <div class="s-tides" id="a-boxes">
+        <b class="s-title">Your Tides, All in One Place</b>
+        <div class="s-tide"><div data-t><span class="s-chip">High</span><b>01:48</b><span>4.6 m</span></div></div>
+        <div class="s-tide"><div data-t><span class="s-chip">Low</span><b>07:55</b><span>1.1 m</span></div></div>
+        <div class="s-tide"><div data-t><span class="s-chip">High</span><b>14:12</b><span>4.8 m</span></div></div>
+        <div class="s-tide"><div data-t><span class="s-chip">Low</span><b>20:21</b><span>0.9 m</span></div></div>
+      </div>
+    </div>
+    <div class="marks" id="marks" aria-hidden="true"></div>
+    <noscript><img class="after" src="corrected.webp" width="1088" height="972" alt="The same page corrected: “High water at 14:12”, one button, and the day’s tide as one large curve with the four times under it."></noscript>
+  </div>
+
+  <ol class="fixes" id="fixes">
+    <li data-fix="colour"><b>Purple gradient</b> <span>It’s the average of every app. These colours come from the harbour, and yellow means one thing: deep enough.</span></li>
+    <li data-fix="letters"><b>Gradient letters</b> <span>A headline stands out by its size, its weight and a typeface somebody chose. One colour is easier to read.</span></li>
+    <li data-fix="words"><b>“Seamlessly…”</b> <span>That could sell anything. This says what a sailor came to find out.</span></li>
+    <li data-fix="pills"><b>Pills everywhere</b> <span>The badge said nothing, so it’s gone. One button is left that looks like one.</span></li>
+    <li data-fix="cards"><b>Three equal cards</b> <span>Equal boxes say that nothing matters most. The day’s tide does, so it gets the room.</span></li>
+    <li data-fix="emoji"><b>Emoji as icons</b> <span>They look different on every computer, and the words were already there.</span></li>
+    <li data-fix="boxes"><b>Cards in a card</b> <span>Four times need no borders. Space holds them together, each under its own tide.</span></li>
+    <li data-fix="centre"><b>Everything centred</b> <span>Now there’s one left edge, and the eye knows where to come back to.</span></li>
+  </ol>
+
+  <div class="say needs-js" id="say">
+    <p id="why" role="status" tabindex="-1">Eight things on this page give it away.</p>
+    <div>
+      <button type="button" class="btn main" id="all">Fix all eight</button>
+      <a class="btn main" id="then" href="#install" hidden>Install the skill</a>
+      <button type="button" class="btn" id="again" disabled>Start again</button>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install" aria-labelledby="h-install">
+  <div class="wrap split">
+    <div class="head">
+      <h2 id="h-install">Install it, then ask for a screen</h2>
+      <p>Take one of the two ways. Both together give you two copies.</p>
+    </div>
+    <div>
+      <div class="ways">
+        <div>
+          <h3>In Claude Code</h3>
+          <div class="cmd"><code>/plugin marketplace add Lukefrost112/not-vibe-coded</code></div>
+          <div class="cmd"><code>/plugin install not-vibe-coded@not-vibe-coded-marketplace</code></div>
+        </div>
+        <div>
+          <h3>By hand, with git</h3>
+          <div class="cmd"><code>git clone https://github.com/Lukefrost112/not-vibe-coded <span>~/.claude/skills/not-vibe-coded</span></code></div>
+          <p class="small">To update it later:</p>
+          <div class="cmd"><code>git -C ~/.claude/skills/not-vibe-coded pull</code></div>
+        </div>
+      </div>
+      <h3>Then say what you want</h3>
+      <ul class="asks">
+        <li>Build me a settings page.</li>
+        <li>This looks AI-made. Fix it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap split parts" id="kit" aria-labelledby="h-kit">
+  <div class="head">
+    <h2 id="h-kit">Over 130 components, in sixteen palettes</h2>
+    <p>For React, or as plain HTML and CSS, with all their states and animations. This question card is one of them. Colours and corners sit in one file, so the whole set changes at once.</p>
+    <fieldset class="swatches needs-js" id="swatches">
+      <legend>Try a palette: <span id="palette-name">Fjord and jade</span></legend>
+      <label class="kit" data-palette="soft"><input type="radio" name="palette" value="soft" aria-label="Soft"><i></i></label>
+      <label class="kit" data-palette="margin"><input type="radio" name="palette" value="margin" aria-label="Margin"><i></i></label>
+      <label class="kit" data-palette="columns"><input type="radio" name="palette" value="columns" aria-label="Columns"><i></i></label>
+      <label class="kit" data-palette="windows"><input type="radio" name="palette" value="windows" aria-label="Windows"><i></i></label>
+      <label class="kit" data-palette="workbench"><input type="radio" name="palette" value="workbench" aria-label="Workbench"><i></i></label>
+      <label class="kit" data-palette="quiet"><input type="radio" name="palette" value="quiet" aria-label="Quiet"><i></i></label>
+      <label class="kit" data-palette="clay-cobalt"><input type="radio" name="palette" value="clay-cobalt" aria-label="Clay and cobalt"><i></i></label>
+      <label class="kit" data-palette="slate-tangerine"><input type="radio" name="palette" value="slate-tangerine" aria-label="Slate and tangerine"><i></i></label>
+      <label class="kit" data-palette="graphite-lime"><input type="radio" name="palette" value="graphite-lime" aria-label="Graphite and lime"><i></i></label>
+      <label class="kit" data-palette="brick-sky"><input type="radio" name="palette" value="brick-sky" aria-label="Brick and sky"><i></i></label>
+      <label class="kit" data-palette="kelp-amber"><input type="radio" name="palette" value="kelp-amber" aria-label="Kelp and amber"><i></i></label>
+      <label class="kit" data-palette="moss-copper"><input type="radio" name="palette" value="moss-copper" aria-label="Moss and copper"><i></i></label>
+      <label class="kit" data-palette="ink-lemon"><input type="radio" name="palette" value="ink-lemon" aria-label="Ink and lemon"><i></i></label>
+      <label class="kit" data-palette="fjord-jade"><input type="radio" name="palette" value="fjord-jade" checked aria-label="Fjord and jade"><i></i></label>
+      <label class="kit" data-palette="sandstone-carbon"><input type="radio" name="palette" value="sandstone-carbon" aria-label="Sandstone and carbon"><i></i></label>
+      <label class="kit" data-palette="charcoal-signal"><input type="radio" name="palette" value="charcoal-signal" aria-label="Charcoal and signal red-orange"><i></i></label>
+    </fieldset>
+    <p><a class="btn" href="gallery/">Open the gallery</a></p>
+  </div>
+  <div class="kit piece" id="piece" data-palette="fjord-jade">
+    <section class="k-pane" aria-label="A question card from the kit">
+      <div class="k-ask" id="ask">
+        <h2>Put the site online?</h2>
+        <small>Claude wants to run this command</small>
+        <div class="k-command"><pre><code>git push origin launch</code></pre></div>
+        <div class="k-choices">
+          <button type="button" class="k-btn" data-kind="main"><kbd>1</kbd><span class="k-grow">Yes</span></button>
+          <button type="button" class="k-btn"><kbd>2</kbd><span class="k-grow">Yes, and don’t ask again for git push</span></button>
+          <button type="button" class="k-btn"><kbd>3</kbd><span class="k-grow">No, do something else</span></button>
+        </div>
+      </div>
+      <div class="answered" id="answered" hidden><p tabindex="-1"></p><button type="button" class="k-btn" data-kind="soft">Ask again</button></div>
+    </section>
+    <section class="k-pane needs-js" aria-label="Settings from the kit">
+      <div class="k-setting"><div>Theme<small>Each palette has both</small></div>
+        <div class="k-seg" role="group" aria-label="Theme of this piece"><i data-mark aria-hidden="true"></i><button type="button" data-to="light" data-label="Light">Light</button><button type="button" data-to="dark" data-label="Dark">Dark</button></div></div>
+      <div class="k-setting"><div>Round corners<small>One value in the same file</small></div>
+        <button type="button" class="k-switch" role="switch" aria-checked="true" data-state="checked" aria-label="Round corners"><span></span></button></div>
+    </section>
+  </div>
+</section>
+
+<section class="proof" aria-labelledby="h-look">
+  <div class="wrap">
+    <div class="split">
+      <div class="head"><h2 id="h-look">It looks at its own work</h2></div>
+      <div class="two">
+        <p>One script opens every state you list, takes a picture and measures it: faint text, sizes, weights, small buttons, sideways scrolling. Then the pictures are looked at, one by one.</p>
+        <p>Another stops each animation at four moments, because a bad one is over before you see it. Below is its strip of this page, while the three cards are corrected.</p>
+      </div>
+    </div>
+    <picture><source srcset="strip-small-dark.webp" media="(max-width: 639px) and (prefers-color-scheme: dark)" width="960" height="868"><source srcset="strip-small.webp" media="(max-width: 639px)" width="960" height="868"><source srcset="strip-dark.webp" media="(prefers-color-scheme: dark)"><img src="strip.webp" width="1840" height="414" loading="lazy" alt="Four pictures of the page above: the three cards, the water rising over them, the water higher, and the finished tide curve."></picture>
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="h-rules">
+  <div class="head">
+    <h2 id="h-rules">Every rule says where it’s from</h2>
+    <p>And how far to trust it. Most design advice is opinion, so the skill says when it is.</p>
+    <p>Thirty reference files hold the rest: layout, words, motion, Arabic, icons. Claude opens only those a task needs.</p>
+  </div>
+  <table class="rules">
+    <thead><tr><th scope="col">Rule</th><th scope="col">From</th><th scope="col">How sure</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="share" aria-hidden="true"><i></i><i></i><i></i></span><b>60 / 30 / 10</b> <span>one neutral, a second surface, an accent</span></th><td data-is="From">Two talks, by <a href="https://www.youtube.com/watch?v=86PGRyQjdzQ">Tim Gabe</a> and <a href="https://www.youtube.com/watch?v=PDcQJOPby1k">Kole Jain</a></td><td data-is="How sure">A common habit. A check, not a law</td></tr>
+      <tr><th scope="row"><b>4 sizes, 2 weights</b> <span>of type, at most</span></th><td data-is="From">Three talks, by the same two</td><td data-is="How sure">Several agree</td></tr>
+      <tr><th scope="row"><b>4.5 to 1</b> <span>text against what’s behind it</span></th><td data-is="From"><a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">WCAG 2.2</a>, level AA</td><td data-is="How sure">A standard</td></tr>
+      <tr><th scope="row"><b>100 to 300 ms</b> <span>for anything that moves in a tool</span></th><td data-is="From">Emil Kowalski, NN/g, Windows, Carbon</td><td data-is="How sure">Several, two of them large systems</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="looks" id="looks" aria-labelledby="h-looks">
+  <div class="wrap">
+    <div class="split">
+      <div class="head"><h2 id="h-looks">One app, six looks, one picked</h2></div>
+      <p class="lead">For something new, the skill makes samples first. Here it was one app with the same made-up data, laid out six ways. People who can’t say what they want can still point at it.</p>
+    </div>
+    <ul class="contact">
+      <li><figure><a href="looks/1-margin.webp"><img src="looks/1-margin.webp" width="1120" height="700" loading="lazy" alt="White, with the conversation set as a document and its changes in a pane on the right"></a><figcaption><b>1 Margin</b> <span>The chat is a document</span></figcaption></figure></li>
+      <li><figure><a href="looks/2-columns.webp"><img src="looks/2-columns.webp" width="1120" height="700" loading="lazy" alt="Dark petrol, four sessions side by side, the one that waits filled with coral"></a><figcaption><b>2 Columns</b> <span>Every session in view</span></figcaption></figure></li>
+      <li><figure><a href="looks/3-windows.webp"><img src="looks/3-windows.webp" width="1120" height="700" loading="lazy" alt="Light grey and blue, a list on the left and the conversation beside it"></a><figcaption><b>3 Windows</b> <span>As if it came with the computer</span></figcaption></figure></li>
+      <li class="picked"><figure><a href="looks/4-soft.webp"><img src="looks/4-soft.webp" width="1120" height="700" loading="lazy" alt="Rounded white panes on olive, the session that waits in marigold yellow"></a><figcaption><b>4 Soft</b> <span>Picked. It became <a href="https://github.com/Lukefrost112/marigold">Marigold</a></span></figcaption></figure></li>
+      <li><figure><a href="looks/5-workbench.webp"><img src="looks/5-workbench.webp" width="1120" height="700" loading="lazy" alt="Dark graphite with a list, the conversation, code and a terminal"></a><figcaption><b>5 Workbench</b> <span>Everything at once</span></figcaption></figure></li>
+      <li><figure><a href="looks/6-quiet.webp"><img src="looks/6-quiet.webp" width="1120" height="700" loading="lazy" alt="Dark plum, a dim list and one raised sheet with the conversation"></a><figcaption><b>6 Quiet</b> <span>Almost nothing but the chat</span></figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="wrap split">
+  <p><b>not-vibe-coded</b><br>Free, under the MIT licence.</p>
+  <div class="two">
+    <p>It’s about how a screen looks. How it behaves is the other half: <a href="https://lukefrost112.github.io/ux-that-works/">ux-that-works</a>. The code is on <a href="https://github.com/Lukefrost112/not-vibe-coded">GitHub</a>.</p>
+    <p>It goes through the 62 rules of <a href="https://github.com/pbakaus/impeccable">Impeccable</a> by Paul Bakaus and contributors (Apache-2.0). Not made by or connected to Anthropic.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,409 @@
+/* Looks of ai.tsx, more.tsx and moves.tsx. Needs tokens.css and kit.css before it. */
+
+/* ---------- Tokens these need on top of tokens.css: change them here (or move them there) ---------- */
+:root {
+  /* A spring that doesn't swing past its end. The same shape at every length, 90% there after 57% of its time. For whatever travels. */
+  --spring: cubic-bezier(0.2, 0, 0, 1);
+  --t-next: 0.04s;  /* between two things that arrive one after another */
+  --t-wait: 0.35s;  /* before a wait is shown at all */
+  --t-stay: 0.5s;   /* what was shown stays at least so long */
+  --t-hold: 0.9s;   /* held this long, it is meant */
+  --t-seen: 1.5s;   /* long enough to be read, then it goes by itself */
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, 0.019, 0.066, 0.131, 0.204, 0.281, 0.357, 0.43, 0.499, 0.563, 0.62, 0.672, 0.718, 0.758, 0.794, 0.825, 0.852, 0.876, 0.896, 0.913, 0.928, 0.941, 0.952, 0.961, 0.969, 0.975, 0.981, 0.985, 0.989, 0.993, 0.996, 0.998, 1); }
+}
+
+/* ---------- Moves, at rest ---------- */
+.k-into { position: relative; min-height: 0; }
+.k-into > div:first-child { height: 100%; }
+.k-sheet { position: absolute; inset: 0; z-index: 3; border-radius: var(--r-row); background: var(--lift); outline: none; }
+.k-sheet [data-shared] { transform-origin: 0 0; }
+.k-sent { position: fixed !important; z-index: 60; margin: 0 !important; pointer-events: none; }
+.k-page { outline: none; }
+.k-words { position: relative; display: inline-block; vertical-align: bottom; white-space: nowrap; overflow-x: clip; overflow-y: visible; }
+.k-words > span { display: inline-block; }
+.k-words > .k-words-old { position: absolute; inset-inline-start: 0; top: 0; }
+.k-steady { display: grid; gap: 6px; }
+.k-steady > [role="progressbar"] { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 14%, transparent); overflow: hidden; }
+.k-steady i { display: block; height: 100%; border-radius: 3px; background: var(--text); translate: calc((var(--k-at) - 1) * 100%); }
+.k-steady i:dir(rtl) { translate: calc((1 - var(--k-at)) * 100%); }
+.k-loaded { position: relative; }
+.k-shape:not([data-seen]) { visibility: hidden; }
+.k-shape[data-state="closed"] { position: absolute; inset: 0 0 auto; }
+.k-refuse { min-width: 0; }
+
+.k-hold { position: relative; overflow: hidden; background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); font-weight: 600; user-select: none; touch-action: manipulation; }
+.k-hold:is(:hover, :active) { background: color-mix(in srgb, var(--danger) 18%, transparent); }
+.k-hold-words { display: grid; justify-items: center; }
+.k-hold-words > span { grid-area: 1 / 1; visibility: hidden; }
+.k-hold-words > [data-on] { visibility: visible; }
+.k-hold-fill { position: absolute; inset: 0; display: grid; place-items: center; background: var(--danger); color: var(--panel); clip-path: inset(0 100% 0 0); }
+.k-hold-fill:dir(rtl) { clip-path: inset(0 0 0 100%); }
+.k-hold[data-on] .k-hold-fill:is(:dir(ltr), :dir(rtl)) { clip-path: inset(0); }
+
+.k-order { position: relative; }
+.k-order[data-held] { cursor: grabbing; user-select: none; }
+.k-order [role="listitem"] { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; padding: 8px 14px 8px 6px; padding-inline: 6px 14px; border-radius: var(--r-control); background: var(--lift); }
+.k-order [role="listitem"]:last-child { margin-bottom: 0; }
+/* The one that was dropped lies on the others until it is in its place. Only !important is stronger than a running animation. */
+.k-order [role="listitem"][data-put] { z-index: 2 !important; }
+.k-order [role="listitem"][data-held] { z-index: 3 !important; box-shadow: var(--lifted), 0 0 0 1px var(--outline-strong); }
+.k-handle { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-small); color: var(--dim); cursor: grab; touch-action: none; }
+.k-handle:hover, .k-handle[aria-pressed="true"] { color: var(--text); background: var(--hover); }
+[data-held] .k-handle { cursor: inherit; }
+.k-order-line { position: absolute; inset-inline: 0; top: -1px; z-index: 2; height: 2px; border-radius: 1px; background: var(--focus); pointer-events: none; }
+.k-order-line::before { content: ""; position: absolute; inset-inline-start: -3px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+
+.k-tall { position: relative; height: 100%; }
+.k-tall > header { --k-rest: 28px; position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: calc(var(--control) + 16px) var(--k-rest); align-items: center; padding-inline: 24px 12px; background: var(--panel); }
+.k-tall > header > h2 { grid-area: 1 / 1; font-size: var(--big); line-height: 1.3; transform-origin: 0 50%; }
+.k-tall > header > h2:dir(rtl) { transform-origin: 100% 50%; }
+.k-tall > header > :not(h2, small) { grid-area: 1 / 2; }
+.k-tall > header > small { grid-area: 2 / 1 / auto / span 2; align-self: start; }
+.k-tall > header::after { content: ""; position: absolute; inset: auto 0 var(--k-rest); height: 1px; background: var(--outline); opacity: 0; }
+.k-tall > header + div { padding: 4px 24px 20px; }
+/* The still version: the large title stays large. */
+
+.k-far { position: sticky; top: 0; z-index: 3; height: 0; display: none; }
+.k-far > i { display: block; height: 3px; background: var(--text); transform-origin: 0 0; }
+.k-far > i:dir(rtl) { transform-origin: 100% 0; }
+@supports (animation-timeline: scroll()) { .k-far { display: block; } .k-far > i { animation: k-far linear both; animation-timeline: scroll(nearest); } }
+
+/* ---------- Moves, moving: the still version is the normal one ---------- */
+@keyframes k-laid { from { box-shadow: var(--lifted), 0 0 0 1px var(--outline-strong); } }
+@keyframes k-far { from { transform: scaleX(0); } }
+@keyframes k-title { to { transform: scale(0.73); } }
+@keyframes k-gone { to { opacity: 0; } }
+@keyframes k-here { to { opacity: 1; } }
+@keyframes k-clip { to { clip-path: inset(0 0 var(--k-rest)); } }
+@keyframes k-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes k-wipe-back { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes k-page-in { from { opacity: 0; transform: translateX(var(--k-way)); } }
+@keyframes k-page-out { to { opacity: 0; transform: translateX(calc(var(--k-way) * -0.5)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .k-arrive > * { animation: k-enter var(--t-mid) var(--spring) backwards; }
+  .k-arrive > :nth-child(2) { animation-delay: var(--t-next); }
+  .k-arrive > :nth-child(3) { animation-delay: calc(var(--t-next) * 2); }
+  .k-arrive > :nth-child(4) { animation-delay: calc(var(--t-next) * 3); }
+  .k-arrive > :nth-child(n + 5) { animation-delay: calc(var(--t-next) * 4); }
+  .k-steady i { transition: translate var(--t-large) var(--spring); }
+  .k-order-line { transition: translate var(--t-press) var(--spring); }
+  /* Not a transition: a row that changes its place on the page forgets how it looked before. */
+  .k-order [role="listitem"][data-put]:not([data-held]) { animation: k-laid var(--t-mid) var(--ease-out); }
+  .k-hold-fill { transition: clip-path var(--t-mid) var(--spring); }
+  .k-hold[data-on] .k-hold-fill { transition: clip-path var(--t-hold) linear; }
+
+  .k-tall > header[data-by="switch"], .k-tall > header[data-by="switch"] * , .k-tall > header[data-by="switch"]::after { transition: transform var(--t-mid) var(--spring), opacity var(--t-mid) var(--spring), clip-path var(--t-mid) var(--spring); }
+  .k-tall > header[data-by="switch"] { clip-path: inset(0); }
+  .k-tall > header[data-small] { clip-path: inset(0 0 var(--k-rest)); }
+  .k-tall > header[data-small] > h2 { transform: scale(0.73); }
+  .k-tall > header[data-small] > small { opacity: 0; }
+  .k-tall > header[data-small]::after { opacity: 1; }
+  @supports (animation-timeline: scroll()) {
+    .k-tall > header[data-by="scroll"], .k-tall > header[data-by="scroll"] > :is(h2, small), .k-tall > header[data-by="scroll"]::after { animation: k-clip linear both; animation-timeline: scroll(nearest); animation-range: 0 var(--k-rest); }
+    .k-tall > header[data-by="scroll"] > h2 { animation-name: k-title; }
+    .k-tall > header[data-by="scroll"] > small { animation-name: k-gone; animation-range: 0 18px; }
+    .k-tall > header[data-by="scroll"]::after { animation-name: k-here; }
+  }
+  @supports (animation-timeline: view()) {
+    .k-reveal { animation: k-wipe linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    .k-reveal:dir(rtl) { animation-name: k-wipe-back; }
+  }
+}
+/* A page that changes. Only this part is photographed, so the rest can still be pressed. */
+:root { --k-way: 24px; }
+:root[data-turn="back"] { --k-way: -24px; }
+:root[data-turn]:dir(rtl) { --k-way: -24px; }
+:root[data-turn="back"]:dir(rtl) { --k-way: 24px; }
+:root[data-turn] { view-transition-name: none; }
+:root[data-turn] .k-page { view-transition-name: k-page; }
+::view-transition { pointer-events: none; }
+::view-transition-group(k-page) { animation-duration: var(--t-mid); animation-timing-function: var(--spring); overflow: clip; }
+::view-transition-new(k-page) { animation: k-page-in var(--t-mid) var(--spring) both; mix-blend-mode: normal; }
+::view-transition-old(k-page) { animation: k-page-out var(--t-gone) var(--spring) both; mix-blend-mode: normal; }
+
+/* The shape of what is coming fades, the content takes its place. A colour may still fade with less motion. */
+.k-loaded > [data-new] { animation: k-show var(--t-mid) var(--ease-out); }
+.k-shape[data-state="closed"] { animation: k-hide var(--t-small) var(--ease-out) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  /* The time that is left still shows, as a colour that fills up. */
+  .k-hold-fill:is(:dir(ltr), :dir(rtl)) { clip-path: none; opacity: 0; transition: opacity var(--t-small) linear; }
+  .k-hold[data-on] .k-hold-fill { opacity: 1; transition: opacity var(--t-hold) linear; }
+}
+
+/* What people wrote has its own direction, but stands on the side the page begins. */
+:is(.k-edit, .k-notes, .k-banner, .k-events, .k-first, .k-steady, .k-thought, .k-suggest, .k-plan, .k-long-run, .k-source-card, .k-sources) [dir="auto"]:not(input, textarea) { text-align: -webkit-match-parent; text-align: match-parent; }
+
+/* ---------- Inline edit ---------- */
+.k-edit { display: grid; gap: 2px; width: 100%; min-width: 0; }
+.k-edit > :is(label, .k-label) { font-size: var(--small); line-height: 20px; color: var(--dim); }
+/* What you read stands exactly where what you write will stand: the box reaches out to the side by its own padding. */
+.k-edit-read, .k-edit-in > :is(.k-input) { margin-inline: -10px; padding: 4px 10px; min-height: 36px; border-radius: var(--r-small); }
+.k-edit-in > .k-input { width: calc(100% + 20px); padding-block: 6px; line-height: 24px; }
+.k-edit-read { display: flex; align-items: flex-start; gap: 8px; width: fit-content; max-width: calc(100% + 20px); padding-block: 6px; line-height: 24px; cursor: text; }
+.k-edit-read > span { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.k-edit-read > svg { margin-top: 4px; color: var(--dim); opacity: 0; }
+.k-edit-read:is(:hover, :focus-visible) { background: var(--lift); }
+.k-edit-read:is(:hover, :focus-visible) > svg, .k-edit:has(> .k-unseen:not(:empty)) .k-edit-read > svg { opacity: 1; }
+@media (hover: none) { .k-edit-read > svg { opacity: 1; } }
+.k-edit-in { display: grid; gap: 6px; }
+.k-edit-key { margin-inline-start: 8px; }
+.k-edit-off { padding-block: 6px; line-height: 24px; }
+.k-edit-off > small { display: block; }
+.k-bad { display: flex; gap: 6px; color: var(--danger); }
+.k-bad > svg { margin-top: 2px; }
+
+/* ---------- Notifications, banner ---------- */
+.k-bell { position: relative; }
+.k-bell > span { position: absolute; inset-block-start: 0; inset-inline-start: 52%; min-width: 18px; height: 18px; padding-inline: 5px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-size: var(--small); font-weight: 600; line-height: 18px; text-align: center; }
+.k-bell > i { position: absolute; inset-block-start: 7px; inset-inline-end: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--text); }
+.k-pop.k-pop-notes { width: min(400px, 100vw - 16px); padding: 0; overflow: hidden; }
+.k-pop-notes .k-notes > div { max-height: min(460px, 60vh); }
+.k-notes { display: flex; flex-direction: column; min-width: 0; }
+.k-notes > header { display: flex; align-items: center; gap: 4px; min-height: 48px; padding-block: 8px 4px; padding-inline: 20px 8px; }
+.k-notes > header > h2 { flex: 1; }
+.k-notes h3 { padding: 10px 20px 2px; font-size: var(--small); font-weight: 400; color: var(--dim); }
+.k-notes ul { list-style: none; padding: 0 8px 4px; }
+.k-note { position: relative; }
+.k-note > .k-row { margin: 0; padding-inline-end: 44px; }
+.k-note > .k-row:disabled { background: none; }
+.k-note-i { display: grid; place-items: center; width: 20px; height: 24px; color: var(--dim); }
+.k-note b { overflow-wrap: anywhere; }
+.k-note small { align-items: baseline; }
+.k-note small > span { overflow-wrap: anywhere; }
+.k-note[data-unread] b { font-weight: 600; }
+.k-note:has(:disabled) b { color: var(--dim); }
+.k-note-dot { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
+.k-note-dot:hover { background: var(--hover); }
+.k-note-dot > i { width: 9px; height: 9px; border-radius: 50%; }
+.k-note[data-unread] .k-note-dot > i { background: var(--text); }
+.k-note:not([data-unread]):is(:hover, :focus-within) .k-note-dot > i { box-shadow: inset 0 0 0 1.5px var(--dim); }
+@media (hover: none) { .k-note:not([data-unread]) .k-note-dot > i { box-shadow: inset 0 0 0 1.5px var(--dim); } }
+.k-banner { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-block: 6px; padding-inline: 18px 8px; border-radius: var(--r-row); background: var(--lift); }
+.k-banner > svg { color: var(--dim); }
+.k-banner > p { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.k-banner:not(:has(> .k-btn)) { padding-inline-end: 18px; }
+.k-banner[data-kind="bad"] { background: var(--del); }
+.k-banner[data-kind="bad"] > svg { color: var(--danger); }
+.k-banner[data-kind="ask"] { background: var(--tint); }
+.k-banner[data-kind="ask"] > svg { color: inherit; }
+.k-banner:not([data-kind="info"]) > small { color: inherit; }
+
+/* ---------- Timeline ---------- */
+.k-events { position: relative; width: 100%; min-width: 0; }
+/* It takes no room, so nothing moves when it comes or goes, and it stays in view further down. */
+.k-events > div:first-child { position: sticky; top: 8px; z-index: 2; display: flex; align-items: flex-start; justify-content: flex-end; height: 0; }
+.k-events > div:first-child > .k-btn { margin-top: -6px; background: var(--panel); box-shadow: var(--lifted), 0 0 0 1px var(--outline); }
+.k-events > div:first-child > .k-btn:hover { background: var(--lift); }
+.k-events section + section { margin-top: 18px; }
+.k-events h3 { font-size: var(--small); font-weight: 400; line-height: 20px; color: var(--dim); }
+.k-events ol { list-style: none; margin-top: 6px; }
+.k-events li { display: flex; gap: 12px; padding-bottom: 12px; }
+.k-events li:last-child { padding-bottom: 0; }
+/* The line runs from one mark to the next one, and stops at the last of the day. */
+.k-events li:not(:last-child)::before { content: ""; position: absolute; inset-block: 26px -2px; inset-inline-start: 11.5px; width: 1px; background: var(--outline-strong); }
+.k-event-i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; color: var(--dim); }
+.k-event-i > i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.k-events p { overflow-wrap: anywhere; line-height: 24px; }
+.k-events time { flex: none; font-size: var(--small); line-height: 24px; color: var(--dim); }
+
+/* ---------- First run ---------- */
+.k-first { width: 100%; padding: 16px 8px 8px; border-radius: var(--r-row); background: var(--lift); }
+.k-first > header { display: flex; align-items: flex-start; gap: 12px; padding-inline: 12px 4px; }
+.k-first > header small { display: block; }
+.k-first ol { list-style: none; margin-top: 8px; }
+.k-first li > button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--control); padding: 6px 12px; border-radius: var(--r-control); }
+.k-first li > button:not(:disabled):hover { background: var(--hover); }
+.k-first li[data-open] > button { font-weight: 600; }
+.k-first li[data-done] > button { color: var(--dim); }
+.k-first-mark { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--dim); }
+[data-done] > button > .k-first-mark { background: var(--text); color: var(--panel); box-shadow: none; }
+.k-first-in { display: grid; justify-items: start; gap: 10px; padding: 2px 12px 14px; padding-inline-start: 44px; color: var(--dim); }
+.k-first-in > p { max-width: 58ch; }
+
+/* ---------- Settings page ---------- */
+.k-settings { container-type: inline-size; width: 100%; }
+.k-settings > div { display: grid; grid-template-columns: 200px minmax(0, 680px); gap: 20px 40px; }
+.k-settings > div > nav { display: grid; align-content: start; gap: 12px; min-width: 0; }
+.k-settings nav > h2 { font-size: var(--big); line-height: 1.3; letter-spacing: -0.015em; }
+.k-settings-groups { display: grid; gap: 2px; }
+.k-settings-groups > .k-btn { justify-content: flex-start; gap: 12px; padding-inline: 12px; color: var(--dim); }
+.k-settings-groups > .k-btn:hover { color: var(--text); }
+.k-settings-groups > .k-btn[aria-current] { background: var(--lift); color: var(--text); }
+.k-settings-in { min-width: 0; }
+.k-settings-in > section + section { margin-top: 28px; }
+.k-settings-in > section > h3 { padding-block: 4px; line-height: 1.3; min-height: 28px; }
+.k-settings-in > footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--outline); color: var(--dim); font-size: var(--small); line-height: 20px; }
+.k-setting-do { display: flex; flex: none; justify-content: flex-end; max-width: 50%; }
+.k-setting[data-off] b { font-weight: 600; color: var(--dim); }
+.k-setting[data-off] .k-setting-do { opacity: 0.45; }
+
+/* ---------- Small figures ---------- */
+.k-spark { display: inline-block; vertical-align: middle; overflow: visible; }
+.k-spark > path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.k-spark > circle { fill: currentColor; }
+.k-bars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; width: 100%; list-style: none; }
+.k-bars > li { display: flex; align-items: center; gap: 16px; }
+.k-bars > li > :is(div, button) { position: relative; flex: 1; display: flex; align-items: center; min-width: 0; min-height: 32px; padding: 2px 10px; border-radius: var(--r-small); overflow: hidden; isolation: isolate; }
+.k-bars > li > :is(div, button) > i { position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--text) 13%, transparent); border-start-end-radius: 3px; border-end-end-radius: 3px; transform-origin: 0 0; translate: calc((var(--k-at) - 1) * 100%); }
+.k-bars > li > :is(div, button) > i:dir(rtl) { translate: calc((1 - var(--k-at)) * 100%); }
+.k-bars > li > button:hover > i { background: color-mix(in srgb, var(--text) 22%, transparent); }
+.k-bars > li > button:focus-visible { outline-offset: -2px; }
+.k-bars > li > .k-num { min-width: 5ch; text-align: end; }
+.k-meter { display: grid; gap: 6px; width: 100%; }
+.k-meter > [role="meter"] { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.k-meter > [role="meter"] > * { flex-basis: 0; min-width: 0; }
+.k-meter > [role="meter"] > span { background: color-mix(in srgb, var(--text) 14%, transparent); }
+.k-meter i { background: var(--text); }
+.k-meter i[data-n="1"] { background: color-mix(in srgb, var(--text) 62%, var(--panel)); }
+.k-meter i[data-n="2"] { background: color-mix(in srgb, var(--text) 38%, var(--panel)); }
+.k-meter i:is([data-n="3"], [data-n="4"], [data-n="5"]) { background: repeating-linear-gradient(135deg, var(--dim) 0 2px, transparent 2px 5px); }
+.k-meter[data-state="over"] > [role="meter"] { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--danger); }
+.k-meter > ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 4px; list-style: none; font-size: var(--small); line-height: 20px; }
+.k-meter > ul > li { display: flex; align-items: center; gap: 8px; }
+.k-meter > ul i { width: 10px; height: 10px; border-radius: 3px; }
+.k-meter > ul .k-num { color: var(--dim); }
+.k-meter-line { display: flex; gap: 6px; margin-top: 2px; }
+.k-meter-line > svg { margin-top: 2px; }
+.k-meter[data-state="over"] > .k-meter-line { color: var(--danger); }
+
+/* ---------- Reasoning, tool call ---------- */
+.k-think, .k-tool { position: relative; width: 100%; min-width: 0; }
+.k-think .k-fold .k-dots { margin-inline-start: 2px; }
+.k-thought { padding: 4px 0 6px; padding-inline-start: 24px; color: var(--dim); overflow-wrap: anywhere; }
+.k-thought p { max-width: 68ch; }
+.k-thought p + p { margin-top: 10px; }
+/* While it runs: the last lines, held at the bottom, the older ones fade out at the top. No bar to scroll. */
+.k-thought[data-live] { display: flex; flex-direction: column; justify-content: flex-end; max-height: calc(1.55em * 5 + 10px); overflow: hidden; mask-image: linear-gradient(transparent, #000 2.4em); }
+.k-thought[data-live] > div { flex: none; padding-top: 1.55em; }
+.k-tool-line { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.k-tool-open { display: flex; flex: 1 1 260px; align-items: center; gap: 8px; min-width: 0; min-height: 36px; padding-inline: 8px 10px; margin-inline-start: -8px; border-radius: var(--r-small); }
+.k-tool-open:not(:disabled):hover { background: var(--hover); }
+.k-tool-open > .k-tool-say { flex: none; }
+.k-tool-open > code { flex: 0 1 auto; color: var(--dim); }
+.k-tool-open > em { flex: none; font-style: normal; color: var(--danger); }
+.k-tool:is([data-state-of="denied"], [data-state-of="stopped"]) em { color: var(--dim); }
+.k-tool[data-state-of="failed"] .k-state { color: var(--danger); }
+/* A stop is a full square: an empty one is a box to tick. */
+:is(.k-tool[data-state-of="stopped"] .k-state, .k-long-run:not([data-run="working"]) li[data-of="working"] > .k-state, .k-long-run > header > .k-btn[data-stop]) path { fill: currentColor; }
+.k-tool-open > small { flex: none; margin-inline-start: auto; }
+.k-tool-open > .k-state + span { white-space: nowrap; }
+.k-tool-open > svg:last-child { color: var(--dim); }
+.k-tool-open:not(:has(> small)) > svg:last-child { margin-inline-start: auto; }
+.k-tool-open[data-state="open"] > svg:last-child { rotate: 180deg; }
+.k-tool-ask { display: flex; gap: 4px; }
+.k-tool[data-state-of="asks"] .k-tool-line { padding: 6px 8px 6px 16px; padding-inline: 16px 8px; border-radius: var(--r-row); background: var(--tint); }
+/* You say yes to all of it, so all of it is to be seen. */
+.k-tool[data-state-of="asks"] .k-tool-open { flex-wrap: wrap; row-gap: 0; padding-block: 6px; }
+.k-tool[data-state-of="asks"] .k-tool-open > code { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+.k-tool[data-state-of="asks"] :is(.k-tool-open > code, .k-state, .k-tool-open > svg:last-child) { color: inherit; }
+.k-tool-in { display: grid; gap: 4px; padding: 4px 0 12px; padding-inline-start: 29px; }
+.k-tool-in h4 { font-size: var(--small); font-weight: 400; line-height: 20px; color: var(--dim); }
+.k-tool-in > :is(.k-long, p) + h4 { margin-top: 8px; }
+.k-long { position: relative; min-width: 0; border-radius: var(--r-control); background: var(--lift); overflow: hidden; }
+.k-long > pre { padding: 12px 16px; padding-inline-end: 48px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.k-long > pre[data-cut="top"] { padding-top: 4px; }
+.k-long > pre[data-cut="bottom"] { padding-bottom: 4px; }
+.k-lines-more { display: block; width: 100%; min-height: 32px; padding: 4px 16px; font-size: var(--small); color: var(--dim); }
+.k-lines-more:hover { background: var(--hover); color: var(--text); }
+.k-lines-more:focus-visible { outline-offset: -2px; border-radius: var(--r-control); }
+.k-long > .k-btn { position: absolute; top: 5px; right: 6px; background: var(--lift); opacity: 0; }
+.k-long:hover > .k-btn, .k-long > .k-btn:focus-visible { opacity: 1; }
+@media (hover: none) { .k-long > .k-btn { opacity: 1; } }
+
+/* ---------- Sources, suggestions, versions ---------- */
+.k-cite { margin-inline: 3px 1px; padding: 1px 6px; border-radius: min(6px, var(--r-control)); background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); font-size: var(--small); font-variant-numeric: tabular-nums; text-decoration: none; unicode-bidi: isolate; cursor: pointer; }
+.k-cite:is(:hover, [data-state="open"]) { background: color-mix(in srgb, var(--text) 18%, transparent); }
+.k-cite[data-none] { background: none; box-shadow: inset 0 0 0 1px var(--danger); color: var(--danger); display: inline; cursor: help; }
+.k-source-card { width: min(340px, 100vw - 24px); }
+.k-source-card > blockquote { margin: 0 0 12px; overflow-wrap: anywhere; }
+.k-source-card > b { display: block; overflow-wrap: anywhere; }
+.k-source-card > small { display: block; }
+.k-sources { display: grid; gap: 8px; padding: 8px 0 4px; padding-inline-start: 24px; list-style: none; }
+.k-sources > li { display: flex; gap: 10px; }
+.k-sources small { display: block; }
+.k-suggest { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; }
+.k-suggest > button { display: flex; align-items: flex-start; gap: 10px; max-width: 100%; min-height: var(--control); padding: calc((var(--control) - 1.55em) / 2) 12px; border-radius: var(--r-control); overflow-wrap: anywhere; }
+.k-suggest:not([data-start]) > button { margin-inline-start: -12px; }
+.k-suggest > button:hover { background: var(--hover); }
+.k-suggest > button:active { background: var(--press); }
+.k-suggest > button > svg { margin-top: calc((1.55em - 16px) / 2); color: var(--dim); }
+.k-suggest > button > svg:dir(rtl) { scale: -1 1; }
+.k-suggest small { display: block; }
+.k-suggest[data-start] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: stretch; gap: 8px; }
+.k-suggest[data-start] > button { padding: 14px 16px; border-radius: var(--r-row); background: var(--lift); }
+.k-suggest[data-start] > button:hover { background: color-mix(in srgb, var(--lift) 90%, var(--text)); }
+.k-pager { display: inline-flex; align-items: center; gap: 2px; }
+.k-pager > small { min-width: 5ch; text-align: center; }
+.k-pager .k-btn[aria-disabled="true"] { background: none; opacity: 0.45; }
+.k-pager svg:dir(rtl), .k-into .k-btn svg:dir(rtl) { scale: -1 1; }
+.k-versions { width: 100%; min-width: 0; }
+.k-versions > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; margin-inline-start: -8px; color: var(--dim); }
+.k-versions > footer > .k-btn { padding-inline: 10px; color: var(--dim); }
+.k-versions > footer > .k-btn:is(:hover, [aria-pressed="true"]) { color: var(--text); }
+.k-side { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 10px; }
+.k-side > article { min-width: 0; padding: 10px 16px 16px; border-radius: var(--r-row); box-shadow: inset 0 0 0 1px var(--outline); overflow-wrap: anywhere; }
+.k-side > article[data-on] { box-shadow: none; background: var(--lift); }
+.k-side header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
+.k-side header > .k-btn { margin-inline-end: -8px; }
+
+/* ---------- Long run, plan, voice ---------- */
+.k-long-run { display: grid; gap: 14px; width: 100%; min-width: 0; }
+.k-long-run > header { display: flex; align-items: center; gap: 12px; min-height: 32px; }
+.k-long-run > ol { display: grid; gap: 2px; list-style: none; }
+.k-long-run > ol > li { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.k-long-run > ol > li[data-of="done"] { color: var(--dim); }
+.k-long-run em { font-style: normal; color: var(--danger); }
+.k-long-run > ol > li[data-of="failed"] > .k-state { color: var(--danger); }
+.k-long-run > footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.k-long-run > footer > .k-link { min-height: 24px; font-size: var(--small); }
+.k-so-far { min-width: 0; }
+.k-plan { display: grid; justify-items: start; gap: 12px; width: 100%; min-width: 0; padding: 20px 24px; border-radius: var(--r-row); background: var(--tint); }
+.k-plan:is([data-plan="approved"], [data-plan="declined"]) { background: var(--lift); }
+.k-plan > h2 { overflow-wrap: anywhere; }
+.k-plan > ol { counter-reset: step; display: grid; gap: 6px; width: 100%; list-style: none; }
+.k-plan > ol > li { counter-increment: step; display: flex; align-items: flex-start; gap: 4px; min-width: 0; }
+.k-plan > ol > li::before { content: counter(step); flex: none; width: 24px; color: color-mix(in srgb, var(--text) 78%, var(--tint)); font-variant-numeric: tabular-nums; }
+.k-plan > ol > li:has(textarea)::before { line-height: var(--control); }
+.k-plan > ol > li:has(textarea) > .k-btn { margin-top: calc((var(--control) - 32px) / 2); }
+.k-plan > ol > li > span { min-width: 0; overflow-wrap: anywhere; }
+.k-plan textarea.k-input { padding-block: calc((var(--control) - 24px) / 2); }
+.k-plan-facts { width: 100%; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
+.k-plan-facts dt { color: color-mix(in srgb, var(--text) 78%, var(--tint)); }
+.k-plan-facts .k-facts { gap-block: 4px; }
+.k-plan > footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; width: 100%; margin-top: 4px; }
+.k-plan > .k-btn { margin-inline-start: 8px; }
+.k-plan-end { display: flex; align-items: center; gap: 8px; }
+.k-voice { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.k-mic { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+.k-mic:hover { background: color-mix(in srgb, var(--text) 18%, transparent); }
+.k-voice[data-voice="listening"] .k-mic { background: var(--text); color: var(--panel); }
+.k-voice[data-voice="blocked"] .k-mic { background: none; box-shadow: inset 0 0 0 1px var(--outline-strong); color: var(--dim); }
+.k-voice[data-voice="writing"] .k-mic { background: none; }
+.k-levels { display: flex; align-items: center; gap: 3px; height: 20px; }
+.k-levels > i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; scale: 1 calc(0.16 + 0.84 * var(--k-at)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .k-levels > i { transition: scale var(--t-press) linear; }
+  .k-tool-open > svg:last-child { transition: rotate var(--t-mid) var(--spring); }
+  .k-bars i { transition: translate var(--t-large) var(--spring); }
+  .k-suggest > button { transition: background-color var(--t-press); }
+  .k-mic:active { scale: 0.97; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* It still hears you: the bars stand still and become clearer. */
+  .k-levels > i { scale: 1 0.5; opacity: calc(0.25 + 0.75 * var(--k-at)); }
+}
+@media (forced-colors: active) {
+  .k-meter > [role="meter"], .k-steady > [role="progressbar"], .k-long, .k-plan, .k-first, .k-banner { outline: 1px solid; outline-offset: -1px; }
+  .k-steady i, .k-meter i, .k-levels > i, .k-order-line { background: CanvasText; forced-color-adjust: none; }
+  .k-settings-groups > [aria-current], .k-side > article[data-on] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+/* A narrow box: the groups become a strip above. */
+@media (max-width: 640px) { .k-plan { padding: 16px; } .k-plan > footer { gap: 4px; } }
+@container (max-width: 620px) {
+  .k-settings > div { grid-template-columns: minmax(0, 1fr); }
+  .k-settings-groups { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; }
+  .k-settings-in .k-setting { gap: 16px; }
+}
