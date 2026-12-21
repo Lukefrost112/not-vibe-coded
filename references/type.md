@@ -44,7 +44,10 @@ Change it before anything else: it's the cheapest strong move against a generic 
 
 - One family for the interface. A second one only with a job: code, or a display face on a landing page.
 - Not Inter, Roboto, Geist or Space Grotesk by reflex. They are good; they are also what everybody's model picks. The same goes for
-  an italic serif for one word of the headline.
+  an italic serif for one word of the headline. It's a fact of the genre, not of the web: Inter is on about 1.5% of pages (Roboto on 10%,
+  Poppins on 6%; Web Almanac 2025), but on 8 of the 25 product and award sites we photographed in December 2026, 11 with Geist. Most of
+  the sites that looked most their own set a face they licensed or drew (Stripe, Teenage Engineering, Nothing, Vercel). One uncommon face,
+  used everywhere including the buttons, is within reach of anybody.
 - It must have: 400 and 600 (best: a variable font), tabular numbers, clear I l 1 and O 0, and your alphabets.
 - Look at it **in your own screen**, at 13 px, with real words. Letters that charm at 60 px can be mud at 13.
 

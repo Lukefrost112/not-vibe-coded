@@ -19,7 +19,12 @@ Read this for a new app, a redesign, or when somebody asks for samples.
 7. **The other screens**, from the same parts.
 8. **Check**: measure, look, use (`checking.md`).
 
-Style comes fourth on purpose. A model asked for a screen starts with style, which is why generated screens have polish and no point.
+Style comes fourth on purpose. A model asked for a screen starts with style, which is why generated screens have polish and no point:
+form before fit, in Karri Saarinen's words (2026).
+
+**Before code, the swap test.** Write the plan (colours, type, layout, the one rule), then ask: would a similar prompt for another product
+land on the same plan? Run it in your head with a rival's brief. Any part that comes out the same is a default; change that part and say why.
+(Anthropic's frontend-design skill asks for this review, September 2026.)
 
 ## 2. The design file
 

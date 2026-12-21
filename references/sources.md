@@ -267,6 +267,11 @@ paid plan.
 
 | Title | Author | Date | URL | Adds | Read |
 |---|---|---|---|---|---|
+| Less is more, more or less | Jakub Krehel | 23 Jun 2026 | https://jakub.kr/writing/less-is-more | 200 opens × 300 ms ≈ six hours a year; his menu animates only its close (`motion.md` §1) | summarising fetch |
+| Output isn't design | Karri Saarinen, Linear | 17 Apr 2026 | https://linear.app/now/output-isn-t-design | generated screens give form without fit (`process.md` §1) | summarising fetch |
+| On analogue in the creative industry | Elizabeth Goodspeed, It's Nice That | 29 Jan 2026 | https://www.itsnicethat.com/articles/elizabeth-goodspeed-on-analogue-creative-industry-290126 | faked analogue says "human" without being so (`imagery.md` §8) | summarising fetch |
+| Web Almanac 2025: Accessibility | Bogdan Lazar, Mike Gifford, HTTP Archive | 15 Jan 2026 | https://almanac.httparchive.org/en/2025/accessibility | 67% remove the focus outline, about 25% use `:focus-visible` (`access.md`) | summarising fetch |
+| Forced colours drop `box-shadow` | us | 22 Dec 2026 | — | a ring drawn with `box-shadow` vanishes in contrast themes; `outline` stays | measured in Chromium with forced colours emulated |
 | Inclusive Components: Cards | Heydon Pickering | 2017–19 (free online book) | https://inclusive-components.design/cards/ | the heading link stretched over the card; the 200 ms "redundant click"; `:focus-within`; heading first in the source (`patterns.md` §19) | summarising fetch |
 | First screens of 25 product and award sites (Awwwards sites of the day 10–21 Dec, CSS Design Awards 12–21 Dec, SiteInspire 9–19 Dec, and product companies) | the companies and studios | 22 Dec 2026 | (the sites; lists from awwwards.com, cssdesignawards.com, siteinspire.com) | the studied sites in `websites.md`; winners in the 2026 looks | seen; fonts from computed styles |
 | Codrops case studies, 22 Oct–21 Dec 2026 | Codrops | Oct–Dec 2026 | https://tympanus.net/codrops/tag/case-study/ | 16 of 18 are portfolios, agencies or art pieces | summarising fetch of the list |

@@ -15,6 +15,9 @@ where the sources contradict each other: section 9. The parts are built in `comp
 | Sometimes (dialog, panel, something new arrives, an order that changes) | 180 to 300 ms |
 | Once (first start, a finished thing) | here is room for a moment |
 
+Why "none" for the top row: a menu opened 200 times a day with a 300 ms animation costs a minute a day, six hours a year, of waiting
+for something you've already decided. Jakub Krehel's own menu opens at once and animates only its close (2026).
+
 **What starts with a key doesn't move.** Somebody who uses a shortcut is ahead of the screen already. Things you **drag** follow the
 pointer exactly, and only move by themselves after you let go.
 

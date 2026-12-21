@@ -6,7 +6,9 @@ Not an extra. Most of these also make the thing faster for you.
 
 - Everything can be reached and used without a mouse, in the order you read.
 - **The ring is visible**: `:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }`. Inside something that cuts off
-  its edges use a negative offset. Never `outline: none` without a replacement.
+  its edges use a negative offset. Never `outline: none` without a replacement: 67% of sites remove the outline, and only about a
+  quarter use `:focus-visible` (Web Almanac 2025). Draw the ring with `outline`, not `box-shadow`: Windows' contrast themes drop shadows,
+  and the ring with them.
 - Give the ring no corners of its own: a `border-radius` in `:focus-visible` also rounds whatever has the focus, so a section you jump to
   suddenly has round corners.
 - **A group is one stop.** Tabs, a toolbar, a list of choices: Tab goes in, arrows move inside, Tab goes out. Radix, Base UI and

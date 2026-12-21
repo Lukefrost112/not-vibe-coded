@@ -89,6 +89,8 @@ If you use them:
 
 Texture is for **one** large quiet surface, and you should notice it only when it's gone. Grain on a warm cream page is the 2026 default
 (`tells.md` §0), so take the ground from your own palette and use grain only if the subject has a surface like it (paper, film, stone).
+Faked analogue (grain, wobble, scans made on a computer) is a style that says "made by hand" without being so, and people learn to read it
+as such (Elizabeth Goodspeed, It's Nice That, January 2026).
 About as strong as this:
 
 ```css
