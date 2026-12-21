@@ -63,6 +63,27 @@ one place, properly. Ways to do that, each from something that's there already:
 - Tables on a phone: turn rows into blocks, or let the table alone scroll.
 - Test in Chromium, Firefox and Safari's engine.
 
+## Sites worth studying
+
+Looked at on 22 December 2026, first screen at 1440 only, so what they do further down isn't known here. Product companies more than galleries: the
+galleries are mostly designers showing designers (16 of the 18 Codrops case studies of late 2026 were portfolios, agencies or art pieces; our count).
+
+| Site | What it shows large | What to take |
+|---|---|---|
+| teenage.engineering | navigation drawn in the line style of its own products; in December an advent calendar of embossed objects. Its own typeface | no hero, no headline, no button, and nobody takes it for anyone else: the maker's objects are the interface |
+| stripe.com | one small line over the headline, "Global GDP running on Stripe", with a percentage that keeps counting up | one true number, small and moving, beats four number cards. A licensed face (Söhne), not Inter |
+| diabrowser.com | the name in a white display serif a third of the screen tall, over a blurred light, the app window over its feet | a serif without cream, italics or orange: the tell is the set, not the serif |
+| thefold.news | a front page: edition, weather, hairlines, a poster-size headline | the broadsheet earned by the subject (`memorable.md` §10); the voice reaches the controls |
+| family.co | drawn creatures and objects (coins, a heart, a cat, a lock) on both sides of a centred headline | "objects round a centred heading", above, done well: large ones low, small ones high, all clear of the text |
+| mymind.com | a two-line serif headline with the things you'd save as small coloured tags inside the sentence | words used as the picture. The glow behind it is the weak part |
+| resend.com | one black, textured cube lit from one side, a serif headline on near-black | near-black and serif, and still not the default: one lit object, one light |
+| vercel.com | the logo, alone, as the only picture | the mark is the thing; the company draws its own type family |
+
+Not models: ethiack.com (near-black, one acid green, mono, a fake console: 2026 look 2 almost exactly) and dwell.au (a loader to 100% in a serif on cream),
+both sites of the day in December. tinsly.co shows the cost of courage: hundreds of falling shapes half hide the headline. linear.app now leads with its
+dark app window, against `memorable.md` §4: one site, so a question, not a new rule. For apps rather than sites, the Apple Design Awards give one reason
+for each winner (developer.apple.com/design/awards).
+
 ## Parts in the kit
 
 `components/docs/site.md`: skip link, comparison switch, 60/30/10 bar, type table, habit table, figure grid, footer.
