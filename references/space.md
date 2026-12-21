@@ -82,7 +82,7 @@ Sidebar, title bar, tabs. Quieter than the content: dimmer text, no icons that o
 | under 760 | sidebar folded, side pane covers everything |
 | 760 to 1100 | either the sidebar or the side pane, not both |
 | over 1100 | list, content, side pane |
-| over 1800 | don't stretch: text stays at 700 px, the extra goes to the side pane |
+| over 1800 | don't stretch: text stays at about `65ch` (in `ch` or `rem`, so it follows the reader's text size), the extra goes to the side pane |
 
 Use **container queries** for parts and media queries only for the frame: a chat in half a window is narrow in a wide window.
 

@@ -52,18 +52,21 @@ One grid that lets text, pictures and full-width bands share the same lines:
 
 ```css
 .page { display: grid; grid-template-columns:
-  [full-start] minmax(20px, 1fr) [wide-start] minmax(0, 140px) [text-start] min(640px, 100% - 40px) [text-end]
+  [full-start] minmax(20px, 1fr) [wide-start] minmax(0, 140px) [text-start] min(40rem, 100% - 40px) [text-end]
   minmax(0, 140px) [wide-end] minmax(20px, 1fr) [full-end]; }
 .page > * { grid-column: text; }
 .page > .wide { grid-column: wide; }
 .page > .full { grid-column: full; }
 ```
 
+The text column is in `rem` (640 px at the usual 16) and the essay in `ch`, not in `px`: when the reader turns their text size up, the line
+keeps about the same number of words instead of losing them (web.dev Learn Design, Rutter).
+
 Remarks in the margin, written inside their paragraph (`<small class="note">`), that fall back into the text when there's no room:
 
 ```css
 .essay { container-type: inline-size; }
-.essay > div { max-width: 600px; }
+.essay > div { max-width: 65ch; }
 .note { display: block; font-size: .875rem; color: #6b6760; margin-block: .5rem; }
 @container (width > 900px) {
   .note { float: inline-end; clear: inline-end; width: 220px; margin-block: .25rem 1rem; margin-inline-end: -260px; }

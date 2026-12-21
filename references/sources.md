@@ -271,3 +271,15 @@ paid plan.
 | First screens of 25 product and award sites (Awwwards sites of the day 10–21 Dec, CSS Design Awards 12–21 Dec, SiteInspire 9–19 Dec, and product companies) | the companies and studios | 22 Dec 2026 | (the sites; lists from awwwards.com, cssdesignawards.com, siteinspire.com) | the studied sites in `websites.md`; winners in the 2026 looks | seen; fonts from computed styles |
 | Codrops case studies, 22 Oct–21 Dec 2026 | Codrops | Oct–Dec 2026 | https://tympanus.net/codrops/tag/case-study/ | 16 of 18 are portfolios, agencies or art pieces | summarising fetch of the list |
 | Apple Design Awards 2026 | Apple | June 2026 | https://developer.apple.com/design/awards/ | a stated reason for each winner: native references | summarising fetch |
+
+## Theory from free courses and books
+
+What the free courses teach about type, colour and layout, compared with the rules here. Read as said in each row.
+
+| Title | Author | Date | URL | Adds | Read |
+|---|---|---|---|---|---|
+| Learn Responsive Design: Typography | web.dev (Google) | current | https://web.dev/learn/design/typography | measure in `ch` or `rem`, not `px`. The course is about responsive design, not visual theory | full text of the module |
+| The Elements of Typographic Style Applied to the Web | Richard Rutter, after Bringhurst (CC BY-NC) | unfinished | https://webtypography.net/toc | measure (2.1.2), leading (2.2.1), vertical space (2.2.2), scale (3.1.1). Ignore its old CSS | full text of those four |
+| Graphic Design and Print Production Fundamentals, §3.3 | BCcampus open textbook (CC BY) | current | https://courses.lumenlearning.com/suny-ecc-graphicdesign/chapter/3-3-compositional-principles-strategies-for-arranging-things-better/ | contrast of extension (Itten) behind 60/30/10 (`colour.md` §1); three levels of dominance | full text of §3.3, on the Lumen mirror |
+| User Interface Design and Implementation, lectures 18 and 20 | MIT OpenCourseWare 6.831 (2011) | 2011 | https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/lecture-notes/ | Bertin: hue for kinds, lightness for amounts (`colour.md` §7); simplicity as reduction, regularity, double duty | most of both, as excerpts |
+| Tailwind CSS 4 `theme.css` | Tailwind Labs | 4.3.5 | https://unpkg.com/tailwindcss@4/theme.css | yellow turns from hue 102 to 54 down the scale, blue from 255 to 268; chroma peaks mid-scale (`colour.md` §3) | the values, read myself |
