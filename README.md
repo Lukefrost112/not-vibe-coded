@@ -17,7 +17,10 @@ In Claude Code:
 ```
 /plugin marketplace add Lukefrost112/not-vibe-coded
 /plugin install not-vibe-coded@not-vibe-coded-marketplace
+/reload-plugins
 ```
+
+A skill is a folder of instructions that Claude Code reads when your request fits it.
 
 Or as a plain folder, for every project:
 
@@ -25,7 +28,7 @@ Or as a plain folder, for every project:
 git clone https://github.com/Lukefrost112/not-vibe-coded ~/.claude/skills/not-vibe-coded
 ```
 
-Then ask as you normally would: "this screen looks AI-made, fix it", "I need a settings page", "show me three looks for this". Claude loads the skill when it fits. `/not-vibe-coded` loads it by hand.
+Then ask as you normally would: "this screen looks AI-made, fix it", "I need a settings page", "show me three looks for this". Claude loads the skill when it fits. By hand: `/not-vibe-coded`, or `/not-vibe-coded:not-vibe-coded` if you installed it as a plugin.
 
 ## What's in it
 
@@ -40,6 +43,8 @@ Then ask as you normally would: "this screen looks AI-made, fix it", "I need a s
 Every rule says where it comes from: talks, articles and guidelines, with how each was read and where good sources disagree ([sources](references/sources.md), [more](references/more-sources.md)).
 
 Without Claude it's a component kit and a book. Both are fine to use alone.
+
+The scripts need [Node](https://nodejs.org) and a browser of their own. Once, in any folder: `npm init -y && npm i playwright && npx playwright install --with-deps chromium`. Then run them with `PLAYWRIGHT_FROM=<that folder>`. Everything else works without.
 
 ## Make it better
 

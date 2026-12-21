@@ -108,7 +108,7 @@ People who aren't designers can't say what they want, but they can point. What t
 PLAYWRIGHT_FROM=<a project with playwright> node <this skill>/scripts/look.mjs plan.mjs shots/
 ```
 
-Without a project that has it: `npm init -y && npm i playwright && npx playwright install chromium-headless-shell` in an empty folder, and name that one.
+Without a project that has it: `npm init -y && npm i playwright && npx playwright install --with-deps chromium` in an empty folder, and name that one.
 The plan lists every state (`scripts/example.plan.mjs` is a small one, `components/gallery.plan.mjs` a full one). For each, the script saves a picture and reports
 faint text, sizes and weights, surface steps, sideways scrolling, small or nameless buttons, cut-off names and errors. Use the
 page like a person: **click** Send as well as pressing Enter.
