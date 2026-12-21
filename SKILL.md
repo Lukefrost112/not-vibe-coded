@@ -1,48 +1,89 @@
 ---
 name: not-vibe-coded
-description: How to design an app or website that looks made by a designer, not by an AI ("vibe coded", "AI slop", "generic", "looks like shadcn"). A kit of 130 React components in sixteen measured palettes (open the gallery), with their animations, and references on layout, colour (60/30/10), type, space, dark mode, states, words, motion, pictures, modern CSS, accessibility, Arabic and right-to-left, desktop, phone, websites and icons, with the talks and articles behind each rule. Use it for any new UI, redesign, landing page, component, icon, animation, or "samples" to choose from, and whenever a screen looks bad, basic, cheap, boring, static, cluttered or AI-made, even if no design word is used. Also before building a button, dialog, menu, toast, table, data grid, date picker, form, chat, sidebar or command palette by hand, and before adding any animation. Has scripts that photograph and measure every state and film every animation.
+description: How to design a website or app that looks made by a designer, not by an AI ("vibe coded", "AI slop", "generic", "plain", "looks like shadcn"), and that people remember. For landing pages and portfolios, a method from the subject to one idea shown large and a signature moment (drawing, animation, film, interaction), with a gate on the first screen. For apps and tools, rules and numbers for layout, colour, type, space, dark mode, states, words, motion, desktop, phone, accessibility, Arabic and icons. Use it for any new UI, redesign, landing page, component, icon, animation or "samples", and whenever a screen or site looks bad, basic, cheap, boring, plain, static, cluttered, forgettable or AI-made, even if no design word is used. Also before building a button, dialog, menu, toast, table, date picker, form, chat, sidebar or command palette by hand, and before adding any animation. Scripts photograph and measure first screens, states and animations.
 ---
 
 # Not vibe coded
 
-How we make screens that look designed. It comes from talks, articles and guidelines (each listed, with how it was read), six full
-sample looks of one app, the app built from the chosen one, and everything its two owners corrected on the way.
+How we make things that look designed. It comes from talks, articles and guidelines (each listed, with how it was read), about 50 sites looked at and compared,
+one app built all the way, and everything its owners corrected on the way.
 
-**Why generated screens look alike.** Asked for "a nice app", a model gives the average of every app it has seen: a little of everything, so
-no point of view. Purple gradients and emoji are only symptoms, and another library doesn't cure it. The cure is to **decide** the layout, the colours, the type and
-the one memorable thing before building, write them down, hold every screen to them, and then look at the result with your own eyes.
+**Why generated work looks alike.** Asked for "a nice page", a model gives the average of every page it has seen. Purple gradients and emoji are only the
+symptoms. Taking them out cures half of it: you get a clean page that nobody remembers. The other half is an **idea that comes from this subject and no other**,
+and the courage to show it large. This skill gives you ways to find one, tools to build it and checks that tell you when you haven't. It has no house style: if
+two projects come out looking related, something went wrong.
+
+## First: which of the two is it?
+
+| | A page that must **win** somebody | A tool somebody **uses** |
+|---|---|---|
+| For example | landing page, product site, portfolio, event, a shop's front | app, dashboard, settings, editor, admin, docs |
+| Good means | they stay, get it, and could tell a friend about it tomorrow | they finish, and hardly notice the design |
+| So | one idea, large, on the first screen; everything else serves it | the frame is quiet, the content isn't; every state is right |
+| The usual failure | correct and plain | decorated and unclear |
+| Go to | **section A**, then `references/memorable.md` | **section B** |
+
+The site of a tool is the first kind. The tool is the second. Rules from one column spoil the other: a landing page run as a quiet tool is forgettable, a tool with
+a signature moment in every panel is tiring.
+
+## A. A page that must win somebody
+
+Read `references/memorable.md` before you lay out anything. In short:
+
+1. **Collect from the subject**, not from websites: what it does (ten verbs), what it's made of, what it can't do, one true number, what annoys people, their words.
+2. **Say it in one sentence**: "the site where ___", with a noun you can draw and a verb you can watch. Put a competitor's name in it. If it still works, go back.
+3. **Three ways to do it that differ in what happens**, not in colour. Choose the *thing* that carries it: an object, a creature, a place, a drawing, letters
+   as a picture. An app window, a card, a chart or a gradient isn't one.
+4. **Grey boxes, first screen at rest, 1440 and 390 px. This is the gate**: the thing is 30% of the height or more, and what the headline says is there to
+   see, already happening. If it fails, change the idea, not the styling.
+5. **Cut words** until the thing leads. About 40 on the first screen.
+6. **Decide where it comes back**, where the page is nearly empty, where it's full, and what the last screen is.
+7. **Now** type and colour, from the same source as the thing. Then the voice, down to the buttons. **Motion last**, and only what explains something.
+8. **Check** with `scripts/first.mjs` and three seconds of somebody else's eyes.
+
+`references/moments.md` shows how sixteen sites got from subject to page, what each kind of moment costs, and the code that's easy to get wrong. They're worked examples,
+not a menu. `references/websites.md` has the rest of such a page: what it must say, prices, proof, speed.
+
+**Avoiding every sign of AI is not an idea.** A cream page with a serif, grid paper and little arrows avoids them all, and is as forgettable as the purple one.
+
+When the owner chooses, show **two or three first screens that differ in what happens**, with the sentence under each and your own pick.
+
+## B. A tool somebody uses
+
+Sections 1 to 6 below. Quiet, exact, every state there. One standout moment at most, and in the place where the person's own work happens.
 
 ## Where to start
 
 | You were asked for | Do this | Read |
 |---|---|---|
+| a website or landing page, or "it's plain", "it isn't memorable" | section A | `references/memorable.md`, `references/moments.md`, `references/websites.md` |
 | a new app, or "it looks bad, redo it" | samples first, then one look finished in every state | `references/process.md`, `references/looks.md` |
-| one screen or component | section 1 in five lines, then take the parts from the kit | `components/README.md` |
-| "it looks AI and I can't say why" | go through the named tells, then the list of 62 with its scanner | `references/tells.md`, `references/slop-list.md` |
-| a website or landing page | choose its shape from what's in it, one job for the page, the real product in view | `references/composition.md`, `references/websites.md` |
+| one screen or component | section 1 in five lines, then build | the topic's file; `components/README.md` if it's React |
+| "it looks AI and I can't say why" | the named tells, then the list of 62 with its scanner | `references/tells.md`, `references/slop-list.md` |
+| the layout of a page | choose its shape from what's in it | `references/composition.md` |
 | "what do you think of this?", a review | say what you see before what to change; the biggest thing first | `references/critique.md` |
 | pictures, illustration, texture | first something only this product could show | `references/imagery.md` |
-| an effect, or something that needs a library or a script | often it's a few lines of CSS now | `references/css-now.md` |
+| an effect, or something that needs a library or a script | often it's a few lines of CSS now | `references/css-now.md`, `references/moments.md` 3 and 4 |
 | dark mode | design it, don't invert | `references/colour.md` |
-| "it feels static", or anything that should move | answer presses first, then origin, then order; one moment of its own | `references/motion.md` |
+| "it feels static", or anything that should move | answer presses first, then origin, then order | `references/motion.md` |
 | "it looks fine but I can't see what runs / find it / it keeps asking / it feels off" | how it behaves is its own skill | `ux-that-works` |
 | an icon or a logo | ten options at real sizes, let the owner point | `references/icons.md` |
 | a check before showing it | measure, then look | `references/checking.md` |
-| a data grid, form, date, tree, notification or AI part | its entry: when, when not, traps; then the kit's page on it | `references/patterns.md` |
-| colours for a new project | pick one of sixteen, or generate and measure your own | `references/palettes.md` |
+| a data grid, form, date, tree, notification or AI part | its entry: when, when not, traps | `references/patterns.md` |
+| colours for a new project | from the subject first; or generate and measure your own | `references/colour.md`, `references/palettes.md` |
 
 Read only what the task needs: each file stands alone. When a project has its own design rules, those win; say so where they disagree with these.
 
 ## 1. Decide first, in writing
 
-A short design file in the project, read before every screen. One line each:
+A short design file in the project, read before every screen. One line each (for a page that must win somebody, start it with the sentence, the thing and the one rule from section A):
 
 - **Job**: who uses it, for what, and the first thing they must see.
 - **Layout idea**, in one sentence and without naming a library. The layout carries more of the look than the components do.
 - **Genre**: quiet tool, character, atmosphere, data, or loud. One. Tools are quiet.
 - **Colours**: 60 / 30 / 10, each with its job.
 - **Type**: one family, its sizes, its two weights. One icon set.
-- **The one standout moment.** One per page: ten of them are the next AI look.
+- **The one standout moment**, taken from what this thing does. One: ten of them are the next AI look.
 - **Libraries**: one foundation and a few specialists.
 
 If you can't fill a line, ask the owner or show two options. Don't fill it with a default.
@@ -78,23 +119,17 @@ If you can't fill a line, ask the owner or show two options. Don't fill it with 
 12. **Other people's text has its own direction** (`dir="auto"`), code never does.
 13. **True content.** Real names and numbers in samples, or plainly made-up ones. No invented customers, stars or figures.
 
-## 4. The component kit
+## 4. Parts that are already solved
 
-`components/gallery.html` opens with a double click: over 130 components in their states, with a switch for sixteen palettes, light and dark.
-For the bigger ones (grid, dates, forms, tree, notifications, first run, settings, AI parts) `references/patterns.md` says when to use them, and what the kit
-leaves out. Look at the gallery before building anything, and show it to the owner when they choose.
+Menus, dialogs, toasts, date fields and grids are hard to get right and nobody remembers a site for them. Take them from a library, or from the parts in
+`components/` (React, or plain HTML and CSS; `components/README.md` has the table, `components/docs/<group>.md` the traps we met, `gallery.html` opens with a double click).
 
-- `components/README.md`: how to use it with React, with Tailwind, or as plain HTML and CSS, and the table of all components.
-- `components/docs/<group>.md`: what each is for, when not to use it, and the traps we met. Read the group you're about to use:
-  basics, inputs, forms, lists, data, feedback, overlay, layout, more, motion, moves, chat, ai, code, site, behaviour.
-- `components/src/`: the code. Copy what you need into the project, and change the tokens there.
-
-**Change the look through `tokens.css` first** (accent and greys, font, corners, control height), not by editing components. And do change it:
-the kit's default palette on every project would only be a new sameness.
+They're parts, **not a look**. Give them the project's own colours, font, corners and control height in `tokens.css` before the first screen; the kit as it comes, on
+every project, would be the next sameness. Never start a design by looking through the gallery, and never let what's in it decide what's on the page.
 
 ## 5. Samples first, for a new look
 
-1. Five or six briefs that differ in **layout idea**, not only in colour.
+1. Five or six briefs that differ in **layout idea**, not only in colour. For a page of section A: two or three that differ in **what happens**.
 2. Each a small real page with the same made-up data and the same job, with its own HTML entry.
 3. Check them, show one picture each with one line, and name your own pick and why.
 4. After the pick, finish that look before touching the app: every state, both themes, a small and a wide window. Changing is cheap here.
@@ -113,6 +148,8 @@ The plan lists every state (`scripts/example.plan.mjs` is a small one, `componen
 faint text, sizes and weights, surface steps, sideways scrolling, small or nameless buttons, cut-off names and errors. Use the
 page like a person: **click** Send as well as pressing Enter.
 
+For a website, `scripts/first.mjs <address> <folder>`: the first screen in five ways, the page cut in nine, words, pace, and the size of the thing you marked.
+
 Motion has its own: `scripts/film.mjs` stops each animation at four moments and puts them in one strip (`components/film.plan.mjs` is a plan to copy).
 
 **Then the slop list**: run the scanner in `references/slop-list.md`, or read the page against its tables. A hit is a question: did we decide this?
@@ -124,6 +161,8 @@ an icon had vanished into its own background. Ask of each: what do I see first, 
 
 | File | Read it when |
 |---|---|
+| `references/memorable.md` | a page has to win somebody: from subject to idea, the gate, nine checks |
+| `references/moments.md` | finding or building the one moment: sixteen worked examples, what each kind takes, the code |
 | `references/process.md` | starting something new; talking with the owner; writing the design file |
 | `references/looks.md` | you want six worked examples and what people said about them |
 | `references/tells.md` | something looks AI-made |

@@ -1,5 +1,5 @@
 {
   "name": "not-vibe-coded-marketplace",
   "owner": { "name": "Lukefrost112" },
-  "plugins": [{ "name": "not-vibe-coded", "source": "./", "description": "Design apps and websites that look like somebody designed them: rules, 130 React components, sixteen palettes, and scripts that check the result." }]
+  "plugins": [{ "name": "not-vibe-coded", "source": "./", "description": "Design websites people remember and apps that look like somebody designed them: a method for finding the idea, the rules and numbers, and scripts that check the result." }]
 }

@@ -1,6 +1,6 @@
 # not-vibe-coded
 
-**A skill for Claude Code that makes your app look designed instead of generated.**
+**A skill for Claude Code. Your app looks designed instead of generated, and your website has an idea of its own.**
 
 [Website](https://lukefrost112.github.io/not-vibe-coded/) · [All components, live](https://lukefrost112.github.io/not-vibe-coded/gallery/) · [The other half: ux-that-works](https://github.com/Lukefrost112/ux-that-works)
 
@@ -8,7 +8,9 @@
 
 Press the numbers yourself on the [website](https://lukefrost112.github.io/not-vibe-coded/).
 
-Ask for "a nice app" and you get the average of every app: purple gradient, cards in cards, three equal columns, an emoji per heading. Another component library doesn't cure that. Deciding does. This skill makes Claude decide the layout, the colours, the type and the one memorable thing first, build with parts that are already right, and then look at the result.
+Ask for "a nice app" and you get the average of every app: purple gradient, cards in cards, three equal columns, an emoji per heading. Take those out and you get a clean page that nobody remembers. This skill has a cure for both halves: for a **website**, a way from what your thing does to one idea shown large, with a gate the first screen has to pass; for an **app**, the rules and numbers that make it quiet and exact. Then it makes Claude look at the result.
+
+It has no style of its own. Two projects made with it shouldn't look related.
 
 ## Install
 
@@ -34,15 +36,17 @@ Then ask as you normally would: "this screen looks AI-made, fix it", "I need a s
 
 | | |
 |---|---|
-| [`SKILL.md`](SKILL.md) | How to work: decide in writing, the numbers, thirteen rules, samples, checks |
-| [`components/`](components) | Over 130 React components with their states and animations, in sixteen palettes, light and dark. Use them with React, with Tailwind, or as plain HTML and CSS. `gallery.html` opens with a double click |
+| [`SKILL.md`](SKILL.md) | How to work. First question: must this page win somebody, or is it a tool? |
+| [`references/memorable.md`](references/memorable.md) | From a subject to a page people remember: the sentence, the grey-box gate, nine checks, and what nobody knows |
+| [`references/moments.md`](references/moments.md) | How sixteen sites got there, how each idea goes stale, what each kind takes to build |
 | [`references/`](references) | Layout, colour, type, space, states, words, motion, pictures, modern CSS, accessibility, Arabic, desktop, phone, websites, icons, critique. Claude reads only the one it needs |
 | [`references/slop-list.md`](references/slop-list.md) | 62 things that give a generated page away, and what to do instead |
-| [`scripts/`](scripts) | `look.mjs` photographs and measures every state you list: contrast, sizes, targets, cut-off text. `film.mjs` stops each animation at four moments. `palettes.py` makes and measures palettes |
+| [`scripts/`](scripts) | `first.mjs` photographs a site's first screen in five ways and measures its pace. `look.mjs` photographs and measures every state you list: contrast, sizes, targets, cut-off text. `film.mjs` stops each animation at four moments. `palettes.py` makes and measures palettes |
+| [`components/`](components) | Parts for apps: over 130 in React or plain HTML and CSS, with their states. `gallery.html` opens with a double click. They take your colours and type, they don't bring a look |
 
 Every rule says where it comes from: talks, articles and guidelines, with how each was read and where good sources disagree ([sources](references/sources.md), [more](references/more-sources.md)).
 
-Without Claude it's a component kit and a book. Both are fine to use alone.
+Without Claude it's a book and a box of parts. Both are fine to use alone.
 
 The scripts need [Node](https://nodejs.org) and a browser of their own. Once, in any folder: `npm init -y && npm i playwright && npx playwright install --with-deps chromium`. Then run them with `PLAYWRIGHT_FROM=<that folder>`. Everything else works without.
 

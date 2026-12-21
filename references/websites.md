@@ -1,62 +1,68 @@
-# Websites and landing pages
+# The rest of a website
 
-Other rules than a tool. A visitor decides within a screen whether to stay; nobody spends eight hours there. Here you can be louder,
-but with *one* idea.
+`memorable.md` is about the idea. This is about everything a good site also has to do, so that the idea isn't all there is. Read that one first; a page that
+follows only this one comes out correct and plain. We know, we made three.
 
-## Order
+## What it has to say
 
-1. **What it is and for whom**, in one heading that a competitor couldn't use.
-2. **What it looks like**: the real product, large. If it can be tried right there, better than any picture. Our site has the window
-   itself in the page, with a switch "by the rules / without them".
-3. **Why it's different**: two or three things, shown, not claimed.
-4. **Proof**, if it's real. Never invent a customer, a number or a quotation.
-5. **One thing to do.**
+Somebody who stays ten seconds must be able to answer four questions. How you answer is free; that you answer isn't.
 
-"Frankenstein the wireframe": write down the order of sections of three good sites, choose, then throw away their look.
+1. **What is it, and for whom?** In words the visitor uses. The headline may play, the line under it may not.
+2. **What do I get?** The real product, seen or tried. A tool that runs in the page beats a picture; a picture at its real size, cut off by the edge, beats a whole window
+   shrunk until nothing can be read.
+3. **Why should I believe it?** True things only: a number with its source, a before and after, the code, a name that said yes. If there are none yet, say what's true
+   ("one person made this, it's new, here's what it can't do yet"). That's rarer than a testimonial, and nobody can copy it.
+4. **What do I do now?** One action, in the same words each time. Price, system and size stand near it, not in the questions at the end.
 
-## Identity
+## The skeleton everybody has
 
-- Take the palette **from pictures of the subject**. A restaurant tool should have seen a restaurant.
-- Real photos, or pictures of the product. Not drawings from a model where a photo belongs, not stock photos of people pointing at
-  laptops.
-- A second typeface is allowed if the subject has one: a serif like on a printed menu.
-- **One standout moment a page.** One animated hero, one interactive thing, one strange layout.
+Centred headline with two buttons · grey logos · three cards with an icon each · a big number row · picture left, picture right · quotes in cards ·
+three prices with the middle one raised · questions that fold · a last banner.
 
-## The sections everyone generates
+Nothing in it is wrong. In this order it's the page that everybody has, and readers skip through it. Keep the **information** visitors look for and break the skeleton in
+one place, properly. Ways to do that, each from something that's there already:
 
-Centred headline with two buttons · a row of grey logos · three cards with an icon each · a big number row · alternating picture and
-text · testimonials in cards · three prices with the middle one raised · questions that fold · a last banner.
+- **Leave one out** that every rival has, and see if anybody misses it.
+- **Join two.** The price list is the feature list. The questions are in the margin of what they're about.
+- **Give one the shape of its content**: what comes in and out as a receipt, twelve features as an index, one long process as one drawing (`composition.md` has twelve shapes).
+- **Let the idea speak it.** The same questions, asked by the thing on the first screen.
 
-None is wrong alone. All of them in this order is the generated page. Keep those that carry something, join two, and give at least one
-an own shape: a table, a comparison, a timeline, a real example.
+## Down the page
+
+- Write one word beside each section before you build: **empty, packed, loud, quiet, picture**. Two the same in a row are one section too many.
+- Space **between** sections isn't one number. A lot before something large, little between things that belong together.
+- Not every section needs a heading, and not every heading stands on the left at 40 px.
+- Read only the headings, top to bottom: do they tell the story?
+- The last screen is the second most seen. Give it a picture, a sentence and the action.
+
+## Pictures
+
+- From the subject: photographed, drawn by hand in few shapes, or the product itself. Take colours **from** them.
+- Not generated where a photo belongs, not strangers pointing at laptops. `imagery.md` has where to get which.
+- Text on a photo: a dark gradient behind the text only.
+- Objects round a centred heading can say what a playful site is about before a word is read: clear of the text, large ones low, small ones high, one fewer than you'd like,
+  and each moves the way it would.
 
 ## Details
 
-- Type: one display size with `clamp()`, text 16 to 18, lines up to 65 characters. Headings break well (`text-wrap: balance`).
-- Space between sections 96 to 144 px, the same each time; inside a section much less.
-- Text on a photo: a dark gradient behind the text only.
-- Scroll effects: at most one kind, and the page must work without.
-- `prefers-color-scheme` if the product has both.
-- A 404 page with a sentence that sounds like you.
-- Prices: small plan name, large price, what the next one adds, three plans at most.
-- Shops: design with the worst photo; icons on photos get a container; price and rating near the name; amount next to the button; the
-  total **in** the button.
-
-## Playful sites
-
-Objects round a centred heading can say what it's about before a word is read. They're context, not decoration: clear of the text,
-pointing to the middle, large ones low, small ones high, and one fewer than you'd like. Each moves the way its object would.
+- Type: one very large size with `clamp()` or `cqw`, text 16 to 18, lines to 65 characters, `text-wrap: balance` on headings. A second typeface if the subject has one.
+- On a phone the thing is set again, not shrunk: turned, cropped, or alone on its screen. Text in a shrunken window under 10 px is a mistake.
+- Both themes if the product has both.
+- Prices: small name, large price, what the next one adds, three at most.
+- Shops: design with the worst photo; price and rating near the name; the total **in** the button.
+- The 404, the confirmation and the empty basket speak in the same voice.
+- Leave their scrolling alone. No gate, no "Enter", no counter to 100.
 
 ## Technical
 
-- Fast: the first picture in the right size (`width`, `height`, `srcset`), the rest `loading="lazy"`; two font files at most, cut down.
+- **Something to see within 2 seconds.** The first picture in the right size (`width`, `height`, `srcset`), the rest `loading="lazy"`; two font files at most, cut down.
 - One small page: put CSS and script **inside** it. No flash, and no second file that can fail to load. A strict policy still works
   with hashes: `script-src 'sha256-…'`. If something else writes your policy and it only allows `'self'`, keep them as files beside the page.
-- Without JavaScript the text must be there.
-- `<title>`, a description, a picture for sharing, an icon.
+- Without JavaScript the text and the still picture must be there. With reduced motion too.
+- `<title>`, a description, an icon, and a picture for sharing: **the thing, large, with the name.** For many people that is the first screen.
 - Tables on a phone: turn rows into blocks, or let the table alone scroll.
 - Test in Chromium, Firefox and Safari's engine.
 
-## Site parts in the kit
+## Parts in the kit
 
 `components/docs/site.md`: skip link, comparison switch, 60/30/10 bar, type table, habit table, figure grid, footer.
