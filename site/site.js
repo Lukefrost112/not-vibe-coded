@@ -273,12 +273,44 @@ for (const cmd of $$(".cmd")) {
         say.style.setProperty("--x", `${Math.min(r.right, innerWidth - 8) - o.left - say.offsetWidth}px`);
         say.style.setProperty("--y", `${r.top - o.top - 0.04 * em - say.offsetHeight - 6}px`);
       } else {
-        say.style.setProperty("--x", `${r.right - o.left + 0.06 * em + 14}px`);
-        say.style.setProperty("--y", `${r.top - o.top}px`);
+        const g = parseFloat(word.style.getPropertyValue("--grow")) || 1; // the red line grows with the word
+        say.style.setProperty("--x", `${r.right - o.left + (0.06 * em + 10) * g + 4}px`);
+        // Never on the barrier: when the word's top comes near it, the measure moves up over the bar.
+        // (The arm's line, not the pole: the pole swings down once when the page opens.)
+        const line = word.id === "tall" && $(".gate .arm")?.getBoundingClientRect(), bar = line && line.top - 14;
+        const top = line && r.top > bar - say.offsetHeight - 12 ? bar - say.offsetHeight - 12 : r.top;
+        say.style.setProperty("--y", `${top - o.top}px`);
       }
     }
   };
   mark();
   new ResizeObserver(mark).observe(document.body);
   document.fonts.ready.then(mark);
+
+  /* Scrolling raises the bar from 30% to 78% of the window while the first screen is held, and the word grows to clear it,
+     measured as it goes. Wide windows only (on a phone the word already fills the width), and only with motion welcome. */
+  const pin = $(".pin"), gate = $(".gate"), word = $("#tall"), label = $(".arm-say b");
+  const wide = matchMedia("(min-aspect-ratio: 4 / 5) and (prefers-reduced-motion: no-preference)");
+  if (pin && gate && word && label) {
+    let asked = false, rest = 0;
+    const draw = () => {
+      asked = false;
+      if (!wide.matches) { document.documentElement.classList.remove("rising"); pin.style.height = ""; gate.style.removeProperty("--rise"); word.style.removeProperty("--grow"); label.textContent = "30%"; mark(); return; }
+      document.documentElement.classList.add("rising");
+      pin.style.height = `${gate.offsetHeight + innerHeight}px`;
+      // The word grows from its bottom right, behind the barrier, as a person stands behind a height bar.
+      if (!rest) { word.style.removeProperty("--grow"); rest = { h: word.getBoundingClientRect().height / innerHeight }; }
+      const rise = Math.min(1, Math.max(0, (scrollY - pin.offsetTop) / (innerHeight * 0.85))), bar = 0.3 + 0.46 * rise;
+      gate.style.setProperty("--rise", rise.toFixed(4));
+      gate.style.setProperty("--bar", bar.toFixed(4));
+      word.style.setProperty("--grow", Math.max(1, (bar + 0.12) / rest.h).toFixed(4));
+      label.textContent = `${Math.round(bar * 100)}%`;
+      mark();
+    };
+    addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener("resize", () => { rest = 0; draw(); });
+    wide.addEventListener("change", () => { rest = 0; draw(); });
+    document.fonts.ready.then(() => { rest = 0; draw(); });
+    draw();
+  }
 }
