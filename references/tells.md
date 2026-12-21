@@ -4,14 +4,29 @@ Knowing the name is half the fix: "remove the eyebrow" works, "make it nicer" do
 together say that nobody decided anything. The full list with numbers, and a scanner that finds them: `slop-list.md`.
 
 ## Contents
-1. Colour · 2. Type and words · 3. Boxes and lines · 4. Layout · 5. Icons and people · 6. Behaviour · 7. Motion · 8. A quick review ·
-9. What a fix looks like
+0. The default look moves · 1. Colour · 2. Type and words · 3. Boxes and lines · 4. Layout · 5. Icons and people · 6. Behaviour ·
+7. Motion · 8. A quick review · 9. What a fix looks like
+
+## 0. The default look moves
+
+Models copy what was everywhere when they learned, and people who avoid one default make the next one. So "the AI look" changes
+every year or so, and a page can dodge last year's and wear this year's. Check against the current one, not the famous one.
+
+- **2024–2025: purple.** A purple-to-blue gradient on white or black, gradient letters, Inter, an emoji per heading, three cards.
+- **2026: paper.** A warm cream or off-white page, a serif headline with **one word in italic orange or terracotta**, small uppercase
+  monospace labels over each section, sections numbered 01, 02, 03, a rust accent. Still with the pill over the headline and the
+  three cards with an icon on top. People reached for it to get away from purple, and in tests a model picks it unasked and keeps
+  parts of it after "make it less generic". Written about by Build to Launch, Codex Design, ProWebsiteTemplates and others in 2026:
+  consistent impressions, not measurements.
+
+Each part is in the tables below on its own. Three or more of one year's set on a page is that year's look.
 
 ## 1. Colour
 
 | Tell | Instead |
 |---|---|
-| **Purple or indigo**, purple-to-blue gradient | a palette from the subject, with a job for each colour |
+| **Purple or indigo**, purple-to-blue gradient (the 2024 look) | a palette from the subject, with a job for each colour |
+| **Cream paper with a rust or terracotta accent**, by reflex (the 2026 look) | a ground and an accent from the subject |
 | **Gradient text** | weight or size |
 | **Random lights**: glows, blurred blobs, aurora | flat colour; depth from surfaces |
 | **Neon on black**, five accents at full strength | one accent; the rest neutral |

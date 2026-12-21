@@ -4,11 +4,11 @@
 
 [Website](https://lukefrost112.github.io/not-vibe-coded/) · [All components, live](https://lukefrost112.github.io/not-vibe-coded/gallery/) · [The other half: ux-that-works](https://github.com/Lukefrost112/ux-that-works)
 
-<a href="https://lukefrost112.github.io/not-vibe-coded/"><img src="site/story.webp" width="960" alt="A tide app as an AI makes it, purple with gradient letters, emoji and three equal cards, remade step by step: a red pen circles the tells, they come off, the tide becomes the page, then the words, the colours and the motion. It ends as a page that says High water at 14:12, with the deep-enough water in yellow"></a>
+<a href="https://lukefrost112.github.io/not-vibe-coded/"><img src="site/story.webp" width="960" alt="A tide app as an AI makes it, on cream paper with one orange italic word, little code-font labels and three equal cards, remade step by step: a red pen circles the tells, they come off, the tide becomes the page, then the words, the colours and the motion. It ends as a page that says High water at 14:12, with the deep-enough water in yellow"></a>
 
 That's the website, in 13 seconds. [Scroll through it yourself](https://lukefrost112.github.io/not-vibe-coded/).
 
-Ask for "a nice app" and you get the average of every app: purple gradient, cards in cards, three equal columns, an emoji per heading. Take those out and you get a clean page that nobody remembers. This skill has a cure for both halves: for a **website**, a way from what your thing does to one idea shown large, with a gate the first screen has to pass; for an **app**, the rules and numbers that make it quiet and exact. Then it makes Claude look at the result.
+Ask for "a nice app" and you get the average of every app: these days a cream page with one orange italic word, little code-font labels and three equal cards with an icon each. (Two years ago it was a purple gradient; the default moves.) Take those out and you get a clean page that nobody remembers. This skill has a cure for both halves: for a **website**, a way from what your thing does to one idea shown large, with a gate the first screen has to pass; for an **app**, the rules and numbers that make it quiet and exact. Then it makes Claude look at the result.
 
 It has no style of its own. Two projects made with it shouldn't look related.
 

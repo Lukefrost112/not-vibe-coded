@@ -30,8 +30,8 @@ Without Impeccable, read the page against the tables. The words in `code` are th
 | `gpt-thin-border-wide-shadow` *soft* | a whole row of cards with hairline **and** wide soft shadow | one of the two |
 | `icon-tile-stack` | icon in a small rounded square, above a heading | icon beside the heading, or none |
 | `monotonous-spacing` | the same gap everywhere | close inside a group, wide between groups |
-| `ai-color-palette` | purple or violet gradient, cyan on black | colours from the subject |
-| `cream-palette` | warm off-white page, by reflex | a ground that belongs to the palette |
+| `ai-color-palette` | purple or violet gradient, cyan on black (the 2024 look) | colours from the subject |
+| `cream-palette` | warm off-white page, by reflex (the 2026 look, with a rust accent, one italic word and mono labels: `tells.md` §0) | a ground that belongs to the palette |
 | `gradient-text` | gradient in letters or numbers | one colour; weight or size |
 | `dark-glow` | coloured glow round boxes or letters | a neutral shadow, only on what floats |
 | `radial-halo` | strong coloured circle fading out behind things, on dark | a flat ground |
