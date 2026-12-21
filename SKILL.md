@@ -12,7 +12,7 @@ one app built all the way, and everything its owners corrected on the way.
 symptoms, and they move: purple gradients and emoji until 2025, cream paper with an orange italic word and mono labels in 2026 (`references/tells.md` §0).
 Taking them out cures half of it: you get a clean page that nobody remembers. The other half is an **idea that comes from this subject and no other**,
 and the courage to show it large. This skill gives you ways to find one, tools to build it and checks that tell you when you haven't. It has no house style: if
-two projects come out looking related, something went wrong.
+two projects come out looking related, something went wrong (`scripts/related.mjs` compares two, `references/checking.md`).
 
 ## First: which of the two is it?
 

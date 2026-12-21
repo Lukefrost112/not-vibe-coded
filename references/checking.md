@@ -62,6 +62,20 @@ across the whole window. No picture at 1180 px showed it; the person did, within
 Look in the strips for: two texts through each other, something that starts from the wrong side, a corner that changes its shape, a tip that opens over
 the content. Ours showed the last one at once, and nobody had noticed it.
 
+### Two projects: do they look related?
+
+The skill has no house style, so two things made with it shouldn't look like one maker's. Check it, and check a new one against the last:
+
+```bash
+PLAYWRIGHT_FROM=<a project that has playwright> node scripts/related.mjs <first address> <second address> related/
+```
+
+It compares the first screens at 1440: the ground and the accent (in OKLCH, so "the same cream" is caught even when the hex differs), the headline's font,
+size, place and any italic part, the text font, and the commonest corner. It prints how many of the eight they share and how many parts of this year's
+default look (`tells.md` §0) each one wears, and saves both side by side. Our own site against a page made in the 2026 default: 1 of 8 shared, and the
+second wore all five parts. Four or more shared is where to ask why: our guess, not a measured line. Then cover the words in `side-by-side.png` and ask whether somebody would
+guess the same maker: the numbers miss layout, drawing style and voice, which is where two pages most often turn out alike.
+
 ## 2. Look
 
 Open **every** picture. Not a sheet of thumbnails: each one at full size. Then:
