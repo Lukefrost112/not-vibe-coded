@@ -31,7 +31,7 @@ Without Impeccable, read the page against the tables. The words in `code` are th
 | `icon-tile-stack` | icon in a small rounded square, above a heading | icon beside the heading, or none |
 | `monotonous-spacing` | the same gap everywhere | close inside a group, wide between groups |
 | `ai-color-palette` | purple or violet gradient, cyan on black (the 2024 look) | colours from the subject |
-| `cream-palette` | warm off-white page, by reflex (the 2026 look, with a rust accent, one italic word and mono labels: `tells.md` §0) | a ground that belongs to the palette |
+| `cream-palette` | warm off-white page, by reflex (one of the 2026 looks; with a rust accent and one italic word it's "paper": `tells.md` §0) | a ground that belongs to the palette |
 | `gradient-text` | gradient in letters or numbers | one colour; weight or size |
 | `dark-glow` | coloured glow round boxes or letters | a neutral shadow, only on what floats |
 | `radial-halo` | strong coloured circle fading out behind things, on dark | a flat ground |
@@ -129,4 +129,7 @@ From the same skill's "Refuse" list. They are defaults, not crimes: the brief ca
 - **Pills.** Fine for tags, wrong for buttons and filters. Impeccable allows them on all small controls.
 - **Eyebrows.** Both say delete. A path you can click ("Settings / Voice") isn't one: it does something.
 - **Movement that bounces.** Both say no in a tool. In something playful, one small overshoot can be the standout moment: decide it, in `motion.md`'s terms.
+- **The rest of this year's looks.** Impeccable 0.1.17 has a rule for the cream page, none for the other 2026 looks: near-black with one acid green or
+  vermilion, the broadsheet (hairlines, no radius, newspaper columns), and the chrome that comes with all of them (meta strings with middle dots,
+  "WORD — fragment" labels, "→" on every link). `tells.md` §0 names them; `scripts/related.mjs` counts them. Read them against the page yourself.
 - **Our own kit has one hit** (21 December): `repeating-stripes-gradient`, the checkerboard behind transparent pictures. Decided, so it stays. Don't silence a rule to get to zero.

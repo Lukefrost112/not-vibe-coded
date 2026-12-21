@@ -9,7 +9,7 @@ How we make things that look designed. It comes from talks, articles and guideli
 one app built all the way, and everything its owners corrected on the way.
 
 **Why generated work looks alike.** Asked for "a nice page", a model gives the average of every page it has seen. Its tells are only the
-symptoms, and they move: purple gradients and emoji until 2025, cream paper with an orange italic word and mono labels in 2026 (`references/tells.md` §0).
+symptoms, and they move: purple gradients and emoji until 2025; in 2026 several looks at once, from cream paper with one orange italic word to near-black with one acid green, with the same chrome on each (`references/tells.md` §0).
 Taking them out cures half of it: you get a clean page that nobody remembers. The other half is an **idea that comes from this subject and no other**,
 and the courage to show it large. This skill gives you ways to find one, tools to build it and checks that tell you when you haven't. It has no house style: if
 two projects come out looking related, something went wrong (`scripts/related.mjs` compares two, `references/checking.md`).
@@ -47,7 +47,7 @@ If the thing is a drawing, `references/drawing.md`: outline first, few shapes, f
 `references/moments.md` shows how sixteen sites got from subject to page, what each kind of moment costs, and the code that's easy to get wrong. They're worked examples,
 not a menu. `references/websites.md` has the rest of such a page: what it must say, prices, proof, speed.
 
-**Avoiding every sign of AI is not an idea.** A page that dodges last year's look (purple) usually wears this year's (cream paper, a serif with one orange italic word, mono labels), and either way it is forgettable.
+**Avoiding every sign of AI is not an idea.** A page that dodges one of this year's looks usually lands in another (out of cream paper, into near-black with one acid green or a broadsheet of hairlines), and either way it is forgettable.
 
 When the owner chooses, show **two or three first screens that differ in what happens**, with the sentence under each and your own pick.
 

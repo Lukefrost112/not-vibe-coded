@@ -8,7 +8,7 @@
 
 That's the website, in 13 seconds. [Scroll through it yourself](https://lukefrost112.github.io/not-vibe-coded/).
 
-Ask for "a nice app" and you get the average of every app: these days a cream page with one orange italic word, little code-font labels and three equal cards with an icon each. (Two years ago it was a purple gradient; the default moves.) Take those out and you get a clean page that nobody remembers. This skill has a cure for both halves: for a **website**, a way from what your thing does to one idea shown large, with a gate the first screen has to pass; for an **app**, the rules and numbers that make it quiet and exact. Then it makes Claude look at the result.
+Ask for "a nice app" and you get the average of every app: these days most often a cream page with one orange italic word, little code-font labels and three equal cards with an icon each, and if you steer it away, a near-black page with one acid green or a newspaper of hairlines. (Two years ago it was a purple gradient; the default moves.) Take those out and you get a clean page that nobody remembers. This skill has a cure for both halves: for a **website**, a way from what your thing does to one idea shown large, with a gate the first screen has to pass; for an **app**, the rules and numbers that make it quiet and exact. Then it makes Claude look at the result.
 
 It has no style of its own. Two projects made with it shouldn't look related.
 
