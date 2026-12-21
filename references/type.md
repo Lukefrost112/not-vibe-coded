@@ -13,11 +13,12 @@ The limits. How to look at a font, pair two, set Arabic beside Latin or let size
 |---|---|---|---|
 | Display | none | none | `clamp(2.5rem, 1.5rem + 4vw, 5rem)`: in `rem`, so that it follows the reader's own text size |
 | The one heading | 22 / 600 | 18 / 600 | 30 to 48 / 600 |
-| Everything you read | 16 / 400 | 13 to 14 / 400 | 16 to 18 / 400 |
+| Everything you read | 16 / 400 | 13 to 14 / 400 for rows you scan; 15 to 16 for paragraphs you read (an answer, a description, docs) | 16 to 18 / 400 |
 | Details | 13 / 400 | 12 / 400 | 13 / 400 |
 | Emphasis | 600 at the same size | 600 | 600 |
 
-If two sizes are 1 or 2 px apart, one of them is a mistake.
+If two sizes of one family are 1 or 2 px apart, one of them is a mistake. Between two families (code beside text, Arabic beside Latin) a
+pixel or two is often the correction that makes them look the same size.
 
 ## Setting
 
@@ -29,6 +30,7 @@ If two sizes are 1 or 2 px apart, one of them is a mistake.
 | Letter spacing, text | 0 | tighter is harder to read |
 | Line length | 50 to 75 characters, `max-width: 65ch` | longer lines look like work |
 | Headings | `text-wrap: balance` | no lonely last word |
+| Between paragraphs | space of half a line to a line (`p + p { margin-block-start: .75em }`), or an indent of 1 to 2 em; never both, never an empty line | one sign is enough to say "new paragraph" |
 | Paragraphs | `text-wrap: pretty` | Firefox doesn't have it yet and shows the text as before |
 | Numbers that change or stand in columns | `font-variant-numeric: tabular-nums` | they don't jump. In a sentence the font's own figures look better, old-style ones if it has them (`typography-in-practice.md`, 5) |
 | Code | `font-variant-ligatures: none` | `->` stays two signs |

@@ -130,7 +130,7 @@ Designed, not inverted.
 - **Light letters on dark look heavier**: the light spreads past the strokes. Take the weight back. Where the font has a grade axis
   (`GRAD`: Roboto Flex and Roboto Serif have one, Apple's SF Pro too), lower it in dark: the strokes thin and the width stays, so no line
   breaks somewhere else. `font-variation-settings: "GRAD" <a negative number>`, set by eye beside the light theme. Without one, a variable
-  font a little lighter in `wght`. Don't use semibold for emphasis in dark running text; it smears. (Elliot Jay Stocks, 2026.)
+  font a little lighter in `wght`. Don't use semibold for emphasis in dark running text; it smears. (Elliot Jay Stocks, 2026; Google Fonts Knowledge.)
 - **Borders get weaker**, red and green behind changed lines get darker.
 - **Check every pair again.** Nothing carries over from light.
 - **Somebody else's content keeps its colours**: a web page or a photo isn't yours to darken. Give transparent pictures a
