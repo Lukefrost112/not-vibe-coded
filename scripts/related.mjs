@@ -36,17 +36,18 @@ const read = async (src) => {
     const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
     return [L, Math.hypot(A, B), ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360];
   };
-  const common = new Map(), hues = new Array(12).fill(0);
-  let groundKey = null;
+  const common = new Map(), hues = new Array(12).fill(0), chromas = new Array(12).fill(0);
   for (let i = 0; i < d.length; i += 4) {
     const k = [d[i], d[i + 1], d[i + 2]].map((v) => Math.round(v / 8)).join();
-    common.set(k, (common.get(k) ?? 0) + 1);
+    const c0 = common.get(k) ?? [0, 0, 0, 0];
+    common.set(k, [c0[0] + 1, c0[1] + d[i], c0[2] + d[i + 1], c0[3] + d[i + 2]]);
     const [, C, h] = oklch(d[i], d[i + 1], d[i + 2]);
-    if (C > 0.08) hues[Math.floor(h / 30)]++;
+    if (C > 0.08) { hues[Math.floor(h / 30)]++; chromas[Math.floor(h / 30)] += C; }
   }
-  groundKey = [...common].sort((x, y) => y[1] - x[1])[0][0];
-  const ground = oklch(...groundKey.split(",").map((v) => v * 8));
-  const top = hues.indexOf(Math.max(...hues)), accent = hues[top] > c.width * c.height * 0.002 ? top * 30 + 15 : null;
+  // The ground is the average of the commonest group of pixels, not the group's centre, so a slight tint isn't rounded away.
+  const [n, r, gg, bb] = [...common.values()].sort((x, y) => y[0] - x[0])[0];
+  const ground = oklch(r / n, gg / n, bb / n);
+  const top = hues.indexOf(Math.max(...hues)), accent = hues[top] > c.width * c.height * 0.002 ? top * 30 + 15 : null, accentC = accent === null ? 0 : chromas[top] / hues[top];
 
   const first = (el) => (el ? getComputedStyle(el).fontFamily.split(",")[0].replace(/["']/g, "").trim() : "-");
   const visible = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility?.() !== false && !e.closest("[data-product]"));
@@ -79,7 +80,7 @@ const read = async (src) => {
   const looks = {
     paper: [ground[0] > 0.9 && ground[1] > 0.008 && ground[1] < 0.05 && ground[2] > 50 && ground[2] < 110 && "cream ground", serif(first(h1)) && italicPart && "serif headline with an italic word",
       !dark && warmAccent && "rust or orange accent"],
-    "dark signal": [dark && "near-black ground", dark && accent !== null && (accent === 135 || accent === 165 || accent <= 45) && "one acid green or vermilion accent", dark && monoLabels >= 2 && "mono labels on dark"],
+    "dark signal": [dark && "near-black ground", dark && accentC >= 0.17 && (accent === 135 || accent === 165 || accent <= 45) && "one acid green or vermilion accent", dark && monoLabels >= 2 && "mono labels on dark"],
     broadsheet: [hairlines >= 3 && "hairline rules", boxes >= 3 && !Object.keys(radii).length && "no rounded corners", columns >= 1 && "newspaper columns"],
     "card kit": [cardRows >= 1 && "a row of identical rounded cards with one shadow", Object.keys(radii).length === 1 && Object.values(radii)[0] >= 5 && "one radius on everything", washes >= 1 && "a gradient wash"],
     chrome: [trackedCaps >= 2 && "tracked capitals over headings", monoLabels >= 2 && "mono for small labels", numbered >= 2 && "sections numbered 01, 02", dots >= 2 && "meta strings with middle dots",
@@ -111,7 +112,7 @@ for (const address of [a, b]) {
 const [A, B] = all;
 const hueGap = (x, y) => Math.min(Math.abs(x - y), 360 - Math.abs(x - y));
 const rows = [
-  ["ground (OKLCH)", A.ground.join(" "), B.ground.join(" "), Math.abs(A.ground[0] - B.ground[0]) < 0.04 && (Math.max(A.ground[1], B.ground[1]) < 0.02 || (Math.abs(A.ground[1] - B.ground[1]) < 0.02 && hueGap(+A.ground[2] || 0, +B.ground[2] || 0) < 30))],
+  ["ground (OKLCH)", A.ground.join(" "), B.ground.join(" "), Math.abs(A.ground[0] - B.ground[0]) < 0.04 && (Math.max(A.ground[1], B.ground[1]) < 0.012 || (Math.abs(A.ground[1] - B.ground[1]) < 0.02 && hueGap(+A.ground[2] || 0, +B.ground[2] || 0) < 30))],
   ["accent hue", A.accent ?? "none", B.accent ?? "none", A.accent === B.accent || (A.accent !== null && B.accent !== null && hueGap(A.accent, B.accent) <= 30)],
   ["headline font", A.headFont, B.headFont, A.headFont === B.headFont],
   ["headline has an italic part", A.headItalicPart, B.headItalicPart, A.headItalicPart === B.headItalicPart],
