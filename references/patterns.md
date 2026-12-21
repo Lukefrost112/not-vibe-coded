@@ -37,7 +37,7 @@ Each entry gives:
 6. Character count · 7. Upload list · 8. Stepper / wizard and task list · 9. Inline edit · 10. Undo history ·
 11. Notification centre and banner · 12. First run and onboarding · 13. Settings page (beyond SettingRow) · 14. Pricing (beyond Prices) ·
 15. Charts · 16. Timeline / activity feed · 17. AI parts: reasoning, tool call, sources, suggestions, regenerate and branches,
-long-running generation, voice input, plan and approval · 18. Library pointers
+long-running generation, voice input, plan and approval · 18. Library pointers · 19. A card you can click
 
 ---
 
@@ -522,3 +522,32 @@ Note: the AI Elements site says it is being folded into shadcn/ui, with deprecat
 | Contrast check in CI | a script over every token pair, run on each pull request | GitHub Primer |
 
 The skill's `libraries.md` already lists Base UI, Radix, React Aria, Recharts, Virtuoso and dnd kit. Check versions on npm before adding anything.
+
+## 19. A card you can click
+
+A card that goes somewhere: a post in a list, a product, a project. People click anywhere on it, so the whole card should work, and generated
+cards usually do it by wrapping everything in one `<a>`. That breaks three things: a screen reader reads the whole card as one long link, a
+button or second link inside it is invalid and does odd things, and the text can't be selected.
+
+**When**: the card has one destination. **When not**: it has several actions of equal weight. Then it's a row of buttons, not a link.
+
+- **The heading's link is the card's one link.** Its words are what a screen reader announces, so they say where it goes.
+- **Stretch that link over the card**, not the card round the link:
+
+  ```css
+  .card { position: relative; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole card is the heading's link */
+  .card :is(button, a:not(h3 a)) { position: relative; z-index: 1; } /* other controls sit above it */
+  .card:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .card h3 a:focus-visible { outline: none; }                         /* the card shows the ring instead */
+  ```
+
+  The cost: text under the stretched link can't be selected. If people copy from the card (an address, a code), use the other way.
+- **The other way, with script**: the card listens for a click and follows the heading's link, unless the button was held down longer than
+  about 200 ms, which means somebody was selecting text. Keep the real link in the heading, so keys and screen readers don't need the script.
+- **Heading first in the source**, the picture moved above it with `order` in a flex or grid column, so the link is the first thing read.
+- No "Read more" on every card: it's the same words twenty times. If you keep one, hide it from screen readers; the heading already says it.
+- Hover: a surface change or the heading's underline, not a lift (`tells.md` §7).
+
+**Sources:** Heydon Pickering, *Inclusive Components*, "Cards" (free online); Chris Coyier, CodePen, 12 May 2026, lists the card wrapped in one
+link round other controls among the mistakes under generated pages.
