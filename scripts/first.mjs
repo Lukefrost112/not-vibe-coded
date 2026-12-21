@@ -24,13 +24,14 @@ const BIG = { width: 1440, height: 860 }, PHONE = { width: 390, height: 800 };
 // Where layouts break that were only made at 1440 and 390: a small laptop, a tablet both ways, a short window, a small phone.
 const MORE = [{ width: 1024, height: 768 }, { width: 768, height: 1024 }, { width: 1366, height: 650 }, { width: 360, height: 640 }];
 
-/** In the page: words you can see on this screen, and the box of the thing. Words inside a picture of the product don't count. */
+/** In the page: words you can see on this screen, and the box of the thing. Words inside a picture of the product, and the links in a <nav>,
+ *  don't count: hiding the navigation to get under 40 would be the wrong fix. */
 const see = () => {
   const w = innerWidth, h = innerHeight, range = document.createRange(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let words = 0;
   while (walk.nextNode()) {
     const el = walk.currentNode.parentElement;
-    if (!walk.currentNode.data.trim() || el.closest("script,style,noscript,svg,[data-thing],[data-product],[aria-hidden=true]")) continue;
+    if (!walk.currentNode.data.trim() || el.closest("script,style,noscript,svg,nav,[data-thing],[data-product],[aria-hidden=true]")) continue;
     if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     for (const m of walk.currentNode.data.matchAll(/[\p{L}\p{N}][^\s]*/gu)) {
       range.setStart(walk.currentNode, m.index); range.setEnd(walk.currentNode, m.index + m[0].length);
@@ -83,7 +84,8 @@ for (const [i, address] of [first, ...more].entries()) {
   const url = existsSync(address) ? pathToFileURL(resolve(address)).href : address, dir = more.length ? join(out, `${i + 1}`) : out;
   mkdirSync(dir, { recursive: true });
   const open = async (viewport, options = {}) => {
-    const context = await browser.newContext({ viewport, ...options });
+    // bypassCSP: the measuring below draws a picture inside the page, which a strict img-src would refuse.
+    const context = await browser.newContext({ viewport, bypassCSP: true, ...options });
     const page = await context.newPage();
     await page.goto(url, { waitUntil: "load", timeout: 40000 }).catch((e) => console.log(`  (${e.message.split("\n")[0]})`));
     await page.waitForTimeout(2500);
