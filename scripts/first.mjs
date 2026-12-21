@@ -1,6 +1,8 @@
 // node first.mjs <address> <folder> [another address …]
 // For pages that have to be remembered (references/memorable.md): the first screen at 1440 and 390, with motion and without, without script,
-// the page cut in nine, and what can be counted. Put data-thing on the thing that carries the page and its size is measured too.
+// at the widths between and in a short laptop window, the page cut in nine, and what can be counted.
+// Put data-thing on the thing that carries the page (the drawing, not an empty wrapper round it) and its size is measured too.
+// Mark only the one thing: every marked element counts as the thing.
 // The numbers don't say that a page is good. Open first.png and answer the questions at the end.
 // Playwright is taken from the folder you run this in, or from PLAYWRIGHT_FROM=<a project that has it>.
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
@@ -19,6 +21,8 @@ const cached = () => {
 };
 const browser = await chromium.launch().catch(() => chromium.launch({ executablePath: process.env.CHROMIUM ?? cached() }));
 const BIG = { width: 1440, height: 860 }, PHONE = { width: 390, height: 800 };
+// Where layouts break that were only made at 1440 and 390: a small laptop, a tablet both ways, a short window, a small phone.
+const MORE = [{ width: 1024, height: 768 }, { width: 768, height: 1024 }, { width: 1366, height: 650 }, { width: 360, height: 640 }];
 
 /** In the page: words you can see on this screen, and the box of the thing. Words inside a picture of the product don't count. */
 const see = () => {
@@ -34,24 +38,43 @@ const see = () => {
       if (r.width > 1 && x > 0 && x < w && y > 0 && y < h) words++;
     }
   }
+  // A marked element whose own box is empty (a wrapper round absolutely placed parts) is measured by what is inside it.
+  let hollow = 0;
+  const box = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width > 1 && r.height > 1) return r;
+    const kids = [...el.querySelectorAll("*")].map((k) => k.getBoundingClientRect()).filter((k) => k.width > 1 && k.height > 1);
+    if (!kids.length) return r;
+    hollow++;
+    return { left: Math.min(...kids.map((k) => k.left)), top: Math.min(...kids.map((k) => k.top)), right: Math.max(...kids.map((k) => k.right)), bottom: Math.max(...kids.map((k) => k.bottom)) };
+  };
   const boxes = [...document.querySelectorAll("[data-thing]")].map((el) => {
-    const r = el.getBoundingClientRect(), W = Math.min(r.right, w) - Math.max(r.left, 0), H = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    const r = box(el), W = Math.min(r.right, w) - Math.max(r.left, 0), H = Math.min(r.bottom, h) - Math.max(r.top, 0);
     return W > 0 && H > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ? { w: W / w, h: H / h } : null;
   }).filter(Boolean).sort((a, b) => b.w * b.h - a.w * a.h);
-  return { words, thing: boxes[0] ?? null, marked: document.querySelectorAll("[data-thing]").length };
+  const wide = document.documentElement.scrollWidth > w + 1;
+  return { words, thing: boxes[0] ?? null, marked: document.querySelectorAll("[data-thing]").length, hollow, wide };
 };
-/** How much of a picture has something in it: the share of 16 px squares with detail, the picture 640 wide. */
+/** How much of a picture has something in it, the picture 640 wide: the share of 16 px squares with detail in them, or with a colour that
+ *  isn't the background's (the commonest). So a large flat shape counts as full, and a dark screen with one small drawing as empty. */
 const full = (page, png) => page.evaluate(async (src) => {
   const img = new Image(); img.src = src; await img.decode();
   const c = document.createElement("canvas"); c.width = 640; c.height = Math.round((640 * img.height) / img.width);
   const g = c.getContext("2d"); g.drawImage(img, 0, 0, c.width, c.height);
-  let all = 0, busy = 0;
+  const squares = [], seen = new Map();
   for (let y = 0; y + 16 <= c.height; y += 16) for (let x = 0; x + 16 <= c.width; x += 16) {
-    const d = g.getImageData(x, y, 16, 16).data; let lo = 255, hi = 0;
-    for (let i = 0; i < d.length; i += 4) { const l = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; lo = Math.min(lo, l); hi = Math.max(hi, l); }
-    all++; if (hi - lo > 24) busy++;
+    const d = g.getImageData(x, y, 16, 16).data; let lo = 255, hi = 0; const sum = [0, 0, 0];
+    for (let i = 0; i < d.length; i += 4) {
+      const l = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; lo = Math.min(lo, l); hi = Math.max(hi, l);
+      sum[0] += d[i]; sum[1] += d[i + 1]; sum[2] += d[i + 2];
+    }
+    const mean = sum.map((v) => v / 256), key = mean.map((v) => Math.round(v / 12)).join();
+    seen.set(key, (seen.get(key) ?? 0) + 1); squares.push({ detail: hi - lo > 24, mean, key });
   }
-  return busy / all;
+  const back = [...seen].sort((a, b) => b[1] - a[1])[0][0];
+  const ground = squares.find((q) => q.key === back).mean;
+  const busy = squares.filter((q) => q.detail || Math.hypot(...q.mean.map((v, i) => v - ground[i])) > 30).length;
+  return busy / squares.length;
 }, `data:image/png;base64,${png.toString("base64")}`);
 const pct = (n) => `${Math.round(n * 100)}%`;
 const line = (ok, what, value) => console.log(`${ok === null ? "  look" : ok ? "  ok  " : "  MISS"}  ${what.padEnd(56)} ${value}`);
@@ -66,9 +89,16 @@ for (const [i, address] of [first, ...more].entries()) {
     await page.waitForTimeout(2500);
     return page;
   };
-  const [big, phone, still, phoneStill, bare] = await Promise.all([open(BIG), open(PHONE, { isMobile: true, hasTouch: true }), open(BIG, { reducedMotion: "reduce" }), open(PHONE, { reducedMotion: "reduce", isMobile: true }), open(BIG, { javaScriptEnabled: false })]);
+  const [big, phone, still, phoneStill, bare, ...others] = await Promise.all([open(BIG), open(PHONE, { isMobile: true, hasTouch: true }), open(BIG, { reducedMotion: "reduce" }), open(PHONE, { reducedMotion: "reduce", isMobile: true }), open(BIG, { javaScriptEnabled: false }), ...MORE.map((v) => open(v, v.width < 800 ? { isMobile: true, hasTouch: true } : {}))]);
   const shots = {};
   for (const [name, page] of Object.entries({ first: big, phone, still, "phone-still": phoneStill, "no-script": bare })) shots[name] = await page.screenshot({ path: join(dir, `${name}.png`) });
+  const between = [];
+  for (const [k, page] of others.entries()) {
+    const { width, height } = MORE[k];
+    await page.screenshot({ path: join(dir, `at-${width}x${height}.png`) });
+    between.push({ width, height, ...(await page.evaluate(see)) });
+    await page.context().close();
+  }
   const a = await big.evaluate(see), p = await phone.evaluate(see), r = await still.evaluate(see);
   const moving = Buffer.compare(shots.first, await big.screenshot()) !== 0;
 
@@ -92,7 +122,13 @@ for (const [i, address] of [first, ...more].entries()) {
     line(p.thing?.w >= 0.45, "7  its share of a phone's width", p.thing ? pct(p.thing.w) : "not on it");
     line(r.thing?.h >= 0.3, "8  its height with reduced motion", r.thing ? pct(r.thing.h) : "not on it");
     line(at[8] >= 0.2, "9  its height on the last screen (a big word also counts)", pct(at[8]));
+    if (a.hollow) console.log("  (data-thing sits on a wrapper with no size of its own; its contents were measured. Better: put it on the drawing.)");
+    for (const b of between) {
+      const tall = b.height > b.width, ok = b.thing && (tall ? b.thing.w >= 0.45 : b.thing.h >= 0.3);
+      line(ok && !b.wide, `10 at ${b.width} x ${b.height}${b.wide ? ", scrolls sideways" : ""}`, b.thing ? `${pct(b.thing.h)} high, ${pct(b.thing.w)} wide` : "not on it");
+    }
   }
+  for (const b of between) if (!a.marked && b.wide) line(false, `10 at ${b.width} x ${b.height}: the page scrolls sideways`, "");
   line(a.words <= 40, "4  words on the first screen", `${a.words} (phone ${p.words})`);
   line(spread >= 0.3, "6  fullest and emptiest of the nine differ by", `${spread.toFixed(2)}  [${fullness.map((n) => n.toFixed(2).slice(1)).join(" ")}]`);
   line(null, "2  is the headline's noun or verb there to see, 5% or more?", "open first.png");
@@ -101,5 +137,6 @@ console.log(`
 1 and 2 are the gate, the others are warnings. Now look, at first.png and phone.png, three seconds each, then away from them:
   - What was on it? "A clean page" is a fail.
   - Cover the name. Could a competitor use this screen?
-  - still.png and no-script.png: is it whole?`);
+  - still.png and no-script.png: is it whole?
+  - at-*.png: does it still hold at the widths between, and in a short window? A layout made at 1440 and 390 often breaks at 1024 and 768.`);
 await browser.close();

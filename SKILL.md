@@ -34,12 +34,14 @@ Read `references/memorable.md` before you lay out anything. In short:
 2. **Say it in one sentence**: "the site where ___", with a noun you can draw and a verb you can watch. Put a competitor's name in it. If it still works, go back.
 3. **Three ways to do it that differ in what happens**, not in colour. Choose the *thing* that carries it: an object, a creature, a place, a drawing, letters
    as a picture. An app window, a card, a chart or a gradient isn't one.
-4. **Grey boxes, first screen at rest, 1440 and 390 px. This is the gate**: the thing is 30% of the height or more, and what the headline says is there to
+4. **Grey boxes, or a rough drawing of the thing, first screen at rest, at 1440, 390 and the widths between. This is the gate**: the thing is 30% of the height or more, and what the headline says is there to
    see, already happening. If it fails, change the idea, not the styling.
 5. **Cut words** until the thing leads. About 40 on the first screen.
 6. **Decide where it comes back**, where the page is nearly empty, where it's full, and what the last screen is.
 7. **Now** type and colour, from the same source as the thing. Then the voice, down to the buttons. **Motion last**, and only what explains something.
-8. **Check** with `scripts/first.mjs` and three seconds of somebody else's eyes.
+8. **Check** with `scripts/first.mjs` (it also photographs 1024, 768, a short laptop window and a small phone) and three seconds of somebody else's eyes.
+
+If the thing is a drawing, `references/drawing.md`: outline first, few shapes, flat colour, a different crop for each width.
 
 `references/moments.md` shows how sixteen sites got from subject to page, what each kind of moment costs, and the code that's easy to get wrong. They're worked examples,
 not a menu. `references/websites.md` has the rest of such a page: what it must say, prices, proof, speed.
@@ -63,6 +65,7 @@ Sections 1 to 6 below. Quiet, exact, every state there. One standout moment at m
 | the layout of a page | choose its shape from what's in it | `references/composition.md` |
 | "what do you think of this?", a review | say what you see before what to change; the biggest thing first | `references/critique.md` |
 | pictures, illustration, texture | first something only this product could show | `references/imagery.md` |
+| drawing the thing (SVG): a flower, a tool, a creature | outline first, one shape repeated, a crop per width | `references/drawing.md` |
 | an effect, or something that needs a library or a script | often it's a few lines of CSS now | `references/css-now.md`, `references/moments.md` 3 and 4 |
 | dark mode | design it, don't invert | `references/colour.md` |
 | "it feels static", or anything that should move | answer presses first, then origin, then order | `references/motion.md` |
@@ -93,7 +96,7 @@ If you can't fill a line, ask the owner or show two options. Don't fill it with 
 | What | Number | Why |
 |---|---|---|
 | Colour shares | about 60 neutral, 30 second surface, at most 10 accent | the accent only works if it's rare. It means "do this" or "this needs you", nothing else |
-| Type | at most 4 sizes, 2 weights | rank comes from weight and a quieter colour before it comes from a new size |
+| Type | at most 4 sizes, 2 weights, in a tool | rank comes from weight and a quieter colour before it comes from a new size. On a page that must win somebody, a display size or two on top is fine; letters that are the picture don't count |
 | Line height | 1.1 to 1.3 for headings, 1.4 to 1.6 for text | |
 | Space | steps of 4 or 8; unrelated things twice as far apart as related ones | distance is the grouping. A heading is nearer to its own text |
 | Text contrast | 4.5 to 1, also placeholders, line numbers, comments in code | measured, not guessed, in both themes |

@@ -34,7 +34,7 @@ If two sizes are 1 or 2 px apart, one of them is a mistake.
 | Code | `font-variant-ligatures: none` | `->` stays two signs |
 | Long names, paths | `overflow-wrap: anywhere`, or one line with an ellipsis **and** the full text on hover | |
 
-**Alignment.** Left. Centre only something short and alone, like an empty screen. Never a centred heading over left-aligned text.
+**Alignment.** Left. Centre only something short and alone, like an empty screen. Never a centred heading over left-aligned text. Letters that are the picture (a giant date, a word drawn large) aren't a heading: place them like a drawing (`drawing.md`).
 
 ## Choosing a font
 

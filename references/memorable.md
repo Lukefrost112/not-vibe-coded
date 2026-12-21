@@ -12,7 +12,7 @@ and true facts. What they didn't have: **the idea, shown large, first, as someth
 
 ## 1. The order
 
-Subject → one sentence → three ways to do it → grey boxes at two sizes → **gate** → fewer words → where it comes back → type and colour → voice → motion → checks.
+Subject → one sentence → three ways to do it → grey boxes or a rough drawing at every width → **gate** → fewer words → where it comes back → type and colour → voice → motion → checks.
 
 Style is late on purpose. If you catch yourself choosing a font before you can say the sentence, go back. If the gate fails, change the **idea**, not the styling.
 
@@ -67,7 +67,8 @@ corrected. Let the page be counted, split or corrected.
 
 ## 5. The grey-box gate
 
-Draw the first screen **at rest**, in grey boxes and system type, at 1440 x 860 and at 390 x 800. No colour, no motion. Then look:
+Draw the first screen **at rest**, in grey boxes and system type, at 1440 x 860 and at 390 x 800, then at 1024 x 768, 768 x 1024 and 1366 x 650: layouts made at two sizes
+break between them. No colour, no motion. When the thing is a drawing, a rough drawing of it (two flat colours, the right outline) is the faster test than a grey box. Then look:
 
 - **The thing is at least 30% of the screen's height**, and at least 45% of a phone's width.
 - **The noun or verb of the headline is there to see**, in at least 5% of the area. Tiny and correct counts as absent: our yellow row was 1.1%.
