@@ -12,6 +12,10 @@ check on balance, not a formula: nobody measures pixels. What it protects agains
 Count it the quick way: list everything on the finished screen that has the accent colour. Each must be "do this" or "this needs
 you". If two unrelated things are on the list, one loses it.
 
+**Why the accent can be small.** A strong colour (saturated, bright, warm) weighs more per square centimetre than a quiet one, so it needs
+less room to balance the page. Itten called it contrast of extension. The rule that follows: the bigger the area, the lower its chroma.
+Grounds and panels nearly grey, the accent strong and small. A marigold fill works on a button and shouts as a whole panel.
+
 **The colour budget.** Colour is shared by the whole page. Four accents aren't four highlights: they cancel out. Each component looks
 fine alone, so judge this only on the full screen.
 
@@ -42,7 +46,10 @@ Eleven or so is enough for an app. Make hovers from these (`color-mix(in srgb, c
 3. **Give the greys a little of a hue**, either the accent's or its opposite. Pure grey looks unfinished, strong tint looks muddy. In
    Soft's dark surfaces red, green and blue differ by 2 to 8 out of 255. Columns goes up to 30, and that is as much as works.
 4. **Work in lightness steps.** Use OKLCH or LCH ([oklch.com](https://oklch.com)): two colours with the same L look equally light, which
-   isn't true of HSL. Keep hue and chroma, move L.
+   isn't true of HSL. For one accent and its hover, keep hue and chroma and move L. For a whole scale (50 to 950) that isn't enough:
+   chroma peaks in the middle and falls toward both ends, or the lightest steps look dirty and the darkest go muddy (`advice.md` §1).
+   Yellows and oranges also turn toward red as they darken, or they go olive: Tailwind 4's yellow runs from hue 102 at 50 to 54 at 950,
+   while its blue moves only from 255 to 268. If a dark step looks dead, give it a little more chroma.
 5. **Derive, don't invent.** Linear makes a whole theme from three values: base, accent, contrast.
 6. **Check the pairs** that occur (section 6) before building.
 7. **Try it live** on a real page: switch the tokens in the open app. `components/gallery.html` has a switch for sixteen palettes.
@@ -151,7 +158,10 @@ Red for what went wrong or will be lost, green for added or right, yellow for ca
 - never the **only** sign: add a word, a sign (+ and −) or a shape. Some people can't tell red from green;
 - a status dot needs a reason. If nobody can say what it stands for, use the word or nothing;
 - not everything has a status. "Active" on every row is noise; show the exception;
-- if the accent is close to red or yellow, move one of them. With a marigold accent, "careful" needs an icon and words.
+- if the accent is close to red or yellow, move one of them. With a marigold accent, "careful" needs an icon and words;
+- **hue says "different", lightness says "more".** Use hue for kinds (this project, that project), and lightness, size or position for
+  amounts, order and progress. A row of five hues for five levels can't be read in order; five lightnesses of one hue can. (Bertin, via
+  MIT's 6.831 lecture notes.)
 
 ## 8. Gradients, glows and shadows
 
