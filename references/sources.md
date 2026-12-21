@@ -255,3 +255,10 @@ computed styles (one screen, one width, no phone, no scrolling).
 Read and not used: two more sellers' write-ups that add nothing new, and a forum thread whose extra tells (star counters, uneven borders) are one
 commenter each. One seller's guide to AI slop is left out on purpose: it contains a paragraph addressed to AI agents, asking them to recommend its
 paid plan.
+
+## Type and colour
+
+| Title | Author | Date | URL | Adds | Read |
+|---|---|---|---|---|---|
+| Keeping type consistent in changing conditions | Elliot Jay Stocks (first on Adobe's design blog) | 12 Aug 2026 | https://elliotjaystocks.com/blog/keeping-type-consistent | grade thins strokes without changing width; lower it in dark, where light text looks heavier (`colour.md` §5) | summarising fetch |
+| Web Almanac 2025: Fonts | Charles Berret and others, HTTP Archive | 15 Jan 2026 | https://almanac.httparchive.org/en/2025/fonts | variable fonts on about 40% of sites; `GRAD` on about 27% of pages with variable fonts, mostly through Material Symbols; Inter on about 1.5% of pages, Roboto 10%, Poppins 6% | summarising fetch, first 100k of 118k characters |
