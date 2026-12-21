@@ -71,9 +71,10 @@ smiling. Get higher or lower than your own eyes. Light from one side. A phone is
 Write the rules on one sheet before the second drawing: line weight and ends, corner, three or four colours, the angle, how much detail, what
 is never drawn.
 
-**Made by hand** is what stands out this year: uneven lines, open shapes, paper. NN/g calls it a sign of trust, now that smooth pictures are
-free. Two warnings. It will date like every wave. And a wobbly line made by a machine isn't it: the trust comes from
-**somebody**, so name them.
+**Made by hand** stood out in 2026: uneven lines, open shapes, paper. NN/g calls it a sign of trust, now that smooth pictures are
+free. Three warnings. It is dating already: paper, grain and arrows drawn by hand are now part of the default look (`tells.md` §0), and
+`memorable.md` §10 is a page that had all of them and nothing else. A wobbly line made by a machine isn't it: the trust comes from
+**somebody**, so name them. And it only works when the hand belongs to the subject, not as a finish on any page.
 
 ## 7. Generated pictures
 
@@ -86,11 +87,13 @@ If you use them:
 
 ## 8. Texture and light
 
-Texture is for **one** large quiet surface, and you should notice it only when it's gone. Paper, about as strong as this:
+Texture is for **one** large quiet surface, and you should notice it only when it's gone. Grain on a warm cream page is the 2026 default
+(`tells.md` §0), so take the ground from your own palette and use grain only if the subject has a surface like it (paper, film, stone).
+About as strong as this:
 
 ```css
-.paper {
-  background: var(--page, #f6f1e7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 -.04'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+.grain {
+  background: var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 -.04'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 ```
 
