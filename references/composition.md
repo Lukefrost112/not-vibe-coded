@@ -90,6 +90,14 @@ A front page, where size comes from the weight of the story:
   second is a design decision; 14 px off is an accident. Vary by **changing the line**, not by inventing one.
 - **Balance isn't symmetry.** One small dark thing on the right holds a large pale one on the left. Symmetry is calm; asymmetry moves.
 - Empty space is for something. All of it on one side says "look there"; the same everywhere says nothing.
+- **What weighs.** Size, darkness, warm and saturated colour, texture, detail and faces, being higher or farther from the middle, packed
+  density, and **empty space round a thing**: alone, a small thing weighs a lot. Colour weighs more than shape. Use the list both ways: to
+  balance a page, and to quieten the frame (lighter, smaller, cooler, crowded together).
+- **Three levels, not a slope.** One dominant thing (the way in, answering the first question), a few that are sub-dominant, and the rest
+  subordinate. Make them distinct steps: each level more is less difference between neighbours, which is why four sizes are the most a tool
+  needs (`type.md`). Rank the content first, then make the picture match. "Make the logo bigger" climbs until nothing stands out: to raise
+  one thing, lower the others. Only the one dominant thing gets every kind of loud at once; everything else mixes, bigger but lighter, or
+  bold but small.
 
 ## 5. Rhythm down the page
 
