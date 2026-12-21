@@ -165,8 +165,18 @@ decorations is not an idea.** Signs of it:
 - there are five clever things and none is big.
 
 And fashions, not to be copied from winners: loaders that count to 100, words that wipe in on every block, a dark page with a glowing app window, giant words
-in the footer, 3D because one can. Prizes measure the first minute on a designer's fast computer. In the 14 score sheets we read, animation was nearly always
+in the footer, 3D because one can. Prizes measure the first minute on a designer's fast computer. In the 16 score sheets we read, animation was nearly always
 the highest mark and accessibility the lowest. Take the courage from winners, not the loading time, the phone page or the 12 px text.
+
+The winners wear this year's generated looks too (`tells.md` §0). Among the sites of the day of 10 to 21 December 2026: Ethiack is near-black with one acid
+green, mono labels and a fake console; Dwell opens with a loader that counts to 100 in a serif on cream; Superlogical has a purple-to-pink card. So "it won
+a prize" doesn't mean "nobody would take it for generated".
+
+**The same look can be earned.** The Fold (thefold.news, a site of the day on CSS Design Awards, 14 December 2026) is a full broadsheet: warm paper, hairline
+rules, an edition number, a weather box, a headline at poster size. Its content is the history of print and the web, and its name is a newspaper word, so the
+broadsheet is the idea, not a default; even its controls speak it ("PRINT a copy", "DAY edition"). On an API's site the same set would be look 3. It is a
+studio's showcase, not a product, which makes it easier. The test is the one from section 3: put a competitor's name in it. A newspaper look fails that
+test for nearly everybody, and passes it for a page about newspapers.
 
 ## 11. What nobody knows
 

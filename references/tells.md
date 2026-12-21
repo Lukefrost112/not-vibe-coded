@@ -10,23 +10,43 @@ together say that nobody decided anything. The full list with numbers, and a sca
 ## 0. The default look moves
 
 Models copy what was everywhere when they learned, and people who avoid one default make the next one. So "the AI look" changes
-every year or so, and a page can dodge last year's and wear this year's. Check against the current one, not the famous one.
+every year or so, and a page can dodge last year's and wear this year's. Check against the current ones, not the famous one.
 
 - **2024–2025: purple.** A purple-to-blue gradient on white or black, gradient letters, Inter, an emoji per heading, three cards.
-- **2026: paper.** A warm cream or off-white page, a serif headline with **one word in italic orange or terracotta**, small uppercase
-  monospace labels over each section, sections numbered 01, 02, 03, a rust accent. Still with the pill over the headline and the
-  three cards with an icon on top. People reached for it to get away from purple, and in tests a model picks it unasked and keeps
-  parts of it after "make it less generic". Written about by Build to Launch, Codex Design, ProWebsiteTemplates and others in 2026:
-  consistent impressions, not measurements.
+  Famous, and smaller than its fame: across the web, purple and Tailwind's indigo-500 rose from almost nothing to about 0.5% of
+  pages by the end of 2025, and the people who measured it put that down mostly to Tailwind spreading, not to AI (Web Almanac 2025).
+  It was a framework's default that models copied.
+- **2026: several looks at once.** Not one. In September the makers of Claude listed where generated pages cluster "right now", and
+  their list matches what writers saw in the year (Kyle Chayka in June, Nick Heer, Chris Coyier):
+  1. **Paper.** A warm cream page (about `#F4F1EA`), a high-contrast serif headline with **one word in italic orange or
+     terracotta**, a rust or clay accent (about `#D97757`), sometimes a ticker of words running across. In tests a model picks it
+     unasked and keeps parts of it after "make it less generic".
+  2. **Dark signal.** Near-black with **one bright acid green or vermilion**, mono labels, often a fake console.
+  3. **Broadsheet.** Hairline rules, no rounded corners, dense columns like a newspaper's.
+  4. **The card kit.** The page cut into identical rounded cards, one radius on everything, the same soft grey shadow under each,
+     a gradient wash behind.
+  5. **Template chrome**, on top of any of them: small tracked capitals over every heading; meta strings joined with middle dots
+     ("Guide · 4 min · Design"); labels built as "SPEED — for teams" with a spaced dash; a near-black like `#111` standing in for
+     black whatever the palette; mono for small labels; "→" stuck on the end of every link and button.
 
-Each part is in the tables below on its own. Three or more of one year's set on a page is that year's look.
+  The second and the third are where people go when told to avoid cream, so dodging one lands in another. And the studios wear them
+  too: three of the award winners of December 2026 are close to looks 1, 2 and the purple one (`memorable.md` §10). Copying winners
+  doesn't get you out.
+
+**Each part alone proves nothing.** Every one is right for some brief: a paper about print can be a broadsheet, a terminal tool can
+be dark with one green (`memorable.md` §10 has a page that earned its look). What says "nobody chose this" is a set that has nothing
+to do with the subject. Three or more parts of one look, or the chrome on a page that never asked for it, is that look. Sources and
+how they were read: `sources.md`, fifth round.
+
+Each part is in the tables below on its own.
 
 ## 1. Colour
 
 | Tell | Instead |
 |---|---|
 | **Purple or indigo**, purple-to-blue gradient (the 2024 look) | a palette from the subject, with a job for each colour |
-| **Cream paper with a rust or terracotta accent**, by reflex (the 2026 look) | a ground and an accent from the subject |
+| **Cream paper with a rust or terracotta accent**, by reflex (2026, look 1) | a ground and an accent from the subject |
+| **Near-black with one acid green or vermilion**, by reflex (2026, look 2) | the same: a dark ground is fine when the subject is |
 | **Gradient text** | weight or size |
 | **Random lights**: glows, blurred blobs, aurora | flat colour; depth from surfaces |
 | **Neon on black**, five accents at full strength | one accent; the rest neutral |
@@ -46,6 +66,9 @@ Each part is in the tables below on its own. Three or more of one year's set on 
 | "Seamlessly manage your workflow" | say what happens |
 | **Section numbers** 01, 02, 03 | only if the order means something |
 | Monospace for a "technical" feeling | only for code and things in columns |
+| **Meta strings with middle dots** under every title: "Guide · 4 min · Design" | the one fact the reader uses, in words |
+| **"WORD — fragment" labels**: "SPEED — for teams" | a heading that says the thing |
+| **"→" on the end of every link and button** | the words; an arrow only where you're sent on, to the next step or away |
 | Dashes in every sentence, three-word slogans | write like you speak |
 | Six sizes, 1 px apart | three |
 
@@ -58,6 +81,7 @@ Each part is in the tables below on its own. Three or more of one year's set on 
 | The **uneven border** on a selected item | a filled surface with the same room on all sides |
 | Same radius, padding and height everywhere | the main thing is bigger, closer, heavier |
 | Hairline **and** wide shadow on one card | one of them |
+| **Broadsheet**: hairlines, no radius, newspaper columns, on something that isn't news (2026, look 3) | the shape of your own content (`composition.md`) |
 | Dark dividers, full width | space; a soft line only where things would merge |
 | **Pills** for everything: tags, buttons, filters | rectangles with your radius; pills for tags only |
 | Shadow on everything | only on what floats |

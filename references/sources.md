@@ -232,3 +232,26 @@ growth figures in video 20 are second-hand and not used. Bundle sizes are the ma
 | "Where we differ" | us | our own rules, from the apps we made |
 
 Impeccable is Apache-2.0. The rules are written in our words; no code of it is copied here.
+
+# Fifth round: this year's looks, theory, and what changed (22 December 2026)
+
+Read as in the second round: **full text** = I read the raw text; **summarising fetch** = a model's answers about the whole page, asked specific
+questions; **seen** = the first screen photographed at 1440 × 900 in Chromium, four seconds after load, on 22 December 2026, and the fonts read from the
+computed styles (one screen, one width, no phone, no scrolling).
+
+## The 2026 looks
+
+| Title | Author | Date | URL | Adds | Read |
+|---|---|---|---|---|---|
+| frontend-design skill | Anthropic | changed 3 Sep 2026 | https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md | the five places generated design clusters "right now" (`tells.md` §0); "legitimate for some briefs, but defaults rather than choices" | full text, 71 lines |
+| The generic style of AI web design | Kyle Chayka (his newsletter, on his New Yorker column of 24 June) | 29 Jun 2026 | https://kylechayka.substack.com/p/the-generic-style-of-ai-web-design | cream, rust, italic serif, tracked subheads, tickers, nested rounded outlines | summarising fetch (the New Yorker refuses fetches: not read) |
+| Claude aesthetic | Nick Heer, Pixel Envy | 29 Jun 2026 | https://pxlnv.com/linklog/claude-aesthetic/ | designers moving away from it on purpose | summarising fetch |
+| Chris' Corner: check it before you wreck it | Chris Coyier, CodePen | 12 May 2026 | https://blog.codepen.io/2026/05/12/chris-corner-check-it-b4-u-wreck-it/ | the look is alike; the mistakes are under the polish (`checking.md` §3) | summarising fetch |
+| How to fix AI slop in web design, tell by tell | Capital & Compute | 25 Sep 2026 | https://capitalandcompute.net/blog/fix-ai-slop-design/ | a "second wave" of defaults when the first is banned. Opinion, from a newsletter with sponsors | summarising fetch |
+| Web Almanac 2025: Generative AI | Liebel, Vekaria, Pagel, HTTP Archive | 15 Jan 2026 | https://almanac.httparchive.org/en/2025/generative-ai | purple and indigo-500 at about 0.5% of all pages by Q4 2025, mostly from Tailwind; no rise in gradients, shadows or fonts. CSS variables only, so a low count | summarising fetch |
+| Awwwards score sheets: Ethiack, Dwell | Awwwards | Dec 2026 | https://www.awwwards.com/sites/ethiack, https://www.awwwards.com/sites/dwell-a-new-way-home | animation the top mark, accessibility the lowest (now 16 sheets, `memorable.md` §10) | summarising fetch |
+| ethiack.com, dwell.au, superlogical.com, thefold.news | the studios | Dec 2026 | (the sites) | winners in the 2026 looks; one that earned its look | seen |
+
+Read and not used: two more sellers' write-ups that add nothing new, and a forum thread whose extra tells (star counters, uneven borders) are one
+commenter each. One seller's guide to AI slop is left out on purpose: it contains a paragraph addressed to AI agents, asking them to recommend its
+paid plan.
