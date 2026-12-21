@@ -1,7 +1,9 @@
 // node related.mjs <address A> <address B> [folder]
 // Do two things made with this skill look related? It opens both at 1440 x 860 and compares what a person notices first: the ground,
-// the accent, the headline's font and style, the text font, the corners, where the headline sits, and how many parts of this year's
-// default look each one wears (references/tells.md, section 0). It counts what they share; it doesn't judge. Open side-by-side.png.
+// the accent, the headline's font and style, the text font, the corners, where the headline sits, and which parts of this year's
+// default looks each one wears (references/tells.md, section 0: paper, dark signal, broadsheet, card kit, template chrome). It counts
+// what they share; it doesn't judge. Anything inside [data-product] is a picture of another page, so it is left out of every count.
+// Open side-by-side.png.
 // Playwright is taken from the folder you run this in, or from PLAYWRIGHT_FROM=<a project that has it>.
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -47,7 +49,7 @@ const read = async (src) => {
   const top = hues.indexOf(Math.max(...hues)), accent = hues[top] > c.width * c.height * 0.002 ? top * 30 + 15 : null;
 
   const first = (el) => (el ? getComputedStyle(el).fontFamily.split(",")[0].replace(/["']/g, "").trim() : "-");
-  const visible = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility?.() !== false);
+  const visible = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility?.() !== false && !e.closest("[data-product]"));
   const h1 = document.querySelector("[data-headline]") ?? visible.find((e) => e.tagName === "H1");
   const texts = {};
   for (const e of visible) for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim().length > 20) texts[first(e)] = (texts[first(e)] ?? 0) + n.data.length;
@@ -56,16 +58,40 @@ const read = async (src) => {
   const box = h1?.getBoundingClientRect(), hs = h1 && getComputedStyle(h1);
   const italicPart = !!h1 && [...h1.querySelectorAll("*")].some((e) => getComputedStyle(e).fontStyle === "italic");
   const serif = (f) => /serif|garamond|caslon|baskerville|playfair|fraunces|instrument serif|newsreader|lora|georgia|times|libre|crimson|dm serif|cormorant|spectral/i.test(f) && !/sans/i.test(f);
-  const monoCaps = visible.filter((e) => { const s = getComputedStyle(e); return s.textTransform === "uppercase" && /mono|code|courier|menlo|consolas/i.test(s.fontFamily) && e.textContent.trim().length < 40; }).length;
+  const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join("").trim();
+  const mono = (s) => /mono|code|courier|menlo|consolas/i.test(s.fontFamily);
+  const short = visible.filter((e) => { const t = own(e); return t.length > 0 && t.length < 40; });
+  const trackedCaps = short.filter((e) => { const s = getComputedStyle(e); return s.textTransform === "uppercase" && parseFloat(s.letterSpacing) > 0.05 * parseFloat(s.fontSize); }).length;
+  const monoLabels = short.filter((e) => { const s = getComputedStyle(e); return mono(s) && parseFloat(s.fontSize) <= 14 && !e.closest("pre, code, kbd, samp"); }).length;
   const numbered = visible.filter((e) => /^\s*0[1-9]\b/.test(e.textContent) && e.textContent.trim().length < 60 && !e.children.length).length;
+  const dots = visible.filter((e) => /\S \u00b7 \S/.test(own(e))).length;
+  const wordDash = visible.filter((e) => { const t = own(e); return t.length < 60 && /^[\p{L}\d]+ [\u2014\u2013] \S/u.test(t); }).length;
+  const arrows = visible.filter((e) => e.matches("a, button, [role=button]") && /[\u2192\u2197]\s*$/.test(e.textContent)).length;
+  const neutralBlack = (css) => { const m = css.startsWith("rgb") && css.match(/[\d.]+/g); if (!m) return false; const [L, C] = oklch(+m[0], +m[1], +m[2]); return L > 0.1 && L < 0.25 && C < 0.005; };
+  const hairlines = visible.filter((e) => { if (e.tagName === "HR") return true; const s = getComputedStyle(e), r = e.getBoundingClientRect();
+    return r.width > innerWidth * 0.3 && [["Top", s.borderTopWidth, s.borderTopStyle], ["Bottom", s.borderBottomWidth, s.borderBottomStyle]].some(([, w, st]) => parseFloat(w) > 0 && parseFloat(w) <= 1.5 && st !== "none"); }).length;
+  const columns = visible.filter((e) => { const s = getComputedStyle(e); return (parseInt(s.columnCount) > 1) || (s.display === "grid" && s.gridTemplateColumns.split(" ").length >= 3 && e.querySelectorAll(":scope > * p").length >= 3); }).length;
+  const cardRows = visible.filter((e) => { const kids = [...e.children].filter((k) => { const s = getComputedStyle(k); return parseFloat(s.borderTopLeftRadius) > 0 && s.boxShadow !== "none" && (s.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(s.borderTopWidth) > 0); });
+    return kids.length >= 3 && new Set(kids.map((k) => getComputedStyle(k).boxShadow + getComputedStyle(k).borderTopLeftRadius)).size === 1; }).length;
+  const boxes = visible.filter((e) => { const s = getComputedStyle(e); return s.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(s.borderTopWidth) > 0; }).length;
+  const washes = visible.filter((e) => { const r = e.getBoundingClientRect(); return /gradient/.test(getComputedStyle(e).backgroundImage) && r.width * r.height > innerWidth * innerHeight * 0.2; }).length;
+  const dark = ground[0] < 0.27, warmAccent = accent !== null && accent >= 15 && accent <= 75;
+  const looks = {
+    paper: [ground[0] > 0.9 && ground[1] > 0.008 && ground[1] < 0.05 && ground[2] > 50 && ground[2] < 110 && "cream ground", serif(first(h1)) && italicPart && "serif headline with an italic word",
+      !dark && warmAccent && "rust or orange accent"],
+    "dark signal": [dark && "near-black ground", dark && accent !== null && (accent === 135 || accent === 165 || accent <= 45) && "one acid green or vermilion accent", dark && monoLabels >= 2 && "mono labels on dark"],
+    broadsheet: [hairlines >= 3 && "hairline rules", boxes >= 3 && !Object.keys(radii).length && "no rounded corners", columns >= 1 && "newspaper columns"],
+    "card kit": [cardRows >= 1 && "a row of identical rounded cards with one shadow", Object.keys(radii).length === 1 && Object.values(radii)[0] >= 5 && "one radius on everything", washes >= 1 && "a gradient wash"],
+    chrome: [trackedCaps >= 2 && "tracked capitals over headings", monoLabels >= 2 && "mono for small labels", numbered >= 2 && "sections numbered 01, 02", dots >= 2 && "meta strings with middle dots",
+      wordDash >= 1 && "\"WORD \u2014 fragment\" labels", arrows >= 2 && "\u2192 on links and buttons", (neutralBlack(getComputedStyle(document.body).color) || (dark && ground[0] > 0.1 && ground[1] < 0.005)) && "neutral near-black (#111) for black"],
+  };
   return {
     ground: [+ground[0].toFixed(2), +ground[1].toFixed(3), ground[1] > 0.01 ? Math.round(ground[2]) : "-"], accent,
     headFont: first(h1), headSize: hs ? Math.round(parseFloat(hs.fontSize)) : 0, headItalicPart: italicPart,
     headPlace: box ? (Math.abs(box.left + box.width / 2 - innerWidth / 2) < innerWidth * 0.08 && hs.textAlign === "center" ? "centred" : "left") : "-",
     textFont: Object.entries(texts).sort((x, y) => y[1] - x[1])[0]?.[0] ?? "-",
     radius: Object.entries(radii).sort((x, y) => y[1] - x[1])[0]?.[0] ?? "none",
-    y2026: [ground[0] > 0.9 && ground[1] > 0.008 && ground[1] < 0.05 && ground[2] > 50 && ground[2] < 110 && "cream ground", serif(first(h1)) && italicPart && "serif headline with an italic word",
-      monoCaps >= 2 && "mono uppercase labels", numbered >= 2 && "sections numbered 01, 02", accent !== null && accent >= 15 && accent <= 75 && "rust or orange accent"].filter(Boolean),
+    looks: Object.fromEntries(Object.entries(looks).map(([k, v]) => [k, { of: v.length, has: v.filter(Boolean) }])),
   };
 };
 
@@ -76,9 +102,11 @@ for (const address of [a, b]) {
   await page.goto(url, { waitUntil: "load", timeout: 40000 }).catch((e) => console.log(`  (${e.message.split("\n")[0]})`));
   await Promise.race([page.evaluate(() => document.fonts.ready.then(() => 0)), page.waitForTimeout(5000)]).catch(() => {});
   await page.waitForTimeout(2500);
-  const png = await page.screenshot();
-  shots.push(png.toString("base64"));
-  all.push(await page.evaluate(read, `data:image/png;base64,${png.toString("base64")}`));
+  shots.push((await page.screenshot()).toString("base64"));
+  // Colours are read from a picture with every [data-product] hidden: a picture of another page isn't this page's ground or accent.
+  await page.addStyleTag({ content: "[data-product] { visibility: hidden !important; }" });
+  await page.waitForTimeout(100);
+  all.push(await page.evaluate(read, `data:image/png;base64,${(await page.screenshot()).toString("base64")}`));
 }
 const [A, B] = all;
 const hueGap = (x, y) => Math.min(Math.abs(x - y), 360 - Math.abs(x - y));
@@ -96,7 +124,11 @@ console.log(`\n${"".padEnd(37)}${"A".padEnd(26)}B`);
 for (const [what, x, y, same] of rows) console.log(`${same ? "  same " : "       "}${what.padEnd(30)}${String(x).padEnd(26)}${y}`);
 const shared = rows.filter((r) => r[3]).length;
 console.log(`\n${shared} of ${rows.length} shared.`);
-for (const [k, m] of [["A", A], ["B", B]]) if (m.y2026.length) console.log(`${k} wears ${m.y2026.length} of the five parts of the 2026 default look: ${m.y2026.join(", ")}.`);
+for (const [k, m] of [["A", A], ["B", B]]) {
+  const worn = Object.entries(m.looks).filter(([, v]) => v.has.length);
+  console.log(worn.length ? `${k} wears parts of this year's looks: ${worn.map(([name, v]) => `${name} ${v.has.length} of ${v.of} (${v.has.join(", ")})`).join("; ")}.` : `${k} wears no part of this year's looks.`);
+}
+console.log(`Each part alone proves nothing. Three of one look, or chrome on a page that didn't ask for it, is the look (tells.md, section 0).`);
 console.log(`Then look at side-by-side.png with the words covered: would somebody guess the same maker? Numbers miss layout and drawing style.`);
 const strip = await browser.newPage({ viewport: { width: 1448, height: 430 } });
 await strip.setContent(`<body style="margin:0;display:flex;gap:8px;background:#888">${shots.map((s) => `<img style="width:720px" src="data:image/png;base64,${s}">`).join("")}`);

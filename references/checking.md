@@ -71,9 +71,10 @@ PLAYWRIGHT_FROM=<a project that has playwright> node scripts/related.mjs <first 
 ```
 
 It compares the first screens at 1440: the ground and the accent (in OKLCH, so "the same cream" is caught even when the hex differs), the headline's font,
-size, place and any italic part, the text font, and the commonest corner. It prints how many of the eight they share and how many parts of this year's
-default look (`tells.md` §0) each one wears, and saves both side by side. Our own site against a page made in the 2026 default: 1 of 8 shared, and the
-second wore all five parts. Four or more shared is where to ask why: our guess, not a measured line. Then cover the words in `side-by-side.png` and ask whether somebody would
+size, place and any italic part, the text font, and the commonest corner. It prints how many of the eight they share and which parts of this year's five
+looks (`tells.md` §0) each one wears, and saves both side by side. Anything inside `data-product` is left out of every count: it's a picture of another page,
+like the "as an AI makes it" sheet on our own site, which the first version counted as ours. Our site against a page made in the paper look: 1 of 8
+shared; the second wore all three parts of paper and four of the chrome, ours one (hairline rules). Each part alone proves nothing. Four or more shared is where to ask why: our guess, not a measured line. Then cover the words in `side-by-side.png` and ask whether somebody would
 guess the same maker: the numbers miss layout, drawing style and voice, which is where two pages most often turn out alike.
 
 ## 2. Look
