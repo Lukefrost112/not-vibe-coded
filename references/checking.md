@@ -44,7 +44,11 @@ end, and puts the four pictures in one strip.
 PLAYWRIGHT_FROM=<a project that has playwright> node scripts/film.mjs film.plan.mjs film/
 ```
 
-A plan entry has `do` (get the page ready) and `move` (the one press that starts it), and `clip` to photograph one part; `components/film.plan.mjs` is a full one. It
+A plan entry has `do` (get the page ready) and `move` (the one press that starts it), and `clip` to photograph one part; `components/film.plan.mjs` is a full one.
+**Motion when the page opens** needs `load: true` and no `move`: the camera is then on before the first frame and holds each animation at zero as it starts.
+Without it the script waits for the opening to end and films only what a press starts. It sees CSS animations, transitions and the Web Animations API
+(Motion uses it). It doesn't see what a script draws frame by frame (GSAP by default, `requestAnimationFrame`, canvas, WebGL), SVG `<animate>`, motion tied to
+scrolling, or what starts more than a second after the rest. For those, record the screen. It
 also lists how long each part moves, with which curve, what makes the browser lay the page out again, what never ends, and whether more than three kinds
 of thing share one entrance. Then it does everything again with "less motion" on and names what still travels.
 

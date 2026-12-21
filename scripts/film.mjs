@@ -4,6 +4,10 @@
 // switched on. It reports, you judge: open the strips.
 // The plan exports an array of { name, url, width, height, scale, theme, clip, do, move }. `do` gets the page ready, `move` does
 // the one thing that starts the motion. `clip` is a selector: only that part is photographed.
+// An entry with `load: true` and no `move` films what moves when the page opens: everything that starts in its first second.
+// What it can see: CSS animations, CSS transitions and the Web Animations API (Motion and Framer Motion mostly use it). What it can't:
+// motion that a script draws frame by frame (GSAP by default, requestAnimationFrame loops, canvas, WebGL), SVG <animate>, motion tied to
+// scrolling (animation-timeline), and anything started more than a second after the last thing it caught. For those, a screen recording.
 // Playwright is taken from the folder you run this in, or from PLAYWRIGHT_FROM=<a project that has it>.
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -24,8 +28,8 @@ const cached = () => {
 const browser = await chromium.launch().catch(() => chromium.launch({ executablePath: process.env.CHROMIUM ?? cached() }));
 
 // Catches each animation in the frame it starts in, and holds it at zero.
-function camera() {
-  const f = (window.__film = { on: false, all: [], quiet: 0 });
+function camera(on) {
+  const f = (window.__film = { on, all: [], quiet: 0 });
   const old = new WeakSet();
   const frame = () => {
     for (const a of document.getAnimations()) {
@@ -57,15 +61,19 @@ const film = async (p, less) => {
   page.setDefaultTimeout(8000);
   const say = [], shots = [];
   try {
-    await page.addInitScript(camera);
+    // Opening motion: the camera is on before the page's first frame, and holds each animation at zero as it starts.
+    const load = !!p.load && !p.move;
+    await page.addInitScript(camera, load);
     await page.goto(p.url, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     if (p.do) await p.do(page);
-    await page.waitForFunction(() => !document.getAnimations().some((a) => a.timeline === document.timeline && a.effect?.getTiming().iterations !== Infinity && a.playState === "running"));
-    await page.evaluate(() => void (window.__film.on = true));
-    await p.move(page);
-    await page.evaluate(() => void (window.__film.quiet = 0));
-    await page.waitForFunction(() => window.__film.quiet > 12);
+    if (!load) {
+      await page.waitForFunction(() => !document.getAnimations().some((a) => a.timeline === document.timeline && a.effect?.getTiming().iterations !== Infinity && a.playState === "running"));
+      await page.evaluate(() => void (window.__film.on = true));
+      await p.move(page);
+      await page.evaluate(() => void (window.__film.quiet = 0));
+    }
+    await page.waitForFunction((n) => window.__film.quiet > n, load ? 60 : 12);
     const all = await page.evaluate(read, LAYOUT);
     if (less) {
       const far = all.filter((a) => a.what.some((w) => ["transform", "translate", "scale", "rotate", ...LAYOUT].some((l) => w.startsWith(l))));
@@ -79,7 +87,7 @@ const film = async (p, less) => {
       await page.evaluate(([part, ms]) => { for (const a of window.__film.all) { const t = a.effect.getComputedTiming(); a.currentTime = t.iterations === Infinity ? part * 0.9 * t.duration : Math.min(ms, t.endTime - 0.01); } }, [part, part * most]);
       shots.push((await page.screenshot(clip ? { clip } : {})).toString("base64"));
     }
-    if (!all.length) say.push("nothing moves here");
+    if (!all.length) say.push(load ? "nothing moves when it opens, that CSS or the Web Animations API can see (a script that draws each frame isn't seen)" : "nothing moves here");
     const seen = new Set();
     for (const a of all) {
       const key = `${a.who}${a.part} ${a.name}`;
