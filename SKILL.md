@@ -98,7 +98,7 @@ If you can't fill a line, ask the owner or show two options. Don't fill it with 
 |---|---|---|
 | Colour shares | about 60 neutral, 30 second surface, at most 10 accent | the accent only works if it's rare. It means "do this" or "this needs you", nothing else |
 | Type | at most 4 sizes, 2 weights, in a tool | rank comes from weight and a quieter colour before it comes from a new size. On a page that must win somebody, a display size or two on top is fine; letters that are the picture don't count |
-| Line height | 1.1 to 1.3 for headings, 1 to 1.1 for display; 1.4 to 1.6 for text | more for long lines and fonts with a big x-height, less in a narrow column: the eye's way back to the next line is longer on a long one |
+| Line height | 1.1 to 1.3 for headings, 0.95 to 1.1 for display; 1.4 to 1.6 for text | more for long lines and fonts with a big x-height, less in a narrow column: the eye's way back to the next line is longer on a long one |
 | Space | steps of 4 or 8; unrelated things twice as far apart as related ones | distance is the grouping. A heading is nearer to its own text |
 | Text contrast | 4.5 to 1, also placeholders, line numbers, comments in code | measured, not guessed, in both themes |
 | Dark surfaces | panel on window 1.1 to 1 or more, tile on panel about 1.3 | below that it's grey on grey |
