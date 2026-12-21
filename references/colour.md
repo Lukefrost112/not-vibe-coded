@@ -47,9 +47,17 @@ Eleven or so is enough for an app. Make hovers from these (`color-mix(in srgb, c
 6. **Check the pairs** that occur (section 6) before building.
 7. **Try it live** on a real page: switch the tokens in the open app. `components/gallery.html` has a switch for sixteen palettes.
 
-Where the accent may go: marigold, coral, pine, rose, turquoise, plain blue all worked. **Avoid the default of the year**: purple and
-indigo in 2024, cream with rust or terracotta in 2026 (`tells.md` §0). Not because they're ugly but because everybody's model picks them,
-and the next one will be whatever people reach for to get away from this one. If the brand is purple or cream, use it, flat and with a job.
+Where the accent may go: marigold, coral, pine, rose, turquoise, plain blue all worked. **Avoid the defaults of the year**: purple and
+indigo in 2024; in 2026 cream with rust or terracotta, and near-black with one acid green or vermilion (`tells.md` §0). Not because
+they're ugly but because everybody's model picks them, and the next one will be whatever people reach for to get away from these. If the
+brand is purple or cream, use it, flat and with a job.
+
+**Near-black: a choice, or chrome?** Anthropic's list of 2026 defaults counts "tinted near-black (`#0B0B0B`, `#111`) standing in for black" as
+template chrome, and this kit ships near-blacks: Margin's dark panel is `#111815`, Soft's dark ground `#070806`. We keep them, and this is
+the line. The tell is `#111` on every project whatever its colours, next to the eyebrows, the middle dots and the arrows. A near-black that is
+the darkest step of this palette, leaning to its hue (Margin's to its pine, Soft's to its olive), is a decision, for the reason in step 3: pure
+grey looks unfinished. The same list says every trait on it is right for some brief; what it warns about is the default, not the colour.
+Test: say which hue your black leans to and why. If the answer is "it's always `#111`", it's chrome.
 
 ## 4. Six palettes that work
 

@@ -52,6 +52,7 @@ Each part is in the tables below on its own.
 | **Neon on black**, five accents at full strength | one accent; the rest neutral |
 | **Navy with a gradient** for "technical" | the colour of the actual thing |
 | Library grey, untouched | a grey with a little of your hue |
+| **`#111` for black on every project** (2026 chrome) | the darkest step of your own palette, leaning to its hue (`colour.md` §3) |
 | Dark mode made by inverting | `colour.md`, section 5 |
 
 ## 2. Type and words
