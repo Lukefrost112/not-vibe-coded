@@ -1,4 +1,4 @@
-Both fonts are used unchanged (Latin part, variable weight; Archivo also variable width), under the SIL Open Font License 1.1.
+Archivo and Hanken Grotesk are used unchanged (Latin part, variable weight; Archivo also variable width). JetBrains Mono is used unchanged (Latin part, variable weight). Noto Serif Medium and Medium Italic are cut down to Basic Latin and a few quotes and dashes; nothing else is changed. All five are under the SIL Open Font License 1.1; the licence text is copied below.
 
 ==== Archivo (archivo.woff2) ====
 
@@ -8,6 +8,16 @@ This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
 
+
+==== JetBrains Mono (jetbrains-mono.woff2) ====
+
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+==== Noto Serif (noto-serif.woff2, noto-serif-italic.woff2) ====
+
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

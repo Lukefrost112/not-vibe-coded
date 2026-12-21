@@ -61,20 +61,20 @@ const parts = [];
   const story = $("#story"), sheets = $("#sheets"), morph = $("#morph"), front = $(".sheet.front", sheets);
   const steps = $$(".step", story).slice(1);
   const q = (s) => $(s, morph), qa = (s) => $$(s, morph);
-  // The purple page comes back behind the finished one at the end: a copy of how the sheet started.
-  const purple = morph.cloneNode(true);
-  purple.removeAttribute("id");
-  for (const e of $$("[id]", purple)) e.removeAttribute("id");
-  for (const e of $$("[data-thing]", purple)) e.removeAttribute("data-thing");
-  for (const e of $$(".ring, .pen-note, .m-marker, .gate-line, .bracket, .stamp", purple)) e.remove();
-  purple.classList.add("purple");
-  sheets.insertBefore(purple, morph);
-  put(purple, undefined, 0);
+  // The AI-made page comes back behind the finished one at the end: a copy of how the sheet started.
+  const first = morph.cloneNode(true);
+  first.removeAttribute("id");
+  for (const e of $$("[id]", first)) e.removeAttribute("id");
+  for (const e of $$("[data-thing]", first)) e.removeAttribute("data-thing");
+  for (const e of $$(".ring, .pen-note, .m-marker, .gate-line, .bracket, .stamp", first)) e.remove();
+  first.classList.add("first");
+  sheets.insertBefore(first, morph);
+  put(first, undefined, 0);
 
   const el = {
-    vibe: q(".m-vibe"), harbour: q(".m-harbour"), linksB: q(".m-links-before"), linksA: q(".m-links-after"),
-    pill: q(".m-pill"), hBefore: q(".m-h-before"), hGrad: q(".m-h-grad"), strike: q(".m-strike"),
-    pBefore: q(".m-p-before"), btns: q(".m-btns"), grads: qa(".m-grad"), shadows: qa(".m-shadow"), cards: qa(".m-card"),
+    paper: q(".m-paper"), harbour: q(".m-harbour"), linksB: q(".m-links-before"), linksA: q(".m-links-after"),
+    pill: q(".m-pill"), hBefore: q(".m-h-before"), hSerif: q(".m-h-serif"), hPlain: q(".m-h-plain"), strike: q(".m-strike"),
+    pBefore: q(".m-p-before"), btns: q(".m-btns"), fills: qa(".m-fill"), shadows: qa(".m-shadow"), cards: qa(".m-card"), monos: qa(".m-mono"),
     flys: qa("[data-fly]").sort((a, b) => a.dataset.fly - b.dataset.fly),
     grey: q(".m-grey"), greyTimes: q(".m-grey .m-times"), sea: q(".m-sea"), caps: q(".m-sea .caps"), deep: q(".m-deep"),
     hAfter: q(".m-h-after"), pAfter: q(".m-p-after"), bAfter: q(".m-b-after"),
@@ -83,9 +83,9 @@ const parts = [];
     tagA: $("#tag-after"), tagB: $("#tag-before"), rail: $("#rail"), bar: $("#rail-bar"), railItems: $$("#rail li"),
     words: $$("#words span"),
   };
-  const rings = ["pill", "h", "emoji", "cards", "btn"].map((k) => ({ ring: q(`.ring.r-${k}`), path: q(`.ring.r-${k} path`), note: q(`.pen-note.r-${k}`) }));
+  const rings = ["pill", "h", "btn", "label", "cards"].map((k) => ({ ring: q(`.ring.r-${k}`), path: q(`.ring.r-${k} path`), note: q(`.pen-note.r-${k}`) }));
   const DEPTH = [1.0, 1.4, 0.8, 1.2, 1.6, 0.9];
-  // At rest: the finished page in front (A), the purple one behind it (M). The story ends where it began.
+  // At rest: the finished page in front (A), the AI-made one behind it (M). The story ends where it began.
   const A = { x: -9, y: 9, s: 0.86 }, M = { x: 15, y: -13, r: 4, s: 0.86 };
   const name = q(".m-name"), logo = q(".m-logo");
 
@@ -124,13 +124,13 @@ const parts = [];
     const T = target(y);
     const R = (a, b) => clamp((T - a) / (b - a)), E = (a, b) => io(R(a, b));
 
-    // 1. The finished page is lifted off; the purple one under it comes forward, and the pen circles what gives it away.
+    // 1. The finished page is lifted off; the AI-made one under it comes forward, and the pen circles what gives it away.
     const lift = E(0, 0.8);
     put(front, `translate(${A.x}%, ${(A.y - 135 * lift).toFixed(2)}%) rotate(${(-5 * lift).toFixed(2)}deg) scale(${A.s})`, 1 - R(0.6, 0.85));
     const m = E(0.12, 0.95), back = E(7.1, 7.85);
     put(morph, `translate(${(lerp(M.x, 0, m) + A.x * back).toFixed(2)}%, ${(lerp(M.y, 0, m) + A.y * back).toFixed(2)}%) rotate(${lerp(M.r, 0, m).toFixed(2)}deg) scale(${(lerp(M.s, 1, m) + (A.s - 1) * back).toFixed(4)})`);
     const pc = E(7.25, 7.95);
-    put(purple, `translate(${lerp(40, M.x, pc).toFixed(2)}%, ${lerp(-60, M.y, pc).toFixed(2)}%) rotate(${lerp(14, M.r, pc).toFixed(2)}deg) scale(${M.s})`, pc > 0 ? 1 : 0);
+    put(first, `translate(${lerp(40, M.x, pc).toFixed(2)}%, ${lerp(-60, M.y, pc).toFixed(2)}%) rotate(${lerp(14, M.r, pc).toFixed(2)}deg) scale(${M.s})`, pc > 0 ? 1 : 0);
     const tags = (1 - E(0, 0.25)) + E(7.6, 7.95);
     put(el.tagA, G.tagA, tags); put(el.tagB, G.tagB, tags);
     rings.forEach((g, i) => {
@@ -139,17 +139,19 @@ const parts = [];
       put(g.ring, undefined, d > 0 ? f : 0); put(g.note, undefined, d * f);
     });
 
-    // 2. The tells come off: the badge, the emoji (each at its own depth), the gradients, the glow.
+    // 2. The tells come off: the badge, the icons (each at its own depth), the mono caps and numbers, the paper, the serif and its orange word, the rust.
     let k = E(1.05, 1.3);
     put(el.pill, `translateY(${(-30 * k).toFixed(2)}%) scale(${(1 - 0.08 * k).toFixed(4)})`, 1 - k);
     el.flys.forEach((f, j) => {
       const t = E(1.12 + 0.06 * j, 1.6 + 0.06 * j), d = DEPTH[j];
       put(f, `translateY(${(-t * (180 + 160 * d)).toFixed(1)}%) rotate(${((j % 2 ? 1 : -1) * 26 * t).toFixed(1)}deg) scale(${(1 + 0.5 * t * d).toFixed(3)})`, 1 - t);
     });
-    put(el.vibe, undefined, 1 - E(1.2, 1.7));
+    for (const t of el.monos) put(t, undefined, 1 - E(1.2, 1.45));
+    put(el.paper, undefined, 1 - E(1.2, 1.7));
     put(name, `translateX(${(-G.slide * E(1.3, 1.6)).toFixed(1)}px)`);
-    put(el.hGrad, undefined, 1 - E(1.3, 1.62));
-    for (const g of el.grads) put(g, undefined, 1 - E(1.38, 1.75));
+    put(el.hSerif, undefined, 1 - E(1.3, 1.52));
+    put(el.hPlain, undefined, E(1.34, 1.54));
+    for (const g of el.fills) put(g, undefined, 1 - E(1.38, 1.75));
     for (const s of el.shadows) put(s, undefined, 1 - E(1.4, 1.8));
 
     // 3. Things from the subject come in at different depths and go into the tide, which rises where the three cards were.
@@ -207,7 +209,8 @@ const parts = [];
       const on = Math.round(v);
       el.railItems.forEach((li, j) => li.toggleAttribute("data-on", j === on && T > 0.5));
     }
-    put(el.rail, undefined, E(0.3, 0.8));
+    // On phones the label of the page behind comes up where the rail is, so the rail makes way at the end.
+    put(el.rail, undefined, E(0.3, 0.8) * (phone ? 1 - E(7.5, 7.75) : 1));
   };
   parts.push({ measure, render });
 }
@@ -237,9 +240,9 @@ const parts = [];
   parts.push({ measure, render });
 }
 
-/* ---------- Nine checks: each is ticked as it reaches the reading line ---------- */
+/* ---------- The checks: each is ticked as it reaches the reading line ---------- */
 {
-  const ticks = $$(".nine .tick").map((t) => ({ t, top: 0 }));
+  const ticks = $$(".check-list .tick").map((t) => ({ t, top: 0 }));
   const measure = () => { for (const k of ticks) k.top = k.t.parentElement.getBoundingClientRect().top + scrollY; };
   const render = (y) => {
     for (const k of ticks) {
