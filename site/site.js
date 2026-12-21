@@ -258,3 +258,27 @@ for (const cmd of $$(".cmd")) {
     piece.toggleAttribute("data-square", !on);
   });
 }
+
+/* ---------- The gate: each big word is measured in your window ---------- */
+{
+  const pairs = [["#tall", "#dim"], ["#sixty", "#sixty-dim"], ["#yours", "#yours-dim"]].map(([w, d]) => [$(w), $(d)]).filter(([w, d]) => w && d);
+  const narrow = matchMedia("(max-aspect-ratio: 4 / 5)");
+  const mark = () => {
+    for (const [word, say] of pairs) {
+      const r = word.getBoundingClientRect(), o = say.offsetParent.getBoundingClientRect();
+      const em = parseFloat(getComputedStyle(word).fontSize);
+      $("b", say).textContent = `${Math.round((r.height / innerHeight) * 100)}%`;
+      // Beside the top of the word, past its red line; in a tall, narrow window, above it.
+      if (narrow.matches) {
+        say.style.setProperty("--x", `${Math.min(r.right, innerWidth - 8) - o.left - say.offsetWidth}px`);
+        say.style.setProperty("--y", `${r.top - o.top - 0.04 * em - say.offsetHeight - 6}px`);
+      } else {
+        say.style.setProperty("--x", `${r.right - o.left + 0.06 * em + 14}px`);
+        say.style.setProperty("--y", `${r.top - o.top}px`);
+      }
+    }
+  };
+  mark();
+  new ResizeObserver(mark).observe(document.body);
+  document.fonts.ready.then(mark);
+}

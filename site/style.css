@@ -1,31 +1,34 @@
-/* The proof sheet.
-   Ground: newsprint grey, 60. Sheets and non-photo blue, the pencil a printer's camera can't see: 30. The vermilion of a
-   correction pen: corrections, and the one main button. Nothing else has it.
-   Sizes: 14, 17, 28 and one display size. Weights: 400 and 700. The page being corrected and the piece
-   of the kit are other people's pages: they have sizes of their own. */
-@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+/* Your idea must be this tall.
+   The page is a height check. Ground: a cool grey, 60. White sheets and a second grey, 30. Barrier red (#bd1f12, #ff6b59 on dark): the gate, and the
+   numbers measured against it. Nothing else is red, not even the main button, which is ink.
+   Type: Archivo only, two widths of one family. Body 400 and 700 at 14, 17, 28; the big words are drawing, at 62% width and 900.
+   The page being corrected and the piece of the kit are other people's pages: they have sizes and colours of their own. */
+@font-face { font-family: "Archivo"; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
-  --ground: #d3d8da; --sheet: #fcfdfd; --blue: #c4e1ec; --guide: #9fd3e6;
-  --ink: #14191b; --dim: #465157; --line: #b4bdc1; --pen: #d3341b; --on-pen: #fff; --hover: #14191b14;
-  --contact: #14191b; --on-contact: #eef2f3; --contact-dim: #a7b2b7; --contact-pen: #ff6a4a;
+  --ground: #eef0ee; --sheet: #ffffff; --blue: #dde2df; --guide: #b5bdb9;
+  --ink: #121514; --dim: #4a5350; --line: #b5bdb9; --pen: #121514; --on-pen: #ffffff; --hover: #12151414;
+  --red: #bd1f12; --red-flip: #ff6b59; --stripe: #ffffff;
+  --contact: #121514; --on-contact: #eef0ee; --contact-dim: #a9b2ae; --contact-pen: #ff5a47;
   --small: .875rem; --body: 1.0625rem; --head: 1.75rem; --display: clamp(2rem, 1.5rem + 1.25vw, 2.75rem);
   --ease: cubic-bezier(.2, 0, 0, 1); --out: cubic-bezier(.22, 1, .36, 1);
+  --edge: max(clamp(16px, 3.2vw, 48px), (100% - 1392px) / 2);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --ground: #1a1e21; --sheet: #272d31; --blue: #1d3f4e; --guide: #2f6a80;
-    --ink: #e8edef; --dim: #abb6bb; --line: #465056; --pen: #ff6a4a; --on-pen: #240a04; --hover: #ffffff1a;
-    --contact: #0c0e10; --on-contact: #e8edef; --contact-dim: #a1acb1;
+    --ground: #121514; --sheet: #1d2120; --blue: #252a28; --guide: #3d4542;
+    --ink: #eceeed; --dim: #a9b1ad; --line: #3d4542; --pen: #eceeed; --on-pen: #121514; --hover: #ffffff1a;
+    --red: #ff6b59; --red-flip: #bd1f12; --stripe: #eceeed;
+    --contact: #0a0c0b; --on-contact: #eceeed; --contact-dim: #a1aaa6;
   }
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--body)/1.5 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--body)/1.5 "Archivo", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, figure, pre, fieldset { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3, b, th { font-weight: 700; }
@@ -383,3 +386,125 @@ code, pre { font: 400 var(--small)/1.55 ui-monospace, "Cascadia Mono", Consolas,
 .picked a:has(img)::after { content: ""; position: absolute; inset: -9px; border: 3px solid var(--contact-pen); border-radius: 10px; pointer-events: none; }
 
 footer { padding-block: 56px 72px; }
+
+/* ======================================================================
+   The height check. Everything below is the new front page.
+   ====================================================================== */
+.top { position: relative; z-index: 3; }
+.btn.main { background: var(--ink); color: var(--ground); }
+.btn.main:hover { background: color-mix(in srgb, var(--ink) 84%, var(--ground)); }
+
+/* The big words: drawing, not headings. Their box is cut to the capitals and the baseline, so it is the size you see. */
+.tall { font-weight: 900; font-stretch: 62%; letter-spacing: -.01em; line-height: 1; text-box: trim-both cap alphabetic; white-space: nowrap; }
+
+/* ---------- The first screen: the floor is the bottom of the window, the gate 30% of the window above it ---------- */
+.gate { position: relative; height: max(500px, calc(100svh - 60px)); overflow: clip; }
+.gate-say { padding-top: clamp(8px, 3.4svh, 40px); }
+.gate-say > p, .h-lead { position: relative; z-index: 2; }
+.gate h1 { font-size: inherit; line-height: inherit; letter-spacing: 0; }
+.h-lead { display: block; max-width: 7.6em; font-size: clamp(2.5rem, .9rem + 4.4vw, 5.25rem); font-weight: 800; font-stretch: 78%; line-height: .96; letter-spacing: -.02em; text-wrap: balance; }
+.gate-say > p:not(.acts) { max-width: 31ch; margin-top: clamp(14px, 2.6svh, 28px); color: var(--dim); }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(14px, 2.6svh, 28px); }
+.gate .tall { position: absolute; z-index: 1; right: calc(var(--edge) + 140px); bottom: 0;
+  /* Beside the words if there's room, under them if not; whichever is bigger. "tall" is 1.16 em wide and 0.69 em high. */
+  font-size: max(min(86svh, (min(93.6vw, 1392px) - 540px) / 1.16), min((100svh - 430px) * 1.45, (93.6vw - 140px) / 1.16)); }
+.base { display: inline-block; width: 0; height: 0; }
+
+/* The barrier: a post on the left, an arm across the whole window, its middle on the line. */
+.arm { position: absolute; z-index: 0; left: 0; right: 0; bottom: 30svh; height: 0; }
+.post { position: absolute; left: calc(var(--edge) - 6px); bottom: calc(-30svh); width: 22px; height: calc(30svh + 26px); background: var(--ink); }
+.pole { position: absolute; left: calc(var(--edge) + 5px); right: -40px; top: -8px; height: 16px; transform-origin: 0 50%;
+  background: repeating-linear-gradient(90deg, var(--red) 0 64px, var(--stripe) 64px 128px); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pole::before { content: ""; position: absolute; left: -13px; top: -5px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); }
+.arm-say { position: absolute; left: calc(var(--edge) + 28px); bottom: 14px; color: var(--red); font-size: var(--small); font-weight: 700; white-space: nowrap; }
+.arm-say b { font-size: 1.75rem; font-stretch: 70%; font-weight: 900; margin-right: 4px; }
+
+/* What the big word measures, in your window: a red line from the floor to its top. */
+.tall::after { content: ""; position: absolute; top: -.04em; bottom: 0; right: -.06em; width: 10px; border: 2px solid var(--red); border-left: 0; }
+.dim { position: absolute; z-index: 2; width: 7.4em; left: var(--x, -999px); top: var(--y, 0); color: var(--red); font-size: var(--small); font-weight: 700; line-height: 1.1; }
+.dim b { display: block; font-size: 2.75rem; font-stretch: 66%; font-weight: 900; line-height: 1; }
+.dim-line { display: none; }
+@media (scripting: none) { .dim { display: none; } }
+.clean { position: absolute; z-index: 2; left: calc(var(--edge) + 28px); bottom: 2px; font-size: max(10px, 1.55svh); line-height: 1; color: var(--dim); white-space: nowrap; }
+.clean b { color: var(--red); }
+
+/* Tall and narrow: the word fills the width instead, its letters closed up so that it still clears the line.
+   (Standing it on its side was tried: two readers couldn't read it.) The red line is drawn along its top. */
+@media (max-aspect-ratio: 4 / 5) {
+  .gate .tall { left: var(--edge); right: auto; letter-spacing: -.045em; font-size: max((100vw - 2 * clamp(16px, 3.2vw, 48px)) / 1.06, 46.6svh); }
+  /* At 46.6svh the capitals are 32% high: on a tall phone that wins, and the last l runs off the edge rather than the word shrinking under the line. */
+  .tall::after { top: -.04em; bottom: auto; left: auto; right: .045em; width: .42em; height: 10px; border: 2px solid var(--red); border-bottom: 0; }
+  /* The word covers the floor here: no post, no "clean page", and the label of the line sits above it on the left, level with the measure on the right. */
+  .gate .post, .clean { display: none; }
+  .arm-say { left: var(--edge); bottom: 12px; z-index: 2; }
+  .dim { font-size: .75rem; width: max-content; }
+  .dim b { display: inline; margin-right: 4px; font-size: 1.75rem; }
+  .h-lead { max-width: 6.2em; }
+  .gate-say > p:not(.acts) { max-width: 22ch; }
+}
+@media (max-aspect-ratio: 4 / 5) and (width < 560px) {
+  .h-lead { font-size: clamp(2.25rem, 10.5vw, 3rem); }
+  .gate-say > p:not(.acts) { max-width: 18ch; font-size: var(--small); }
+  .acts { gap: 8px; }
+  .acts .btn { padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The barrier comes down once, from low enough that it never sweeps over the words. */
+  .gate .pole { animation: lower .6s .3s var(--out) backwards; }
+  @keyframes lower { from { rotate: -20deg; } }
+}
+
+/* ---------- Half: the sentence, alone ---------- */
+.half { display: grid; align-content: center; gap: 24px; min-height: 84svh; padding-block: 96px; }
+.half h2 { max-width: 24em; font-size: clamp(1.75rem, 1rem + 2.2vw, 3rem); font-weight: 700; font-stretch: 88%; line-height: 1.1; letter-spacing: -.02em; }
+.half p { max-width: 40ch; color: var(--dim); font-size: 1.25rem; }
+
+.moment > .intro h2 { font-size: var(--head); }
+
+/* ---------- 62: the fullest screen ---------- */
+.tells { --red: var(--red-flip); position: relative; background: var(--ink); color: var(--ground); padding-block: 72px; }
+.tells .wrap { display: grid; gap: 32px 56px; align-items: end; }
+@media (width >= 1080px) { .tells .wrap { grid-template-columns: auto minmax(0, 1fr); column-gap: 176px; } }
+.tells .sixty { position: relative; justify-self: start; margin: 0; font-size: min(78svh, 44vw); color: var(--ground); }
+.tells .sixty::after { border-color: var(--red); }
+.tells h2 { font-size: var(--head); }
+.tells p { max-width: 52ch; margin-top: 12px; color: color-mix(in srgb, var(--ground) 78%, var(--ink)); }
+.ids { columns: 13rem auto; column-gap: 24px; margin-top: 28px; }
+.ids li { break-inside: avoid; }
+.ids code { font-size: .8125rem; color: color-mix(in srgb, var(--ground) 84%, var(--ink)); }
+.tells .dim b { font-size: 2.25rem; }
+
+/* ---------- The nine checks ---------- */
+.checks { padding-block: 112px 96px; }
+.checks > p { max-width: 60ch; margin-top: 14px; color: var(--dim); }
+.nine { display: grid; gap: 0 40px; margin-top: 48px; counter-reset: c; }
+@media (width >= 700px) { .nine { grid-template-columns: 1fr 1fr; } }
+@media (width >= 1080px) { .nine { grid-template-columns: 1fr 1fr 1fr; } }
+.nine li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-content: start; padding: 18px 0 24px; border-top: 1px solid var(--line); }
+.nine .n { grid-row: 1 / 3; min-width: 3.2ch; color: var(--red); font-size: 3rem; font-weight: 900; font-stretch: 64%; line-height: .9; }
+.nine .n small { display: block; font-size: var(--small); font-weight: 700; font-stretch: 100%; line-height: 1.4; }
+.nine .what b { margin-right: 6px; }
+.nine .this { color: var(--dim); font-size: var(--small); }
+.nine [data-gate] { border-top: 3px solid var(--ink); }
+.checks .after-nine { max-width: 60ch; margin-top: 32px; }
+
+/* ---------- The last screen: the gate is up ---------- */
+.end { position: relative; height: max(520px, 100svh); overflow: clip; background: var(--blue); }
+.end .arm { bottom: 30svh; }
+.end .post { height: calc(30svh + 26px); }
+.end .pole { rotate: -84deg; right: auto; width: min(64svh, 520px); }
+.end .end-say { height: 100%; display: grid; align-content: start; padding-top: 72px; padding-left: clamp(40px, 8vw, 120px); }
+.end h2 { font-size: inherit; line-height: inherit; letter-spacing: 0; }
+.end .h-lead { max-width: 9em; font-size: clamp(2rem, .9rem + 3vw, 3.75rem); }
+.end .tall { position: absolute; z-index: 1; right: calc(var(--edge) + 140px); bottom: 0; text-box: trim-both ex alphabetic; font-size: min(86svh, (min(93.6vw, 1392px) - 300px) / 1.95); }
+.end .acts { position: relative; z-index: 2; margin-top: 24px; }
+@media (max-aspect-ratio: 4 / 5) {
+  .end .tall { left: var(--edge); right: auto; letter-spacing: -.03em; font-size: calc((100vw - 2 * clamp(16px, 3.2vw, 48px)) / 1.8); }
+  .end .end-say { padding-left: clamp(48px, 14vw, 120px); }
+}
+@media (max-aspect-ratio: 4 / 5) and (width < 560px) { .clean { width: 5.6em; white-space: normal; line-height: 1.15; } }
+@media (width < 700px) {
+  .tells .sixty { font-size: 72vw; }
+  .end .pole { rotate: -90deg; }
+}
+.picked a:has(img)::after { border-color: var(--on-contact); }
