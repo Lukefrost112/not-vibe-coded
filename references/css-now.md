@@ -42,7 +42,7 @@ current ones were 159, 27.3 and 162. Look at the version before you drop a fallb
 | `sibling-index()` | `--i` on every item | 138 / 26.2 / 154 | no stagger |
 | `corner-shape` | an SVG mask | 139 / 27.3 / no | round corners |
 | `@scope` | long class names so a part's styles don't leak | 118 / 17.4 / 146 | the block is ignored: keep what the part needs to work outside it. Safari 26.0 to 26.3 skipped inputs and text areas inside it |
-| `text-decoration-inset` | a background-image underline, to pull the line in from the ends | 157 / 27.3 / 146 | the underline runs end to end. Safari only since 27.3, this month |
+| `text-decoration-inset` | a background-image underline, to pull the line in from the ends | 157 / 27.3 / 146 | the underline runs end to end. Safari only since 27.3, the current one on 17 December |
 
 ## 2. Menus that sit by their button
 
