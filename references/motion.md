@@ -167,7 +167,7 @@ The order in which to add it, when somebody says "it feels static". Stop when it
    a window while the assistant works in it. Plan it in parts ("the box grows upwards; the question fades in; the answers follow 40 ms
    apart"): "animate this" gives you a fade.
 
-**Don't give everything the same entrance.** Four parts that all rise 8 px in 200 ms is the motion version of purple gradients. A menu
+**Don't give everything the same entrance.** Four parts that all rise 8 px in 200 ms is the motion version of the default palette. A menu
 grows, a drawer slides, a row makes room, an icon turns: the kind of movement tells what kind of thing it is.
 
 ## 11. Technique
@@ -189,7 +189,7 @@ change size together: Motion. See `libraries.md`, "Motion".
 
 ## 12. Traps
 
-- Everything on the page fades up as you scroll: the second strongest tell after purple.
+- Everything on the page fades up as you scroll: one of the strongest tells, in the purple years and the paper ones alike.
 - Cards that lift on hover and do nothing when pressed.
 - An animation that must end before you can click.
 - `transition: all`: it also animates what you didn't think of, and the first paint of a theme change.

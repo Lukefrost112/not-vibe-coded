@@ -47,8 +47,9 @@ Eleven or so is enough for an app. Make hovers from these (`color-mix(in srgb, c
 6. **Check the pairs** that occur (section 6) before building.
 7. **Try it live** on a real page: switch the tokens in the open app. `components/gallery.html` has a switch for sixteen palettes.
 
-Where the accent may go: marigold, coral, pine, rose, turquoise, plain blue all worked. **Avoid purple and indigo as a default**, not
-because they're ugly but because everybody's model picks them. If the brand is purple, use it, flat and with a job.
+Where the accent may go: marigold, coral, pine, rose, turquoise, plain blue all worked. **Avoid the default of the year**: purple and
+indigo in 2024, cream with rust or terracotta in 2026 (`tells.md` §0). Not because they're ugly but because everybody's model picks them,
+and the next one will be whatever people reach for to get away from this one. If the brand is purple or cream, use it, flat and with a job.
 
 ## 4. Six palettes that work
 

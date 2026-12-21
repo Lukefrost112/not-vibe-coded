@@ -207,7 +207,7 @@ Three layers, each knowing only the one below. A second theme is then one short 
   --action: var(--blue-600);             /* 2. what it's for */
   --button-bg: var(--action);            /* 3. one part, only if it must differ */
 }
-[data-theme="paper"] { --action: oklch(48% .12 30); }
+[data-theme="contrast"] { --action: oklch(40% .16 250); }
 .button { background: var(--button-bg); }
 ```
 

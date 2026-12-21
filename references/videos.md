@@ -174,7 +174,8 @@ DesignCode · <https://www.youtube.com/watch?v=M4DNgmI7MIM>
 - Never prompt without a reference: a screenshot of a part you like, or a page address, plus the instruction to change names,
   numbers, brand and colours. It's a starting point, not the result.
 - `design.md`: fonts, colours and spacing in a text file. Short rules also go in the file the agent reads every time.
-- Alternate light and dark sections, try several fonts, use earth tones, pastels or off-white.
+- Alternate light and dark sections, try several fonts, use earth tones, pastels or off-white. (Since then off-white with an earth accent
+  became the default look itself, `tells.md` §0: take the ground from the subject.)
 - Look out for a button that wraps to two lines, a section whose corners don't match the rest, drawings where a photo belongs.
 
 **Used here.** The names in `tells.md`; the design file.
