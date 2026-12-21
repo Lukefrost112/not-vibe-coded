@@ -1,202 +1,342 @@
-// The page being corrected, the copy buttons, and the piece of the kit. Everything can be read without this file.
+// The motion of the page, all of it tied to where you have scrolled: one passive listener, one frame at a time, transforms and opacity only.
+// Without this file the page is complete and still; with reduced motion each step shows its finished state, without travel.
 const $ = (q, on = document) => on.querySelector(q);
 const $$ = (q, on = document) => [...on.querySelectorAll(q)];
-const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const EASE = "cubic-bezier(.2, 0, 0, 1)";
+const root = document.documentElement;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+let still = reduce.matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-/* ---------- Corrections ---------- */
+// Write a style only when it changes.
+const memo = new WeakMap();
+const put = (el, tf, op) => {
+  if (!el) return;
+  let c = memo.get(el);
+  if (!c) memo.set(el, (c = {}));
+  if (tf !== undefined && tf !== c.tf) { el.style.transform = tf; c.tf = tf; }
+  if (op !== undefined) { const o = op.toFixed(3); if (o !== c.op) { el.style.opacity = o; c.op = o; } }
+};
+const text = (el, s) => { if (el && el.textContent !== s) el.textContent = s; };
+// A pen line that draws itself. The ring is stretched to what it circles and its stroke keeps its width, so its dashes are in
+// pixels: measure its length as drawn (from the layout size, which no transform changes), then move the dash.
+const pens = new WeakMap();
+const measurePen = (path) => {
+  const svg = path.ownerSVGElement, vb = svg.viewBox.baseVal, sx = svg.clientWidth / vb.width, sy = svg.clientHeight / vb.height;
+  const n = path.getTotalLength();
+  let L = 0, prev = null;
+  for (let i = 0; i <= 80; i++) {
+    const p = path.getPointAtLength((n * i) / 80), q = { x: p.x * sx, y: p.y * sy };
+    if (prev) L += Math.hypot(q.x - prev.x, q.y - prev.y);
+    prev = q;
+  }
+  L = Math.ceil(L * 1.05 + 4);
+  pens.set(path, { L, o: null });
+  path.style.strokeDasharray = `${L} ${L}`;
+};
+const pen = (path, d) => {
+  const p = pens.get(path);
+  if (!p) return;
+  const o = (p.L * (1 - d)).toFixed(1);
+  if (o !== p.o) { path.style.strokeDashoffset = o; p.o = o; }
+};
+
+// The day's tide of the made-up harbour, the same numbers as on the sheet: high and low water, cosine between them.
+const EX = [[-4.4, 1.0], [1.8, 4.6], [7.917, 1.1], [14.2, 4.8], [20.35, 0.9], [26.5, 4.7]];
+const tide = (t) => {
+  for (let i = 0; i < EX.length - 1; i++) {
+    const [t0, a] = EX[i], [t1, b] = EX[i + 1];
+    if (t >= t0 && t <= t1) return (a + b) / 2 - ((b - a) / 2) * Math.cos((Math.PI * (t - t0)) / (t1 - t0));
+  }
+  return 0;
+};
+const SILL = 3.6, TOP = 5.6; // metres: deep enough above the sill; the top of the chart
+
+let vh = innerHeight, vw = innerWidth, phone = vw < 900;
+const parts = [];
+
+/* ---------- The story: one sheet, remade step by step while it is held ---------- */
 {
-  const spec = $("#spec"), sheet = $("#sheet"), marks = $("#marks"), why = $("#why"), all = $("#all"), then = $("#then"), again = $("#again");
-  const first = why.textContent;
-  const done = new Set();
-  let queue = [];
+  const story = $("#story"), sheets = $("#sheets"), morph = $("#morph"), front = $(".sheet.front", sheets);
+  const steps = $$(".step", story).slice(1);
+  const q = (s) => $(s, morph), qa = (s) => $$(s, morph);
+  // The purple page comes back behind the finished one at the end: a copy of how the sheet started.
+  const purple = morph.cloneNode(true);
+  purple.removeAttribute("id");
+  for (const e of $$("[id]", purple)) e.removeAttribute("id");
+  for (const e of $$("[data-thing]", purple)) e.removeAttribute("data-thing");
+  for (const e of $$(".ring, .pen-note, .m-marker, .gate-line, .bracket, .stamp", purple)) e.remove();
+  purple.classList.add("purple");
+  sheets.insertBefore(purple, morph);
+  put(purple, undefined, 0);
 
-  // What each mark is drawn round: the first of these that can be seen.
-  const DRAWN = {
-    colour: ["right", [".s-hero"]],
-    letters: ["under", ["#a-letters", "#a-h"]],
-    words: ["ring", ["#a-words"]],
-    pills: ["ring", ["#a-pills"]],
-    cards: ["over", ["#a-cards"]],
-    emoji: ["ring", ["#a-emoji"]],
-    boxes: ["ring", ["#a-boxes"]],
-    centre: ["left", [".s-hero"]],
+  const el = {
+    vibe: q(".m-vibe"), harbour: q(".m-harbour"), linksB: q(".m-links-before"), linksA: q(".m-links-after"),
+    pill: q(".m-pill"), hBefore: q(".m-h-before"), hGrad: q(".m-h-grad"), strike: q(".m-strike"),
+    pBefore: q(".m-p-before"), btns: q(".m-btns"), grads: qa(".m-grad"), shadows: qa(".m-shadow"), cards: qa(".m-card"),
+    flys: qa("[data-fly]").sort((a, b) => a.dataset.fly - b.dataset.fly),
+    grey: q(".m-grey"), greyTimes: q(".m-grey .m-times"), sea: q(".m-sea"), caps: q(".m-sea .caps"), deep: q(".m-deep"),
+    hAfter: q(".m-h-after"), pAfter: q(".m-p-after"), bAfter: q(".m-b-after"),
+    marker: $("#marker"), dot: $("#marker-dot"), chip: $("#marker-chip"),
+    gate: $("#gate-line"), bracket: $("#bracket"), n: $("#bracket-n"), stamp: $("#stamp"), anno: $("#anno"),
+    tagA: $("#tag-after"), tagB: $("#tag-before"), rail: $("#rail"), bar: $("#rail-bar"), railItems: $$("#rail li"),
+    words: $$("#words span"),
   };
-  const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.500 3.200 3.200L13 4.800"/></svg>';
-  const fixes = $$("#fixes li").map((li, i) => {
-    const id = li.dataset.fix, name = $("b", li).textContent, reason = $("span", li).textContent;
-    const row = document.createElement("button");
-    row.type = "button";
-    row.innerHTML = `<span class="dot"><i>${i + 1}</i>${TICK}</span><span class="t"></span>`;
-    $(".t", row).textContent = name;
-    li.append(row);
-    const mark = document.createElement("div");
-    mark.className = "mark";
-    mark.dataset.kind = DRAWN[id][0];
-    mark.dataset.fix = id;
-    mark.innerHTML = `<span class="dot">${i + 1}</span>`;
-    marks.append(mark);
-    const f = { id, name, reason, row, mark, n: i + 1 };
-    row.addEventListener("click", (e) => press(f, e.detail > 0)); // by key the page stays, and so does the focus
-    mark.addEventListener("click", () => press(f));
-    // A line and its mark belong together: point at one and both answer.
-    for (const [a, b] of [[row, mark], [mark, row]]) {
-      a.addEventListener("pointerenter", () => b.toggleAttribute("data-lit", true));
-      a.addEventListener("pointerleave", () => b.toggleAttribute("data-lit", false));
+  const rings = ["pill", "h", "emoji", "cards", "btn"].map((k) => ({ ring: q(`.ring.r-${k}`), path: q(`.ring.r-${k} path`), note: q(`.pen-note.r-${k}`) }));
+  const DEPTH = [1.0, 1.4, 0.8, 1.2, 1.6, 0.9];
+  // At rest: the finished page in front (A), the purple one behind it (M). The story ends where it began.
+  const A = { x: -9, y: 9, s: 0.86 }, M = { x: 15, y: -13, r: 4, s: 0.86 };
+  const name = q(".m-name"), logo = q(".m-logo");
+
+  let tops = [], G = {};
+  const measure = () => {
+    tops = steps.map((s) => s.getBoundingClientRect().top + scrollY);
+    const page = $(".page", morph), W = page.offsetWidth, H = page.offsetHeight, SW = sheets.offsetWidth, SH = sheets.offsetHeight;
+    const cx = SW / 2, cy = SH * (phone ? 0.5 : 0.47);
+    G = { W, H, seaTop: el.sea.offsetTop, seaH: el.sea.offsetHeight, chipW: el.chip.offsetWidth };
+    G.share = G.seaH / H;
+    // Where the words go: into the middle of the tide.
+    G.words = el.words.map((w) => ({ dx: cx - (w.offsetLeft + w.offsetWidth / 2), dy: cy - H / 2 + G.seaTop + G.seaH * 0.55 - (w.offsetTop + w.offsetHeight / 2), d: +w.dataset.depth }));
+    // The two labels: over the top left corner of the page in front, and the top right corner of the one behind.
+    const aX = cx + (A.x / 100) * W - (W / 2) * A.s, aY = cy + (A.y / 100) * H - (H / 2) * A.s;
+    const r = (M.r * Math.PI) / 180, ox = (W / 2) * M.s, oy = (-H / 2) * M.s;
+    const bX = cx + (M.x / 100) * W + ox * Math.cos(r) - oy * Math.sin(r), bY = cy + (M.y / 100) * H + ox * Math.sin(r) + oy * Math.cos(r);
+    G.slide = name.offsetLeft - logo.offsetLeft;
+    G.tagA = `translate(${aX.toFixed(1)}px, ${(aY - el.tagA.offsetHeight - 8).toFixed(1)}px)`;
+    G.tagB = `translate(${Math.min(bX - el.tagB.offsetWidth, SW - el.tagB.offsetWidth - 2).toFixed(1)}px, ${(bY - el.tagB.offsetHeight - 10).toFixed(1)}px)`;
+    G.rail = el.railItems.map((li) => [li.offsetLeft, li.offsetWidth]);
+    for (const g of rings) if (g.path) measurePen(g.path);
+  };
+
+  const target = (y) => {
+    // A step plays while its words come up the window: from 85% to 32% of the height (phones: from the bottom edge to just under the stage).
+    const a = phone ? 1 : 0.85, b = phone ? 0.66 : 0.32;
+    let T = 0;
+    for (const top of tops) {
+      const p = clamp((a - (top - y) / vh) / (a - b));
+      T += still ? (p >= 0.5 ? 1 : 0) : p;
     }
-    row.addEventListener("focus", () => mark.toggleAttribute("data-lit", row.matches(":focus-visible")));
-    row.addEventListener("blur", () => mark.toggleAttribute("data-lit", false));
-    return f;
+    return T;
+  };
+
+  const render = (y) => {
+    const T = target(y);
+    const R = (a, b) => clamp((T - a) / (b - a)), E = (a, b) => io(R(a, b));
+
+    // 1. The finished page is lifted off; the purple one under it comes forward, and the pen circles what gives it away.
+    const lift = E(0, 0.8);
+    put(front, `translate(${A.x}%, ${(A.y - 135 * lift).toFixed(2)}%) rotate(${(-5 * lift).toFixed(2)}deg) scale(${A.s})`, 1 - R(0.6, 0.85));
+    const m = E(0.12, 0.95), back = E(7.1, 7.85);
+    put(morph, `translate(${(lerp(M.x, 0, m) + A.x * back).toFixed(2)}%, ${(lerp(M.y, 0, m) + A.y * back).toFixed(2)}%) rotate(${lerp(M.r, 0, m).toFixed(2)}deg) scale(${(lerp(M.s, 1, m) + (A.s - 1) * back).toFixed(4)})`);
+    const pc = E(7.25, 7.95);
+    put(purple, `translate(${lerp(40, M.x, pc).toFixed(2)}%, ${lerp(-60, M.y, pc).toFixed(2)}%) rotate(${lerp(14, M.r, pc).toFixed(2)}deg) scale(${M.s})`, pc > 0 ? 1 : 0);
+    const tags = (1 - E(0, 0.25)) + E(7.6, 7.95);
+    put(el.tagA, G.tagA, tags); put(el.tagB, G.tagB, tags);
+    rings.forEach((g, i) => {
+      const d = E(0.4 + i * 0.07, 0.6 + i * 0.07), f = 1 - E(1.0 + i * 0.07, 1.15 + i * 0.07);
+      pen(g.path, d);
+      put(g.ring, undefined, d > 0 ? f : 0); put(g.note, undefined, d * f);
+    });
+
+    // 2. The tells come off: the badge, the emoji (each at its own depth), the gradients, the glow.
+    let k = E(1.05, 1.3);
+    put(el.pill, `translateY(${(-30 * k).toFixed(2)}%) scale(${(1 - 0.08 * k).toFixed(4)})`, 1 - k);
+    el.flys.forEach((f, j) => {
+      const t = E(1.12 + 0.06 * j, 1.6 + 0.06 * j), d = DEPTH[j];
+      put(f, `translateY(${(-t * (180 + 160 * d)).toFixed(1)}%) rotate(${((j % 2 ? 1 : -1) * 26 * t).toFixed(1)}deg) scale(${(1 + 0.5 * t * d).toFixed(3)})`, 1 - t);
+    });
+    put(el.vibe, undefined, 1 - E(1.2, 1.7));
+    put(name, `translateX(${(-G.slide * E(1.3, 1.6)).toFixed(1)}px)`);
+    put(el.hGrad, undefined, 1 - E(1.3, 1.62));
+    for (const g of el.grads) put(g, undefined, 1 - E(1.38, 1.75));
+    for (const s of el.shadows) put(s, undefined, 1 - E(1.4, 1.8));
+
+    // 3. Things from the subject come in at different depths and go into the tide, which rises where the three cards were.
+    k = E(2.05, 2.35);
+    put(el.pBefore, `translateY(${(-20 * k).toFixed(2)}%)`, 1 - k);
+    put(el.btns, `translateY(${(-30 * k).toFixed(2)}%)`, 1 - k);
+    el.cards.forEach((c, j) => { const t = E(2.15 + 0.07 * j, 2.55 + 0.07 * j); put(c, `translateY(${(130 * t).toFixed(1)}%)`, 1 - t); });
+    const rise = E(2.3, 2.95), up = `translateY(${((1 - rise) * 105).toFixed(2)}%)`;
+    put(el.grey, up); put(el.sea, up, E(5.1, 5.55));
+    put(el.greyTimes, undefined, E(2.75, 2.98) * (1 - E(5.1, 5.55)));
+    const drift = 1 - R(2.12, 2.95);
+    el.words.forEach((w, j) => {
+      const o = E(2.12 + 0.05 * j, 2.36 + 0.05 * j), c = E(2.6 + 0.03 * j, 2.95), g = G.words[j];
+      put(w, `translate(${(c * g.dx).toFixed(1)}px, ${(drift * 110 * g.d + c * g.dy).toFixed(1)}px) scale(${(1 - 0.5 * c).toFixed(3)})`, o * (1 - c));
+    });
+
+    // 4. The gate: 30% of the first screen, and the tide measured against it.
+    const out4 = 1 - E(4.0, 4.2);
+    k = E(3.05, 3.35);
+    put(el.gate, `scaleX(${k.toFixed(4)})`, (k > 0 ? 1 : 0) * out4);
+    k = E(3.3, 3.75);
+    put(el.bracket, `scaleY(${k.toFixed(4)})`, (k > 0 ? 1 : 0) * out4);
+    text(el.n, `${Math.round(G.share * 100 * k)}%`);
+    k = E(3.75, 3.92);
+    put(el.stamp, `scale(${(1.15 - 0.15 * k).toFixed(4)})`, k * out4);
+
+    // 5. Words: "Seamlessly" is struck, the filler goes, what a sailor came for comes in, large.
+    put(el.strike, `scaleX(${E(4.0, 4.14).toFixed(4)})`);
+    k = E(4.16, 4.45);
+    put(el.hBefore, `translateY(${(-40 * k).toFixed(2)}%)`, 1 - k);
+    put(el.linksB, undefined, 1 - E(4.2, 4.42));
+    put(el.linksA, undefined, E(4.32, 4.55));
+    k = E(4.3, 4.7); put(el.hAfter, `translateY(${((1 - k) * 30).toFixed(2)}%)`, k);
+    k = E(4.45, 4.8); put(el.pAfter, `translateY(${((1 - k) * 40).toFixed(2)}%)`, k);
+    k = E(4.55, 4.9); put(el.bAfter, `translateY(${((1 - k) * 40).toFixed(2)}%)`, k);
+
+    // 6. Colour from the harbour; yellow only where the water is deep enough.
+    put(el.harbour, undefined, E(5.0, 5.45));
+    put(el.caps, undefined, E(5.4, 5.8)); put(el.deep, undefined, E(5.4, 5.8));
+    put(el.anno, undefined, E(5.55, 5.8) * (1 - E(6.05, 6.2)));
+
+    // 7. Motion last: scrolling is the afternoon, and the line says when you can leave.
+    const tm = lerp(10.6, 17.4, R(6.1, 6.92)), h = tide(tm);
+    put(el.marker, `translateX(${((tm / 24) * G.W).toFixed(1)}px)`, E(6.0, 6.12) * (1 - E(7.0, 7.15)));
+    put(el.dot, `translateY(${(G.seaH * (1 - h / TOP) - 0.5).toFixed(1)}px)`);
+    put(el.chip, tm > 15.2 ? `translateX(calc(-100% - ${(phone ? 4.8 : 2.8)}cqw))` : "none");
+    const hh = Math.floor(tm), mm = Math.floor((tm - hh) * 60);
+    text(el.chip, `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")} · ${h.toFixed(1)} m · ${h >= SILL ? "deep enough" : tm < 14 ? "not yet" : "too late"}`);
+
+    // Where we are in the method.
+    const v = clamp(T - 2, 0, 6), i = Math.min(5, Math.floor(v)), f = v - i;
+    if (G.rail?.length) {
+      const [x0, w0] = G.rail[i], [x1, w1] = G.rail[i + 1];
+      put(el.bar, `translateX(${lerp(x0, x1, f).toFixed(1)}px) scaleX(${lerp(w0, w1, f).toFixed(1)})`);
+      const on = Math.round(v);
+      el.railItems.forEach((li, j) => li.toggleAttribute("data-on", j === on && T > 0.5));
+    }
+    put(el.rail, undefined, E(0.3, 0.8));
+  };
+  parts.push({ measure, render });
+}
+
+/* ---------- 62 tells: the pen strikes each as it passes the middle of the window. The columns move at three depths. ---------- */
+{
+  const sec = $("#tells"), cols = $$(".ids-col", sec);
+  const items = $$(".ids li", sec).map((li) => ({ bar: $("i", li), col: +li.parentElement.dataset.col, top: 0 }));
+  const F = [0, -0.1, 0.07], circle = $(".sixty path", sec);
+  let top = 0, h = 0;
+  const offset = (y, c) => (still || phone ? 0 : (y + vh / 2 - (top + h / 2)) * F[c]);
+  const measure = () => {
+    for (const c of cols) put(c, "none");
+    top = sec.getBoundingClientRect().top + scrollY; h = sec.offsetHeight;
+    measurePen(circle);
+    for (const it of items) it.top = it.bar.parentElement.getBoundingClientRect().top + scrollY;
+  };
+  const render = (y) => {
+    if (y + vh < top - 200 || y > top + h + 200) return;
+    cols.forEach((c, i) => put(c, `translateY(${offset(y, i).toFixed(1)}px)`));
+    pen(circle, still ? 1 : io(clamp((y + vh * 0.6 - top) / (vh * 0.35))));
+    for (const it of items) {
+      const at = it.top + offset(y, it.col) - y, p = still ? 1 : clamp((vh * 0.62 - at) / (vh * 0.07));
+      put(it.bar, `scaleX(${p.toFixed(3)})`);
+    }
+  };
+  parts.push({ measure, render });
+}
+
+/* ---------- Nine checks: each is ticked as it reaches the reading line ---------- */
+{
+  const ticks = $$(".nine .tick").map((t) => ({ t, top: 0 }));
+  const measure = () => { for (const k of ticks) k.top = k.t.parentElement.getBoundingClientRect().top + scrollY; };
+  const render = (y) => {
+    for (const k of ticks) {
+      const p = still ? 1 : io(clamp((vh * 0.72 - (k.top - y)) / (vh * 0.08)));
+      put(k.t, `scale(${(0.6 + 0.4 * p).toFixed(3)})`, p);
+    }
+  };
+  parts.push({ measure, render });
+}
+
+/* ---------- Looks: the contact sheet slides past while it is held; the picked one is circled ---------- */
+{
+  const sec = $("#looks"), track = $("#contact"), lis = $$("#contact li"), imgs = $$("#contact img"), picked = $(".picked", track);
+  const path = $(".ring path", picked), note = $(".pen-note", picked);
+  let top = 0, over = 0, wide = false, base = [];
+  const measure = () => {
+    wide = !still && !phone && root.classList.contains("motion");
+    put(track, "none");
+    sec.style.height = "";
+    if (wide) {
+      over = Math.max(0, track.scrollWidth - vw);
+      sec.style.height = `${vh + over}px`;
+    }
+    top = sec.getBoundingClientRect().top + scrollY;
+    base = lis.map((li) => li.getBoundingClientRect());
+    base = base.map((r) => ({ x: r.left, w: r.width, y: r.top + scrollY }));
+    measurePen(path);
+  };
+  const render = (y) => {
+    let draw;
+    if (wide) {
+      const p = clamp((y - top) / Math.max(1, over)), dx = -p * over;
+      put(track, `translateX(${dx.toFixed(1)}px)`);
+      imgs.forEach((img, i) => put(img, `translateX(${((base[i].x + dx + base[i].w / 2 - vw / 2) * -0.06).toFixed(1)}px)`));
+      const b = base[3];
+      draw = clamp((vw * 0.8 - (b.x + dx)) / (vw * 0.3));
+    } else {
+      const b = base[3];
+      draw = still ? 1 : clamp((vh * 0.85 - (b.y - y)) / (vh * 0.3));
+    }
+    pen(path, io(draw));
+    put(note, undefined, io(draw));
+  };
+  // A link reached by Tab while the row is moved aside: scroll to where it stands in the middle.
+  track.addEventListener("focusin", (e) => {
+    if (!wide || !e.target.matches(":focus-visible")) return;
+    const i = lis.findIndex((li) => li.contains(e.target));
+    if (i < 0) return;
+    const p = clamp((base[i].x + base[i].w / 2 - vw / 2) / Math.max(1, over));
+    scrollTo({ top: top + p * over, behavior: "instant" });
   });
+  parts.push({ measure, render });
+}
 
-  const seen = (el) => el.checkVisibility({ visibilityProperty: true });
-  const place = () => {
-    const o = sheet.getBoundingClientRect();
-    for (const f of fixes) {
-      f.mark.hidden = done.has(f.id);
-      const el = !f.mark.hidden && DRAWN[f.id][1].map((q) => $(q, spec)).find(seen);
-      if (!el) continue;
-      let { left: x, top: y, width: w, height: h } = el.getBoundingClientRect();
-      const kind = DRAWN[f.id][0], tight = o.width < 640;
-      if (kind === "ring") { const by = f.id === "boxes" ? 4 : 5; x -= by; y -= by; w += 2 * by; h += 2 * by; }
-      if (kind === "left") { x += tight ? 6 : 14; y += 12; w = 9; h -= 32; }
-      if (kind === "right") { x += w - (tight ? 15 : 23); y += 12; w = 9; h -= 32; }
-      if (kind === "over") { const pad = parseFloat(getComputedStyle(el).paddingLeft); x += pad; w -= 2 * pad; y -= 12; h = 8; }
-      if (kind === "under") h += 3;
-      Object.assign(f.mark.style, { translate: `${x - o.left}px ${y - o.top}px`, width: `${w}px`, height: `${h}px` });
-    }
+/* ---------- The end: the finished page comes up from below, a little behind the words ---------- */
+{
+  const sec = $("#end"), sheet = $("#end-sheet");
+  let top = 0;
+  const measure = () => { top = sec.getBoundingClientRect().top + scrollY; };
+  const render = (y) => {
+    const p = still ? 1 : io(clamp((y + vh - top) / (vh * 1.05)));
+    put(sheet, `translateY(${((1 - p) * 22).toFixed(2)}%) rotate(${((1 - p) * -5).toFixed(2)}deg)`);
   };
+  parts.push({ measure, render });
+}
 
-  const running = new Map();
-  const parts = $$("[data-t]", spec);
-  const measure = () => new Map(parts.filter(seen).map((el) => [el, { r: el.getBoundingClientRect(), size: parseFloat(getComputedStyle(el).fontSize) }]));
-  /** A copy of something that goes, where it was, for as long as its way out takes. */
-  const ghost = (el, r, frames, time) => {
-    const g = el.cloneNode(true), o = spec.getBoundingClientRect();
-    for (const e of [g, ...$$("[id]", g)]) e.removeAttribute("id");
-    g.classList.add("ghost");
-    g.removeAttribute("data-t");
-    Object.assign(g.style, { left: `${r.left - o.left}px`, top: `${r.top - o.top}px`, width: `${r.width + 1}px` });
-    spec.append(g);
-    g.animate(frames, { fill: "both", ...time }).finished.catch(() => {}).then(() => g.remove());
-    return g;
+/* ---------- One listener, one frame. The drawn position follows the scroll closely, eased (about 75 ms), then stops. ---------- */
+{
+  let shown = scrollY, wanted = scrollY, frame = 0, then = 0;
+  const draw = (y) => { for (const p of parts) p.render(y); };
+  const tick = (now) => {
+    frame = 0;
+    const dt = then ? Math.min(64, now - then) : 16;
+    then = now;
+    if (still) shown = wanted;
+    else { shown += (wanted - shown) * (1 - Math.exp(-dt / 75)); if (Math.abs(wanted - shown) < 0.5) shown = wanted; }
+    draw(shown);
+    if (shown !== wanted) frame = requestAnimationFrame(tick); else then = 0;
   };
-
-  /** The page changes at once; the picture follows from wherever things are now. */
-  const change = (edit) => {
-    const quiet = still();
-    const before = measure(), had = new Set(done);
-    const emoji = quiet ? [] : $$("[data-emoji]", spec).filter(seen).map((el) => [el, el.getBoundingClientRect()]);
-    const font = getComputedStyle(spec).fontFamily;
-    const inks = quiet ? [] : $$(".s-tide > div > *", spec).map((el) => [el, getComputedStyle(el).color]);
-    edit();
-    const now = (id) => done.has(id) && !had.has(id);
-    // Copies are made while the page still looks the old way.
-    if (!quiet) {
-      if (now("words")) for (const q of ["#a-h", "#a-p"]) {
-        const el = $(q, spec), was = before.get(el), g = ghost(el, was.r, [{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], { duration: 340 });
-        g.style.fontSize = `${was.size}px`;
-        g.style.fontFamily = font;
-        g.style.textAlign = getComputedStyle(el).textAlign;
-        $(".old", g).animate([{ backgroundSize: "0 3px" }, { backgroundSize: "100% 3px" }], { duration: 200, easing: EASE, fill: "both" });
-      }
-      if (now("emoji")) for (const [el, r] of emoji) ghost(el, r, [{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.3 }], { duration: 180, easing: EASE });
-      if (now("boxes")) for (const el of [$("#a-boxes"), ...$$(".s-tide", spec)]) {
-        const g = document.createElement("i"), r = el.getBoundingClientRect(), o = spec.getBoundingClientRect();
-        g.className = "gone-box";
-        Object.assign(g.style, { left: `${r.left - o.left}px`, top: `${r.top - o.top}px`, width: `${r.width}px`, height: `${r.height}px` });
-        $("#a-boxes").before(g);
-        g.animate({ opacity: [1, 0] }, { duration: 220, fill: "both" }).finished.catch(() => {}).then(() => g.remove());
-      }
-      if (now("pills") && before.has($("#a-pills"))) ghost($("#a-pills"), before.get($("#a-pills")).r, [{ opacity: 1, clipPath: "inset(0 0 0 0)" }, { opacity: 1, clipPath: "inset(0 0 0 100%)" }], { duration: 220, easing: EASE });
-    }
-    spec.dataset.fixed = [...done].join(" ");
-    for (const a of running.values()) a.cancel();
-    running.clear();
-    place();
-    if (quiet) return;
-    for (const [el, now2] of measure()) {
-      const was = before.get(el);
-      if (!was || (now("words") && el.matches("#a-h, #a-p"))) continue;
-      const x = was.r.left - now2.r.left, y = was.r.top - now2.r.top, s = was.size / now2.size;
-      if (Math.abs(x) + Math.abs(y) < 0.5 && s === 1) continue;
-      running.set(el, el.animate([{ transform: `translate(${x}px, ${y}px) scale(${s})` }, { transform: "none" }], { duration: 300, easing: EASE }));
-    }
-    if (now("words")) {
-      // The new line is written once the old one is struck out; small words just change.
-      for (const el of $$("#a-h, #a-p", spec)) el.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 -2% 0 0)" }], { duration: 240, delay: 230, easing: EASE, fill: "backwards" });
-      for (const el of $$(".s-link .new, .s-btns .new", spec)) el.animate({ opacity: [0, 1] }, { duration: 200 });
-    }
-    // White figures only once there's water behind them.
-    if (now("cards")) for (const [el, ink] of inks) {
-      const to = getComputedStyle(el).color;
-      if (to !== ink) el.animate({ color: [ink, to] }, { duration: 100, delay: 130, fill: "backwards" });
-    }
+  const ask = () => { wanted = scrollY; if (!frame) frame = requestAnimationFrame(tick); };
+  const measure = () => {
+    vh = innerHeight; vw = innerWidth; phone = vw < 900;
+    for (const p of parts) p.measure();
+    wanted = shown = scrollY;
+    draw(shown);
   };
-
-  const tell = (f) => {
-    why.innerHTML = "<b></b> <span></span>";
-    $("b", why).textContent = `${f.name}.`;
-    $("span", why).textContent = f.reason;
-  };
-  const show = () => {
-    const left = fixes.length - done.size;
-    for (const f of fixes) {
-      f.row.toggleAttribute("data-done", done.has(f.id));
-      f.row.setAttribute("aria-label", done.has(f.id) ? `${f.name}, corrected. Say why again` : `Correct ${f.n}: ${f.name}`);
-    }
-    const had = document.activeElement === all;
-    all.hidden = !left;
-    then.hidden = !!left;
-    all.textContent = left === fixes.length ? "Fix all eight" : left === 1 ? "Fix the last one" : "Fix the rest";
-    again.disabled = !done.size;
-    if (had && !left) why.focus({ preventScroll: true });
-  };
-  const correct = (f) => {
-    if (done.has(f.id)) return;
-    change(() => done.add(f.id));
-    show();
-  };
-  const press = (f, far) => {
-    tell(f);
-    if (done.has(f.id)) return;
-    // On a phone the list is under the page: bring the place back first, then correct it.
-    const at = f.mark.getBoundingClientRect();
-    if (far && (at.top < 0 || at.bottom > innerHeight - 120) && innerWidth < 1080) {
-      scrollBy({ top: at.top + Math.min(at.height, 200) / 2 - innerHeight * 0.36, behavior: still() ? "instant" : "smooth" });
-      setTimeout(correct, still() ? 0 : 420, f);
-    } else correct(f);
-  };
-
-  // All of them, one after the other, the water last.
-  const ORDER = ["words", "letters", "emoji", "pills", "centre", "boxes", "colour", "cards"];
-  const end = () => void (why.innerHTML = "<b>The same page.</b> Now it’s about one harbour, and the tide is the largest thing on it.");
-  const next = () => {
-    const f = queue.shift();
-    if (!f) return;
-    correct(f);
-    if (queue.length) setTimeout(next, 170);
-    else end();
-  };
-  all.addEventListener("click", () => {
-    if (queue.length) return;
-    queue = ORDER.map((id) => fixes.find((f) => f.id === id)).filter((f) => !done.has(f.id));
-    if (still()) { change(() => queue.forEach((f) => done.add(f.id))); queue = []; show(); end(); } else next();
+  addEventListener("scroll", ask, { passive: true });
+  let resized = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(resized); resized = requestAnimationFrame(measure); }).observe(document.body);
+  reduce.addEventListener("change", () => {
+    still = reduce.matches;
+    root.classList.toggle("still", still); root.classList.toggle("motion", !still);
+    measure();
   });
-  again.addEventListener("click", () => {
-    queue = [];
-    change(() => done.clear());
-    show();
-    why.textContent = first;
-    all.focus({ preventScroll: true });
-  });
-
-  show();
-  place();
-  new ResizeObserver(place).observe(sheet);
-  document.fonts.ready.then(place);
-  document.fonts.addEventListener("loadingdone", place);
-  document.fonts.load('700 62px "Hanken Grotesk"').catch(() => {});
+  document.fonts.ready.then(measure);
+  addEventListener("load", measure);
+  measure();
 }
 
 /* ---------- Copy ---------- */
@@ -257,60 +397,4 @@ for (const cmd of $$(".cmd")) {
     sw.setAttribute("aria-checked", on);
     piece.toggleAttribute("data-square", !on);
   });
-}
-
-/* ---------- The gate: each big word is measured in your window ---------- */
-{
-  const pairs = [["#tall", "#dim"], ["#sixty", "#sixty-dim"], ["#yours", "#yours-dim"]].map(([w, d]) => [$(w), $(d)]).filter(([w, d]) => w && d);
-  const narrow = matchMedia("(max-aspect-ratio: 4 / 5)");
-  const mark = () => {
-    for (const [word, say] of pairs) {
-      const r = word.getBoundingClientRect(), o = say.offsetParent.getBoundingClientRect();
-      const em = parseFloat(getComputedStyle(word).fontSize);
-      $("b", say).textContent = `${Math.round((r.height / innerHeight) * 100)}%`;
-      // Beside the top of the word, past its red line; in a tall, narrow window, above it.
-      if (narrow.matches) {
-        say.style.setProperty("--x", `${Math.min(r.right, innerWidth - 8) - o.left - say.offsetWidth}px`);
-        say.style.setProperty("--y", `${r.top - o.top - 0.04 * em - say.offsetHeight - 6}px`);
-      } else {
-        const g = parseFloat(word.style.getPropertyValue("--grow")) || 1; // the red line grows with the word
-        say.style.setProperty("--x", `${r.right - o.left + (0.06 * em + 10) * g + 4}px`);
-        // Never on the barrier: when the word's top comes near it, the measure moves up over the bar.
-        // (The arm's line, not the pole: the pole swings down once when the page opens.)
-        const line = word.id === "tall" && $(".gate .arm")?.getBoundingClientRect(), bar = line && line.top - 14;
-        const top = line && r.top > bar - say.offsetHeight - 12 ? bar - say.offsetHeight - 12 : r.top;
-        say.style.setProperty("--y", `${top - o.top}px`);
-      }
-    }
-  };
-  mark();
-  new ResizeObserver(mark).observe(document.body);
-  document.fonts.ready.then(mark);
-
-  /* Scrolling raises the bar from 30% to 78% of the window while the first screen is held, and the word grows to clear it,
-     measured as it goes. Wide windows only (on a phone the word already fills the width), and only with motion welcome. */
-  const pin = $(".pin"), gate = $(".gate"), word = $("#tall"), label = $(".arm-say b");
-  const wide = matchMedia("(min-aspect-ratio: 4 / 5) and (prefers-reduced-motion: no-preference)");
-  if (pin && gate && word && label) {
-    let asked = false, rest = 0;
-    const draw = () => {
-      asked = false;
-      if (!wide.matches) { document.documentElement.classList.remove("rising"); pin.style.height = ""; gate.style.removeProperty("--rise"); word.style.removeProperty("--grow"); label.textContent = "30%"; mark(); return; }
-      document.documentElement.classList.add("rising");
-      pin.style.height = `${gate.offsetHeight + innerHeight}px`;
-      // The word grows from its bottom right, behind the barrier, as a person stands behind a height bar.
-      if (!rest) { word.style.removeProperty("--grow"); rest = { h: word.getBoundingClientRect().height / innerHeight }; }
-      const rise = Math.min(1, Math.max(0, (scrollY - pin.offsetTop) / (innerHeight * 0.85))), bar = 0.3 + 0.46 * rise;
-      gate.style.setProperty("--rise", rise.toFixed(4));
-      gate.style.setProperty("--bar", bar.toFixed(4));
-      word.style.setProperty("--grow", Math.max(1, (bar + 0.12) / rest.h).toFixed(4));
-      label.textContent = `${Math.round(bar * 100)}%`;
-      mark();
-    };
-    addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(draw); } }, { passive: true });
-    addEventListener("resize", () => { rest = 0; draw(); });
-    wide.addEventListener("change", () => { rest = 0; draw(); });
-    document.fonts.ready.then(() => { rest = 0; draw(); });
-    draw();
-  }
 }
