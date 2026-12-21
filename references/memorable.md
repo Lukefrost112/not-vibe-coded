@@ -8,7 +8,7 @@ and true facts. What they didn't have: **the idea, shown large, first, as someth
 "A clean page" is what people say when they remember nothing.
 
 **Contents**: 1 The order · 2 Collect · 3 The sentence · 4 How the page does it · 5 The grey-box gate · 6 Pace and ending · 7 Type, colour, voice ·
-8 Motion last · 9 Nine checks · 10 The trap · 11 What nobody knows
+8 Motion last · 9 The checks · 10 The trap · 11 What nobody knows
 
 ## 1. The order
 
@@ -107,10 +107,20 @@ colour, that may come first.
 - With reduced motion the last frame stands there, complete. Without script too.
 - The visitor may take part, but the page works for those who don't. No gate, no "Enter".
 
-## 9. Nine checks
+## 9. The checks
 
 `node scripts/first.mjs <address> <folder>` takes the pictures at both sizes, with motion and without, cuts the page in nine, counts the words and measures
-the pace. Put `data-thing` on the thing and it measures that too. **1 and 2 are the gate; the rest are warnings**, and good sites fail some.
+the pace. **1 and 2 are the gate; the rest are warnings**, and good sites fail some.
+
+**Two marks tell it what is what.** Both are plain attributes; leave them in, they do nothing in a browser.
+
+| Mark | Put it on | Not on | Why |
+|---|---|---|---|
+| `data-thing` | the one idea's drawing, object or big word: the `svg`, `img` or `canvas` itself | the section, the hero or the window round it | its box is what checks 1, 3, 5, 7, 8, 9 and 10 measure. A wrapper is as big as the screen and passes everything |
+| `data-product` | a picture of the product: a screenshot, a mock window, a code sample | the thing | the words inside it are the product's, not yours, so check 4 doesn't count them |
+
+Mark one thing only: every `data-thing` counts as the thing, and words inside it aren't counted either. An app window marked `data-thing` passes check 1 and
+tells you nothing; mark it `data-product`. If the headline isn't the first `h1`, put `data-headline` on it for check 11.
 
 | | Check | How we know |
 |---|---|---|
@@ -123,8 +133,22 @@ the pace. Put `data-thing` on the thing and it measures that too. **1 and 2 are 
 | 7 | On a phone the thing is 45% of the width or more | script |
 | 8 | Check 1 still holds with reduced motion, 2.5 s after opening | your eyes, script |
 | 9 | The very last screen has one thing or word 20% high or more | your eyes |
+| 10 | Checks 1 and 7 still hold at 1024 x 768, 768 x 1024, 1366 x 650 and 360 x 640, and nothing scrolls sideways | script, `at-*.png` |
+| 11 | The headline, at 390 and 360 wide, breaks no word over two lines and stays on the screen | script; its size and lines are for your eyes |
 
 **Don't mark an app window as the thing to get a pass.** The number then lies to you and to nobody else.
+
+**What check 6 measures, and how far to trust it.** Each picture is cut in squares about 36 px wide; a square is *full* if it has detail in it or a colour
+other than the picture's commonest one. The script photographs the whole page, every half screen, waits at each stop until two pictures in a row are
+the same, and compares the fullest stop with the emptiest. So a large flat shape counts as full, and a grain over the whole ground makes every
+square full and the spread small. It used to look at the nine pictures only, which left most of a long page out: on our own site, making the page
+200 px longer moved that number between 0.27 and 0.48. Now the same page gives the same number run after run, but growing it by 300 px still moved
+it from 0.45 to 0.54, because the fullest screen is one picture. Read a result near 0.30 as "about there", and look at the stops it names. A page
+of about one screen has no pace to measure and gets "look". Something that loops never stands still; the script says how many stops that hit.
+
+**Check 11 only catches what is certain**: a word broken over two lines (by `overflow-wrap: anywhere`, hyphens or a span per letter), a word off the screen,
+a headline cut off, or a page the phone lays out wider than itself. Whether 31 px in three lines is still a headline is for your eyes. A headline that is
+a picture or an `svg` is only reported.
 
 Then the real one. Show the first screen to somebody for **three seconds**, take it away, ask what was on it. An agent that hasn't seen your work will do; give
 it the picture and nothing else. "A clean page about software" is a fail, however few faults it has. So is a true answer about the wrong thing: if they
@@ -148,6 +172,7 @@ the highest mark and accessibility the lowest. Take the courage from winners, no
 
 - No visitor was asked. "Remembered" means that we thought so, and several of us had seen the same pictures.
 - **Failing 1 and 2 predicts plain. Passing them doesn't prove anything**: two average sites passed.
-- 30%, 40 words and 0.30 fit the pages we looked at. They're where to start, not laws.
+- 30%, 40 words and 0.30 fit the pages we looked at. They're where to start, not laws. 0.30 was fitted on nine pictures; on the whole page the spread can
+  only be as large or larger, so it is a little easier to pass than it was.
 - Nothing here says that such a page sells more. It must still say what the thing is, for whom, what it costs and what to press (`websites.md`).
 - Mostly western sites in English. Nothing was learned about Arabic pages.

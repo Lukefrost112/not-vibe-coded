@@ -37,7 +37,7 @@ Then ask as you normally would: "this screen looks AI-made, fix it", "I need a s
 | | |
 |---|---|
 | [`SKILL.md`](SKILL.md) | How to work. First question: must this page win somebody, or is it a tool? |
-| [`references/memorable.md`](references/memorable.md) | From a subject to a page people remember: the sentence, the grey-box gate, nine checks, and what nobody knows |
+| [`references/memorable.md`](references/memorable.md) | From a subject to a page people remember: the sentence, the grey-box gate, eleven checks, and what nobody knows |
 | [`references/moments.md`](references/moments.md) | How sixteen sites got there, how each idea goes stale, what each kind takes to build |
 | [`references/`](references) | Layout, colour, type, space, states, words, motion, pictures, modern CSS, accessibility, Arabic, desktop, phone, websites, icons, drawing, critique. Claude reads only the one it needs |
 | [`references/slop-list.md`](references/slop-list.md) | 62 things that give a generated page away, and what to do instead |

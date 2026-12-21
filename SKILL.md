@@ -152,7 +152,8 @@ The plan lists every state (`scripts/example.plan.mjs` is a small one, `componen
 faint text, sizes and weights, surface steps, sideways scrolling, small or nameless buttons, cut-off names and errors. Use the
 page like a person: **click** Send as well as pressing Enter.
 
-For a website, `scripts/first.mjs <address> <folder>`: the first screen in five ways, the page cut in nine, words, pace, and the size of the thing you marked.
+For a website, `scripts/first.mjs <address> <folder>`: the first screen in five ways, the page cut in nine, words, pace, the headline at 360 wide, and the size of the
+thing you marked (`data-thing` on the drawing, `data-product` on a picture of the product: `references/memorable.md` §9).
 
 Motion has its own: `scripts/film.mjs` stops each animation at four moments and puts them in one strip (`components/film.plan.mjs` is a plan to copy).
 
@@ -165,7 +166,7 @@ an icon had vanished into its own background. Ask of each: what do I see first, 
 
 | File | Read it when |
 |---|---|
-| `references/memorable.md` | a page has to win somebody: from subject to idea, the gate, nine checks |
+| `references/memorable.md` | a page has to win somebody: from subject to idea, the gate, eleven checks |
 | `references/moments.md` | finding or building the one moment: sixteen worked examples, what each kind takes, the code |
 | `references/process.md` | starting something new; talking with the owner; writing the design file |
 | `references/looks.md` | you want six worked examples and what people said about them |
