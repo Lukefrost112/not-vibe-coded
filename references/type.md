@@ -23,8 +23,8 @@ If two sizes are 1 or 2 px apart, one of them is a mistake.
 
 | | Value | Why |
 |---|---|---|
-| Line height, headings | 1.1 to 1.3 | the larger, the tighter |
-| Line height, text | 1.5 to 1.6; 1.65 to 1.7 for code; 1.75 for Arabic | |
+| Line height, headings | 1.1 to 1.3; display at 48 px and up 0.95 to 1.1 | the larger, the tighter |
+| Line height, text | 1.4 to 1.6, by the line: 1.5 to 1.6 for 65 characters, about 1.4 for a narrow phone column; 1.65 to 1.7 for code; 1.75 for Arabic | the eye's way back is longer on a long line, and a big x-height needs more air. One number for every width is wrong somewhere |
 | Letter spacing, headings | −0.015em at 22 px, to −0.03em at 80 px | big letters look loose. Never below −0.04em |
 | Letter spacing, text | 0 | tighter is harder to read |
 | Line length | 50 to 75 characters, `max-width: 65ch` | longer lines look like work |

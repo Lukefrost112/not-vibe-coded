@@ -74,7 +74,7 @@ Two more that Impeccable files under quality are also looks:
 | `tiny-text` | running text under 12 px | 14 at least, 16 to read |
 | `undersized-ui-text` | buttons, labels, table cells under 11 px | 12 or more |
 | `line-length` | lines over about 80 characters | `max-width: 65ch` to `75ch` |
-| `tight-leading` | line height under 1.3 on several lines | 1.4 to 1.6 (Impeccable says 1.5 to 1.7) |
+| `tight-leading` | line height under 1.3 on several lines | 1.4 to 1.6, more for long lines (`type.md`); Impeccable says 1.5 to 1.7 |
 | `wide-tracking` | running text spaced over 0.05em | 0 |
 | `all-caps-body` | a sentence of 80 characters or more in capitals | sentence case |
 | `justified-text` | narrow, justified, not hyphenated (Arabic and Chinese are exempt) | align to the start |
