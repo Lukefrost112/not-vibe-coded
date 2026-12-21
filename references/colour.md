@@ -64,7 +64,8 @@ template chrome, and this kit ships near-blacks: Margin's dark panel is `#111815
 the line. The tell is `#111` on every project whatever its colours, next to the eyebrows, the middle dots and the arrows. A near-black that is
 the darkest step of this palette, leaning to its hue (Margin's to its pine, Soft's to its olive), is a decision, for the reason in step 3: pure
 grey looks unfinished. The same list says every trait on it is right for some brief; what it warns about is the default, not the colour.
-Test: say which hue your black leans to and why. If the answer is "it's always `#111`", it's chrome.
+A neutral one can be a decision too, when it is somebody's own: the Windows palette's `#1b1b1b` text is Windows' own colour, copied on
+purpose. Test: say where your black comes from, its hue or its platform. If the answer is "it's always `#111`", it's chrome.
 
 ## 4. Six palettes that work
 
@@ -130,7 +131,8 @@ Designed, not inverted.
 - **Light letters on dark look heavier**: the light spreads past the strokes. Take the weight back. Where the font has a grade axis
   (`GRAD`: Roboto Flex and Roboto Serif have one, Apple's SF Pro too), lower it in dark: the strokes thin and the width stays, so no line
   breaks somewhere else. `font-variation-settings: "GRAD" <a negative number>`, set by eye beside the light theme. Without one, a variable
-  font a little lighter in `wght`. Don't use semibold for emphasis in dark running text; it smears. (Elliot Jay Stocks, 2026; Google Fonts Knowledge.)
+  font a little lighter in `wght`: in Google Fonts' lesson, a regular weight on dark looks like the semibold of the same face on light.
+(Elliot Jay Stocks, 2026, and his lesson in Google Fonts Knowledge.)
 - **Borders get weaker**, red and green behind changed lines get darker.
 - **Check every pair again.** Nothing carries over from light.
 - **Somebody else's content keeps its colours**: a web page or a photo isn't yours to darken. Give transparent pictures a

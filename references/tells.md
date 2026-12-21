@@ -16,12 +16,13 @@ every year or so, and a page can dodge last year's and wear this year's. Check a
   Famous, and smaller than its fame: across the web, purple and Tailwind's indigo-500 rose from almost nothing to about 0.5% of
   pages by the end of 2025, and the people who measured it put that down mostly to Tailwind spreading, not to AI (Web Almanac 2025).
   It was a framework's default that models copied.
-- **2026: several looks at once.** Not one. In September the makers of Claude listed where generated pages cluster "right now", and
-  their list matches what writers saw in the year (Kyle Chayka in June, Nick Heer, Chris Coyier):
+- **2026: several looks at once.** Not one. In September the makers of Claude listed where generated pages cluster "right now". The
+  first and the chrome are what writers described during the year (Kyle Chayka in June, Nick Heer, Chris Coyier); the second and third
+  rest on that list, and a newsletter called them the "second wave":
   1. **Paper.** A warm cream page (about `#F4F1EA`), a high-contrast serif headline with **one word in italic orange or
      terracotta**, a rust or clay accent (about `#D97757`), sometimes a ticker of words running across. In tests a model picks it
      unasked and keeps parts of it after "make it less generic".
-  2. **Dark signal.** Near-black with **one bright acid green or vermilion**, mono labels, often a fake console.
+  2. **Dark signal.** Near-black with **one bright acid green or vermilion**. The winner that wears it (below) adds mono labels and a fake console.
   3. **Broadsheet.** Hairline rules, no rounded corners, dense columns like a newspaper's.
   4. **The card kit.** The page cut into identical rounded cards, one radius on everything, the same soft grey shadow under each,
      a gradient wash behind.
@@ -67,7 +68,7 @@ Each part is in the tables below on its own.
 | "Seamlessly manage your workflow" | say what happens |
 | **Section numbers** 01, 02, 03 | only if the order means something |
 | Monospace for a "technical" feeling | only for code and things in columns |
-| **Meta strings with middle dots** under every title: "Guide · 4 min · Design" | the one fact the reader uses, in words |
+| **Meta strings with middle dots** under every title: "Guide · 4 min · Design" | the one fact the reader uses, in words. A dot between two facts, now and then, is punctuation (these files use it in their contents lines); the tell is the string on every card |
 | **"WORD — fragment" labels**: "SPEED — for teams" | a heading that says the thing |
 | **"→" on the end of every link and button** | the words; an arrow only where you're sent on, to the next step or away |
 | Dashes in every sentence, three-word slogans | write like you speak |
